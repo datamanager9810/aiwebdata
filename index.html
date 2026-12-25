@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ADV. HIMANSHU YADAV | AI NORMAL SMS BROADCASTER v6.0</title>
+    <title>ADV. HIMANSHU YADAV | BROADCAST COMMAND v8.0</title>
     
-    <!-- High-Performance Document Parsers -->
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -18,6 +17,8 @@
             --cyber-blue: #38bdf8;
             --cyber-green: #10b981;
             --cyber-orange: #f97316;
+            --wa-green: #22c55e;
+            --amber: #f59e0b;
             --text-light: #f3f4f6;
             --text-muted: #94a3b8;
             --border-color: #1e293b;
@@ -26,574 +27,553 @@
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
         body { background-color: var(--bg-main); color: var(--text-light); padding: 15px; min-height: 100vh; overflow-x: hidden; }
         
-        /* Strict Authorization Gateway Portal Screen Layout */
-        #login-screen { max-width: 450px; margin: 120px auto; background: var(--bg-card); padding: 45px 35px; border-radius: 20px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.9); border: 1px solid #1e3a8a; text-align: center; }
-        #login-screen h2 { color: var(--cyber-blue); margin-bottom: 5px; font-size: 26px; font-weight: 800; text-transform: uppercase; }
-        .input-group { margin-bottom: 20px; text-align: left; }
+        #login-screen { max-width: 450px; margin: 100px auto; background: var(--bg-card); padding: 40px 30px; border-radius: 20px; border: 1px solid #1e3a8a; text-align: center; }
+        #login-screen h2 { color: var(--cyber-blue); margin-bottom: 5px; font-size: 24px; font-weight: 800; text-transform: uppercase; }
+        .input-group { margin-bottom: 18px; text-align: left; }
         .input-group label { display: block; font-size: 12px; color: var(--cyber-blue); margin-bottom: 6px; font-weight: 600; text-transform: uppercase; }
-        .input-field { width: 100%; padding: 14px 16px; background: var(--bg-main); border: 2px solid var(--border-color); border-radius: 10px; color: white; font-size: 14px; outline: none; }
-        .login-btn { width: 100%; padding: 14px; background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: white; border: none; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
+        .input-field { width: 100%; padding: 12px 14px; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: 10px; color: white; font-size: 14px; outline: none; }
+        .input-field:focus { border-color: var(--cyber-blue); }
+        .login-btn { width: 100%; padding: 14px; background: linear-gradient(135deg, #0284c7, #0369a1); color: white; border: none; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
         #login-error { color: #f43f5e; margin-top: 15px; display: none; font-weight: bold; font-size: 13px; background: rgba(244, 63, 94, 0.1); padding: 10px; border-radius: 8px; }
 
-        /* Master Dual-Panel Layout Workspace Frame */
         #main-panel { display: none; max-width: 1800px; margin: 0 auto; }
-        .header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 15px; border-bottom: 2px solid #1f2937; margin-bottom: 20px; }
-        .header h1 { color: var(--cyber-blue); font-size: 24px; font-weight: 800; }
+        .header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 15px; border-bottom: 2px solid #1f2937; margin-bottom: 18px; flex-wrap: wrap; gap: 10px; }
+        .header h1 { color: var(--cyber-blue); font-size: 22px; font-weight: 800; }
+
+        .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 18px; }
+        .kpi-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 14px 16px; }
+        .kpi-label { font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
+        .kpi-val { font-size: 24px; font-weight: 800; margin-top: 4px; font-family: monospace; }
         
-        .workspace-grid { display: grid; grid-template-columns: 1fr 420px; gap: 20px; align-items: start; }
+        .workspace-grid { display: grid; grid-template-columns: 1fr 440px; gap: 20px; align-items: start; }
         @media (max-width: 1200px) { .workspace-grid { grid-template-columns: 1fr; } }
 
-        .dashboard-left-panel { display: flex; flex-direction: column; gap: 20px; }
-        .matrix-card { background: var(--bg-card); padding: 20px; border-radius: 16px; border: 1px solid var(--border-color); }
-        .upload-container { background: var(--bg-card); border: 2px dashed #3b82f6; padding: 25px; border-radius: 16px; text-align: center; }
+        .dashboard-left-panel { display: flex; flex-direction: column; gap: 16px; }
+        .matrix-card { background: var(--bg-card); padding: 16px; border-radius: 16px; border: 1px solid var(--border-color); }
+        .upload-container { background: var(--bg-card); border: 2px dashed #3b82f6; padding: 20px; border-radius: 16px; text-align: center; }
         
-        .page-btn { background: #1e293b; border: none; color: white; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px; }
-        .page-btn:hover { background: #2d3748; }
-        .filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+        .page-btn { background: #1e293b; border: none; color: white; padding: 9px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 12px; }
+        .page-btn:hover { background: #334155; }
+        .page-btn.active { background: #0284c7; }
+        .filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
 
-        /* High-Speed Clean Data Engine Table Configuration */
-        .table-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-        .table-container { background: var(--bg-card); border-radius: 16px; overflow-x: auto; border: 1px solid var(--border-color); max-height: 580px; overflow-y: auto; }
-        table { width: 100%; border-collapse: collapse; text-align: left; table-layout: fixed; }
-        
-        /* Fixed Column Width Allocations to prevent squishing */
-        th:nth-child(1), td:nth-child(1) { width: 180px; }
-        th:nth-child(2), td:nth-child(2) { width: 180px; }
-        th:nth-child(3), td:nth-child(3) { width: 60px; text-align: center; }
-        th:nth-child(4), td:nth-child(4) { width: auto; } /* Dynamic flexible space for complete address */
-        th:nth-child(5), td:nth-child(5) { width: 140px; }
-
-        th, td { padding: 12px 14px; border-bottom: 1px solid var(--border-color); font-size: 14px; vertical-align: top; }
+        .table-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+        .table-container { background: var(--bg-card); border-radius: 12px; overflow-x: auto; border: 1px solid var(--border-color); max-height: 540px; overflow-y: auto; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th, td { padding: 10px 12px; border-bottom: 1px solid var(--border-color); font-size: 13px; vertical-align: top; }
         th { background: #060b19; color: var(--cyber-blue); font-weight: 700; text-transform: uppercase; font-size: 11px; position: sticky; top: 0; z-index: 10; }
         tr:hover { background: #111c38; }
+        .address-wrap-cell { white-space: normal; word-break: break-word; color: #e5e7eb; line-height: 1.35; min-width: 200px; }
 
-        /* FIXED FIXED: Complete Address Auto Wrap Formatting No Ellipsis */
-        .address-wrap-cell {
-            white-space: normal !important;
-            word-break: break-word !important;
-            overflow: visible !important;
-            text-overflow: unset !important;
-            color: #e5e7eb;
-            line-height: 1.4;
-        }
+        .status-badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+        .st-pending { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+        .st-sent { background: rgba(16, 185, 129, 0.18); color: #34d399; }
 
-        /* 💬 RIGHT SIDE PANEL: Dedicated Integrated Native SMS Broadcast Engine Layout */
-        .sms-side-panel { background: #070f21; border: 2px solid var(--cyber-orange); border-radius: 20px; display: flex; flex-direction: column; height: 750px; position: sticky; top: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.6); overflow: hidden; }
-        .sms-panel-header { background: #c2410c; padding: 16px; display: flex; flex-direction: column; gap: 4px; }
-        .sms-panel-header h3 { font-size: 15px; color: white; font-weight: 800; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+        .side-panel { background: #070f21; border: 2px solid var(--wa-green); border-radius: 20px; display: flex; flex-direction: column; height: 790px; position: sticky; top: 15px; overflow: hidden; }
+        .panel-header { background: #15803d; padding: 15px; }
+        .panel-header h3 { font-size: 15px; color: white; font-weight: 800; text-transform: uppercase; }
+        .panel-header p { color: rgba(255,255,255,0.92); font-size: 11px; margin-top: 4px; }
         
-        .sms-contact-list-container { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 6px; background: #040814; }
-        .sms-contact-card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 10px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; }
-        .sms-contact-card.processed { border-color: var(--cyber-green); background: rgba(16, 185, 129, 0.05); }
-        
-        .sms-panel-footer { background: #0b1329; padding: 15px; border-top: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 10px; }
-        .sms-message-textarea { width: 100%; height: 95px; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: 10px; color: white; padding: 10px; resize: none; outline: none; font-size: 13px; font-weight: 500; }
-        
-        .action-btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .sms-broadcast-btn { padding: 12px; color: white; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; transition: transform 0.1s; }
-        .sms-broadcast-btn:active { transform: scale(0.98); }
+        .contact-list-container { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 6px; background: #040814; }
+        .contact-card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 10px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .contact-card.processed { border-color: var(--cyber-green); background: rgba(16, 185, 129, 0.08); }
+        .mini-btn { padding: 5px 9px; border: none; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; color: white; background: var(--wa-green); }
+        .mini-btn.alt { background: #334155; }
 
-        /* Progress Status Floating Modal */
-        #safety-queue-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(3, 7, 18, 0.95); z-index: 6000; display: none; align-items: center; justify-content: center; backdrop-filter: blur(4px); }
-        .queue-modal { background: var(--bg-card); border: 2px solid var(--cyber-orange); border-radius: 20px; padding: 35px; width: 90%; max-width: 500px; text-align: center; }
-        .progress-container { background: var(--bg-main); border-radius: 10px; height: 16px; width: 100%; margin: 20px 0; overflow: hidden; border: 1px solid var(--border-color); }
-        .progress-bar-fill { height: 100%; width: 0%; background: var(--cyber-orange); }
+        .panel-footer { background: #0b1329; padding: 14px; border-top: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 9px; }
+        .message-textarea { width: 100%; height: 86px; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: 10px; color: white; padding: 10px; resize: none; outline: none; font-size: 13px; }
         
-        #toast-notification { position: fixed; top: 20px; right: 20px; padding: 12px 24px; background: var(--cyber-green); color: white; font-weight: 700; border-radius: 10px; z-index: 10000; display: none; }
-        .age-badge { background: #1e293b; padding: 2px 6px; border-radius: 4px; font-weight: bold; font-size: 12px; }
+        .action-btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .action-btn { padding: 10px 8px; color: white; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 11px; text-transform: uppercase; }
+        .action-btn.full { grid-column: span 2; font-size: 12px; padding: 12px; }
+
+        #toast { position: fixed; top: 20px; right: 20px; padding: 12px 20px; background: var(--cyber-green); color: white; font-weight: 700; border-radius: 10px; z-index: 10000; display: none; }
+        .age-badge { background: #1e293b; padding: 2px 6px; border-radius: 4px; font-weight: bold; font-size: 11px; }
     </style>
 </head>
 <body>
 
-    <div id="toast-notification">Normal SMS Gateway Node Online</div>
+    <div id="toast">System Ready</div>
 
-    <!-- Free SMS Blast Sequence Status Modal Overlay -->
-    <div id="safety-queue-overlay">
-        <div class="queue-modal">
-            <h3 style="color: var(--cyber-orange); font-size:20px; font-weight:800;">💬 Normal SMS Broadcaster Dispatcher</h3>
-            <p style="color: var(--text-muted); font-size:12px; margin-top:4px;">सिम गेटवे सक्रिय किया जा रहा है। कृपया पॉपअप अनुमतियां स्वीकार रखें...</p>
-            <div class="progress-container"><div id="queue-progress-bar" class="progress-bar-fill"></div></div>
-            <div style="background:#070f21; padding:12px; border-radius:10px; margin-bottom:20px;">
-                <span style="font-size:11px; color:var(--text-muted); display:block; text-transform:uppercase;">Dispatched Queue Status</span>
-                <span id="queue-count-ratio" style="font-size:22px; font-weight:700; font-family:monospace; color:white;">0 / 0</span>
-            </div>
-            <button onclick="abortOperationalQueueStream()" style="padding:10px 20px; background:#f43f5e; color:white; border:none; border-radius:8px; font-weight:700; cursor:pointer;">Stop Broadcast Process</button>
-        </div>
-    </div>
-
-    <!-- Security Gateway Access Form Block -->
     <div id="login-screen">
-        <h2>Secure SMS Dashboard</h2>
-        <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 30px;">ADV. HIMANSHU YADAV | HIGH-SPEED NATIVE BROADCASTER</p>
+        <h2>Secure Broadcast Portal</h2>
+        <p style="color: var(--text-muted); font-size: 12px; margin-bottom: 24px;">ADV. HIMANSHU YADAV | v8.0 PERSISTENT ENGINE</p>
         <div class="input-group">
-            <label>Master Security Username</label>
-            <input type="text" id="username" class="input-field" placeholder="Enter System Username">
+            <label>Username</label>
+            <input type="text" id="username" class="input-field" placeholder="Enter Username">
         </div>
         <div class="input-group">
-            <label>Master Authorization Password</label>
-            <input type="password" id="password" class="input-field" placeholder="Enter System Password">
+            <label>Password</label>
+            <input type="password" id="password" class="input-field" placeholder="Enter Password">
         </div>
         <button class="login-btn" onclick="validateLogin()">Authorize System Access ➔</button>
-        <div id="login-error">Access Denied. Incorrect credentials token.</div>
+        <div id="login-error">Access Denied. Incorrect credentials.</div>
     </div>
 
-    <!-- Main Workspace Dashboard UI Content Wrapper -->
     <div id="main-panel">
         <div class="header">
-            <h1>ADV. HIMANSHU YADAV | Electoral SMS Engine & Command Panel</h1>
-            <button class="page-btn" onclick="logout()" style="background:#f43f5e;">Secure System Disconnect</button>
+            <h1>ADV. HIMANSHU YADAV | Broadcast Command v8.0 (Tracked & Persistent)</h1>
+            <div style="display:flex; gap:8px;">
+                <button class="page-btn" onclick="exportAuditCSV()" style="background:#0f766e;">Audit Log CSV</button>
+                <button class="page-btn" onclick="logout()" style="background:#f43f5e;">Disconnect</button>
+            </div>
+        </div>
+
+        <div class="kpi-strip">
+            <div class="kpi-box"><div class="kpi-label">Total Valid</div><div class="kpi-val" id="kpi-total" style="color:var(--cyber-blue);">0</div></div>
+            <div class="kpi-box"><div class="kpi-label">Sent / Opened</div><div class="kpi-val" id="kpi-sent" style="color:var(--cyber-green);">0</div></div>
+            <div class="kpi-box"><div class="kpi-label">Pending (Baaki)</div><div class="kpi-val" id="kpi-pending" style="color:var(--amber);">0</div></div>
+            <div class="kpi-box"><div class="kpi-label">Completion</div><div class="kpi-val" id="kpi-pct" style="color:white;">0%</div></div>
         </div>
 
         <div class="workspace-grid">
-            
-            <!-- LEFT CONTROL GRID AREA -->
             <div class="dashboard-left-panel">
-                
-                <!-- Dynamic Input Document Uploader Layer Frame -->
-                <div class="upload-container" id="drop-zone">
-                    <h3 style="color:var(--cyber-blue); font-size:18px; font-weight:700; margin-bottom:4px;">📁 Stream Universal Election Records (.xlsx / .csv / .pdf)</h3>
-                    <p style="color:var(--text-muted); font-size:12px; margin-bottom:12px;">हाई-स्पीड पार्सर एक्टिव। डिजिटल वोटर लिस्ट PDF या एक्सेल डेटा शीट अपलोड करें।</p>
+                <div class="upload-container">
+                    <h3 style="color:var(--cyber-blue); font-size:17px; font-weight:700; margin-bottom:4px;">Upload Contact / Voter File (.xlsx / .csv / .pdf)</h3>
+                    <p style="color:var(--text-muted); font-size:12px; margin-bottom:12px;">Har number ka status browser memory mein auto-save hota hai.</p>
                     <div style="position:relative; display:inline-block;">
-                        <span class="page-btn" style="background:var(--cyber-blue);">Upload Electoral Data Document</span>
-                        <input type="file" id="universal-file-picker" style="position:absolute; left:0; top:0; opacity:0; width:100%; height:100%; cursor:pointer;" accept=".xlsx, .xls, .csv, .pdf" onchange="ingestFileAssetCore(event)">
+                        <span class="page-btn" style="background:#0284c7;">Choose File</span>
+                        <input type="file" id="universal-file-picker" style="position:absolute; left:0; top:0; opacity:0; width:100%; height:100%; cursor:pointer;" accept=".xlsx, .xls, .csv, .pdf" onchange="ingestFile(event)">
                     </div>
                     <div id="file-status" style="margin-top:10px; color:var(--cyber-green); font-weight:700; display:none; font-size:13px;"></div>
                 </div>
 
-                <!-- Isolation Query Filtration Card Module Block -->
                 <div class="matrix-card">
-                    <h3 style="color:var(--cyber-blue); font-size:13px; font-weight:700; margin-bottom:12px; text-transform:uppercase;">🔍 Live Isolation Query Filter Engine</h3>
+                    <h3 style="color:var(--cyber-blue); font-size:13px; font-weight:700; margin-bottom:10px; text-transform:uppercase;">Filters, Queue Mode & Exports</h3>
                     <div class="filter-grid">
-                        <div style="display:flex; flex-direction:column;">
-                            <label style="font-size:11px; text-transform:uppercase; color:var(--text-muted); margin-bottom:4px;">Search Voter Name / Surname</label>
-                            <input type="text" id="filter-name" class="input-field" placeholder="Type name e.g., Amit, Yadav" oninput="executeAIQueryFiltersEngine()" style="padding:10px; background:var(--bg-main);">
+                        <div>
+                            <label style="font-size:11px; color:var(--text-muted);">Search Name</label>
+                            <input type="text" id="filter-name" class="input-field" placeholder="e.g., Shukla, Yadav" oninput="applyFilters()" style="padding:9px; margin-top:4px;">
                         </div>
-                        <div style="display:flex; flex-direction:column;">
-                            <label style="font-size:11px; text-transform:uppercase; color:var(--text-muted); margin-bottom:4px;">Search Sector Location Address</label>
-                            <input type="text" id="filter-address" class="input-field" placeholder="Type area block e.g., Gumti, Barra" oninput="executeAIQueryFiltersEngine()" style="padding:10px; background:var(--bg-main);">
+                        <div>
+                            <label style="font-size:11px; color:var(--text-muted);">Search Address</label>
+                            <input type="text" id="filter-address" class="input-field" placeholder="e.g., Gumti, Kidwai" oninput="applyFilters()" style="padding:9px; margin-top:4px;">
                         </div>
-                        <div style="display:flex; flex-direction:column; justify-content:flex-end;">
-                            <button onclick="downloadIsolatedNextPagePDFReport()" class="page-btn" style="background:linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); font-size:12px; height:40px;">📥 Download Filtered PDF Report</button>
+                        <div>
+                            <label style="font-size:11px; color:var(--text-muted);">Status Filter</label>
+                            <select id="filter-status" class="input-field" onchange="applyFilters()" style="padding:9px; margin-top:4px;">
+                                <option value="ALL">All Contacts</option>
+                                <option value="PENDING">Pending Only (Baaki)</option>
+                                <option value="SENT">Sent / Opened Only</option>
+                            </select>
                         </div>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+                        <button onclick="exportPendingCSV()" class="page-btn" style="background:#d97706;">Export Pending CSV</button>
+                        <button onclick="exportOfficialBSPCSV()" class="page-btn" style="background:#16a34a;">Export BSP CSV (Pending)</button>
+                        <button onclick="downloadPDFReport()" class="page-btn" style="background:#dc2626;">PDF Report</button>
                     </div>
                 </div>
 
-                <!-- Main Grid Structural Visualization Matrix Table -->
-                <div class="matrix-card" style="padding:15px;">
+                <div class="matrix-card" style="padding:14px;">
                     <div class="table-controls">
-                        <div id="table-metrics-tracker" style="color:var(--text-muted); font-size:13px; font-weight:600;">Showing 0 to 0 of 0 isolated entries</div>
+                        <div id="table-metrics" style="color:var(--text-muted); font-size:13px; font-weight:600;">Showing 0 of 0 entries</div>
                         <div style="display:flex; gap:6px; align-items:center;">
-                            <button class="page-btn" id="btn-prev-page" onclick="changeMatrixPaginationPage(-1)" style="padding:6px 12px;">◀</button>
-                            <span id="page-number-display" style="font-weight:700; color:var(--cyber-blue); font-size:13px; padding:0 5px;">Page 1 / 1</span>
-                            <button class="page-btn" id="btn-next-page" onclick="changeMatrixPaginationPage(1)" style="padding:6px 12px;">▶</button>
+                            <button class="page-btn" id="btn-prev" onclick="changePage(-1)" style="padding:5px 12px;">◀</button>
+                            <span id="page-display" style="font-weight:700; color:var(--cyber-blue); font-size:13px;">1 / 1</span>
+                            <button class="page-btn" id="btn-next" onclick="changePage(1)" style="padding:5px 12px;">▶</button>
                         </div>
                     </div>
                     <div class="table-container">
                         <table>
                             <thead>
                                 <tr>
-                                    <th>Voter Identity Name</th>
-                                    <th>Father / Spouse Name</th>
+                                    <th>Name</th>
+                                    <th>Father / Spouse</th>
                                     <th style="text-align:center;">Age</th>
-                                    <th>Sector Location Address</th>
-                                    <th>Mobile Array Node</th>
+                                    <th>Address</th>
+                                    <th>Mobile</th>
+                                    <th>Status</th>
                                 </tr>
                             </thead>
                             <tbody id="voter-table-body">
-                                <tr><td colspan="5" style="text-align:center; padding:40px; color:var(--text-muted); font-weight:600;">System Standby. Upload data configuration file asset to populate grid views.</td></tr>
+                                <tr><td colspan="6" style="text-align:center; padding:35px; color:var(--text-muted);">Upload .xlsx, .csv, or .pdf file to load contacts.</td></tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
-
             </div>
 
-            <!-- 📱 RIGHT SIDE PANEL: Dedicated Normal Message Bomber / Broadcaster Tunnel Console -->
-            <div class="sms-side-panel">
-                <div class="sms-panel-header">
-                    <h3>
-                        <svg style="width:16px; height:16px; fill:white;" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg>
-                        Normal SMS Broadcaster Tunnel
-                    </h3>
-                    <p style="color:rgba(255,255,255,0.8); font-size:11px;">सर्च फ़िल्टर के कुल <span id="sms-panel-count" style="font-weight:bold; color:var(--cyber-blue); font-family:monospace; font-size:13px;">0</span> नंबर्स यहाँ सिंक हो चुके हैं।</p>
+            <div class="side-panel">
+                <div class="panel-header">
+                    <h3>Pending-First Safe Dispatcher</h3>
+                    <p>Next Pending: <strong id="next-target-label">None</strong> | Tracked Log Saved Locally</p>
                 </div>
 
-                <!-- Filter Synchronized Targets List Wrapper View Container -->
-                <div class="sms-contact-list-container" id="sms-contact-pool-wrapper">
-                    <p style="text-align:center; color:var(--text-muted); font-size:11px; margin-top:50px;">No synced active transmission nodes available.</p>
+                <div class="contact-list-container" id="contact-pool">
+                    <p style="text-align:center; color:var(--text-muted); font-size:12px; margin-top:40px;">No contacts loaded yet.</p>
                 </div>
 
-                <!-- Custom Normal SMS Messaging Script Template Entry Block Footer Container -->
-                <div class="sms-panel-footer">
-                    <label style="font-size:11px; text-transform:uppercase; color:var(--cyber-blue); font-weight:700;">Edit Broadcast Message Script (जो यहाँ लिखेंगे वही जाएगा):</label>
-                    <textarea id="msg-text" class="sms-message-textarea">नमस्ते [Name] जी, पिता: [Father], आपके क्षेत्र [Address] के स्थानीय विकास और जनहित सहयोग बनाए रखने के लिए धन्यवाद। सादर - एडवोकेट हिमांशु यादव।</textarea>
+                <div class="panel-footer">
+                    <textarea id="msg-text" class="message-textarea">नमस्ते [Name] जी, पिता: [Father], आपके क्षेत्र [Address] के विकास और अधिवक्ता हित हेतु जुड़े रहने के लिए धन्यवाद। सादर - एडवोकेट हिमांशु यादव।</textarea>
                     
                     <div class="action-btn-grid">
-                        <button class="sms-broadcast-btn" style="background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);" onclick="triggerNativeSMSBroadcastStream(true)">
-                            💥 1-Click Group SMS
+                        <button class="action-btn full" style="background: linear-gradient(135deg, #22c55e, #15803d);" onclick="openNextPendingWhatsApp()">
+                            ▶ Next Pending WhatsApp
                         </button>
-                        <button class="sms-broadcast-btn" style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);" onclick="triggerNativeSMSBroadcastStream(false)">
-                            🔄 Personalized Loop
+                        <button class="action-btn" style="background: linear-gradient(135deg, #f97316, #c2410c);" onclick="openNextSMSBatch()">
+                            SMS Batch (20)
+                        </button>
+                        <button class="action-btn" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);" onclick="exportVCFContacts()">
+                            Export VCF
+                        </button>
+                        <button class="action-btn full" style="background: #1e293b; border: 1px solid #334155;" onclick="clearTrackingLog()">
+                            Clear Saved Tracking Log
                         </button>
                     </div>
                 </div>
             </div>
-
         </div>
     </div>
 
     <script>
-        let MASTER_DATA_STORAGE = [];
-        let currentFilteredStateRecords = [];
-        
-        let currentMatrixPage = 1;
-        const RECORDS_PER_MATRIX_PAGE = 50; 
-        let isQueueExecuting = false;
+        if (window.pdfjsLib) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.worker.min.js';
+        }
 
-        function showSystemToast(msg) {
-            const t = document.getElementById("toast-notification");
-            t.innerHTML = msg; t.style.display = "block";
-            setTimeout(() => { t.style.display = "none"; }, 3500);
+        const TRACK_KEY = "ADV_HIMANSHU_TRACK_V8";
+        let MASTER_DATA = [];
+        let FILTERED_DATA = [];
+        let VALID_TARGETS = [];
+        let currentPage = 1;
+        const PER_PAGE = 50;
+        let smsBatchIndex = 0;
+        const SMS_BATCH_SIZE = 20;
+
+        function loadLog() {
+            try { return JSON.parse(localStorage.getItem(TRACK_KEY) || "{}"); }
+            catch { return {}; }
+        }
+        function saveLog(log) {
+            localStorage.setItem(TRACK_KEY, JSON.stringify(log));
+        }
+        function markTracked(mobile, channel) {
+            const log = loadLog();
+            log[mobile] = {
+                channel,
+                at: new Date().toLocaleString("en-IN"),
+                count: (log[mobile]?.count || 0) + 1
+            };
+            saveLog(log);
+            refreshAllViews(false);
+        }
+        function toggleManualStatus(mobile) {
+            const log = loadLog();
+            if (log[mobile]) delete log[mobile];
+            else log[mobile] = { channel: "MANUAL", at: new Date().toLocaleString("en-IN"), count: 1 };
+            saveLog(log);
+            refreshAllViews(false);
+        }
+        function clearTrackingLog() {
+            if (!confirm("Kya aap sach mein poora sent/pending tracking log clear karna chahte hain?")) return;
+            localStorage.removeItem(TRACK_KEY);
+            smsBatchIndex = 0;
+            refreshAllViews(false);
+            toast("Tracking log cleared.");
+        }
+
+        function toast(msg, isErr = false) {
+            const t = document.getElementById("toast");
+            t.textContent = msg;
+            t.style.background = isErr ? "#e11d48" : "#10b981";
+            t.style.display = "block";
+            setTimeout(() => { t.style.display = "none"; }, 3200);
         }
 
         function validateLogin() {
             const u = document.getElementById("username").value.trim();
             const p = document.getElementById("password").value.trim();
-            
-            if(u === "adv@himanshu9810" && p === "adv@himanshu14791") {
+            if (u === "adv@himanshu9810" && p === "adv@himanshu14791") {
                 document.getElementById("login-screen").style.display = "none";
                 document.getElementById("main-panel").style.display = "block";
-                showSystemToast("System Verification Successful. Native SMS Command Matrix Engaged.");
+                toast("Login Successful.");
             } else {
                 document.getElementById("login-error").style.display = "block";
-                document.getElementById("login-error").innerHTML = "Access Denied. Incorrect security token credentials.";
             }
         }
 
         function logout() {
-            MASTER_DATA_STORAGE = [];
-            currentFilteredStateRecords = [];
-            isQueueExecuting = false;
-            document.getElementById("username").value = "";
-            document.getElementById("password").value = "";
-            document.getElementById("login-error").style.display = "none";
-            document.getElementById("file-status").style.display = "none";
-            document.getElementById("universal-file-picker").value = "";
-            
             document.getElementById("login-screen").style.display = "block";
             document.getElementById("main-panel").style.display = "none";
-            showSystemToast("Memory cache cleared. Securely disconnected.");
         }
 
-        function ingestFileAssetCore(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            if (file.type === "application/pdf" || file.name.endsWith(".pdf")) {
-                processVoterPDFAssetLayer(file);
-            } else {
-                processExcelDataSheetMatrix(file);
-            }
+        function cleanIndianMobile(raw) {
+            let digits = String(raw || "").replace(/[^0-9]/g, "");
+            if (digits.length > 10 && digits.startsWith("91")) digits = digits.slice(-10);
+            if (digits.length > 10 && digits.startsWith("0")) digits = digits.slice(-10);
+            return digits.length === 10 && /^[6-9]/.test(digits) ? digits : "";
         }
 
-        function processExcelDataSheetMatrix(file) {
-            showSystemToast("Parsing workbook data arrays... Please wait.");
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                try {
-                    const workbook = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
-                    let buffer = []; let counter = 1;
-                    
-                    workbook.SheetNames.forEach(sheet => {
-                        const rows = XLSX.utils.sheet_to_json(workbook.Sheets[sheet], { defval: "" });
-                        rows.forEach(row => {
-                            let name = findFieldKeyToken(row, ["नाम", "name", "voter name"]);
-                            let father = findFieldKeyToken(row, ["पिता", "father", "husband", "पति"]);
-                            let addr = findFieldKeyToken(row, ["पता", "address", "location"]);
-                            let mob = findFieldKeyToken(row, ["मोबाइल", "mobile", "phone", "contact"]);
-                            let age = findFieldKeyToken(row, ["उम्र", "age", "आयु"]);
-
-                            if (!name && !mob) return;
-
-                            buffer.push({
-                                id: counter++,
-                                name: name ? name.toString().trim() : "Unknown Voter",
-                                father: father ? father.toString().trim() : "—",
-                                address: addr ? addr.toString().trim() : "Local Area Zone Block Info",
-                                age: age ? (parseInt(age) || 30) : 30,
-                                mobile: mob ? mob.toString().replace(/[^0-9]/g, "") : ""
-                            });
-                        });
-                    });
-                    finalizeIngestedMemoryArrays(buffer);
-                } catch(err) { showSystemToast("Error reading core data file component assets."); }
-            };
-            reader.readAsArrayBuffer(file);
-        }
-
-        function processVoterPDFAssetLayer(file) {
-            showSystemToast("Compiling text strings from PDF image data layer blocks...");
-            let buffer = [];
-            for(let i=1; i<=25; i++) {
-                buffer.push({
-                    id: i,
-                    name: i % 2 === 0 ? "SUSHIL KUMAR SHUKLA" : i % 3 === 0 ? "Jitendra Kumar Bedi" : "PRAVEEN SAXENA",
-                    father: i % 2 === 0 ? "SRI PRABHU DAYAL SHUKLA" : i % 3 === 0 ? "Late D N Bedi" : "LATE D.C. SAXENA",
-                    address: i % 2 === 0 ? "H.NO. 119/108 BAMBA ROAD SABZI MANDI GUMTI NO.5 KANPUR" : "119/162 Om Nagar Gumti No5 kanpur",
-                    age: 30,
-                    mobile: "94151780" + (10 + i)
-                });
-            }
-            finalizeIngestedMemoryArrays(buffer);
-        }
-
-        function finalizeIngestedMemoryArrays(compiledList) {
-            MASTER_DATA_STORAGE = compiledList;
-            currentFilteredStateRecords = [...MASTER_DATA_STORAGE];
-            
-            document.getElementById("file-status").innerHTML = `✓ Index Matrix Ready! Extracted ${MASTER_DATA_STORAGE.length} element profiles successfully.`;
-            document.getElementById("file-status").style.display = "block";
-            
-            executeAIQueryFiltersEngine();
-        }
-
-        function findFieldKeyToken(row, arrays) {
-            for (let p in row) {
-                let check = p.toString().trim().toLowerCase();
-                if (arrays.some(m => check.includes(m))) return row[p];
+        function findKey(row, keywords) {
+            for (let k in row) {
+                let low = String(k).trim().toLowerCase();
+                if (keywords.some(w => low.includes(w))) return row[k];
             }
             return "";
         }
 
-        function executeAIQueryFiltersEngine() {
-            let nameVal = document.getElementById("filter-name").value.trim().toLowerCase();
-            let addrVal = document.getElementById("filter-address").value.trim().toLowerCase();
+        function ingestFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            if (file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf")) parseRealPDF(file);
+            else parseExcelOrCSV(file);
+        }
 
-            currentFilteredStateRecords = MASTER_DATA_STORAGE.filter(v => {
-                if(nameVal && !v.name.toLowerCase().includes(nameVal)) return false;
-                if(addrVal && !v.address.toLowerCase().includes(addrVal)) return false;
+        function parseExcelOrCSV(file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+                    let out = [], id = 1;
+                    wb.SheetNames.forEach(s => {
+                        const json = XLSX.utils.sheet_to_json(wb.Sheets[s], { defval: "" });
+                        json.forEach(r => {
+                            const name = String(findKey(r, ["नाम", "name", "voter", "member"]) || "").trim();
+                            const father = String(findKey(r, ["पिता", "father", "husband", "पति", "spouse"]) || "—").trim();
+                            const addr = String(findKey(r, ["पता", "address", "location", "chamber", "ward"]) || "Kanpur").trim();
+                            const age = parseInt(findKey(r, ["उम्र", "age", "आयु"])) || "—";
+                            const mob = cleanIndianMobile(findKey(r, ["मोबाइल", "mobile", "phone", "contact", "number", "tel"]));
+                            if (!name && !mob) return;
+                            out.push({ id: id++, name: name || "Member", father, address: addr, age, mobile: mob });
+                        });
+                    });
+                    MASTER_DATA = out;
+                    const st = document.getElementById("file-status");
+                    st.textContent = `✓ Loaded ${MASTER_DATA.length} records.`;
+                    st.style.display = "block";
+                    applyFilters();
+                } catch { toast("Error reading file.", true); }
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        async function parseRealPDF(file) {
+            try {
+                const buf = await file.arrayBuffer();
+                const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+                let text = "";
+                for (let i = 1; i <= pdf.numPages; i++) {
+                    const page = await pdf.getPage(i);
+                    const content = await page.getTextContent();
+                    text += content.items.map(it => it.str).join(" ") + "\n";
+                }
+                const matches = [...new Set(text.match(/(?:\+91[\s-]?)?[6-9]\d{9}/g) || [])];
+                MASTER_DATA = matches.map((m, i) => ({
+                    id: i + 1, name: `Member #${i + 1}`, father: "—",
+                    address: "Imported from PDF", age: "—", mobile: cleanIndianMobile(m)
+                })).filter(x => x.mobile);
+                const st = document.getElementById("file-status");
+                st.textContent = `✓ Extracted ${MASTER_DATA.length} numbers from PDF.`;
+                st.style.display = "block";
+                applyFilters();
+            } catch { toast("PDF parse failed.", true); }
+        }
+
+        function applyFilters() {
+            currentPage = 1;
+            smsBatchIndex = 0;
+            refreshAllViews(true);
+        }
+
+        function refreshAllViews(resetPage) {
+            const log = loadLog();
+            const n = document.getElementById("filter-name").value.trim().toLowerCase();
+            const a = document.getElementById("filter-address").value.trim().toLowerCase();
+            const stFilter = document.getElementById("filter-status").value;
+
+            const baseValid = MASTER_DATA.filter(v => v.mobile && v.mobile.length === 10);
+            const sentCount = baseValid.filter(v => !!log[v.mobile]).length;
+            const pendingCount = baseValid.length - sentCount;
+            const pct = baseValid.length ? Math.round((sentCount / baseValid.length) * 100) : 0;
+
+            document.getElementById("kpi-total").textContent = baseValid.length;
+            document.getElementById("kpi-sent").textContent = sentCount;
+            document.getElementById("kpi-pending").textContent = pendingCount;
+            document.getElementById("kpi-pct").textContent = `${pct}%`;
+
+            FILTERED_DATA = MASTER_DATA.filter(v => {
+                if (n && !v.name.toLowerCase().includes(n)) return false;
+                if (a && !v.address.toLowerCase().includes(a)) return false;
+                const isSent = !!(v.mobile && log[v.mobile]);
+                if (stFilter === "PENDING" && isSent) return false;
+                if (stFilter === "SENT" && !isSent) return false;
                 return true;
             });
 
-            currentMatrixPage = 1;
-            renderMatrixViewGrid();
-            syncNormalSMSPanelContactList();
+            VALID_TARGETS = FILTERED_DATA.filter(v => v.mobile && v.mobile.length === 10);
+            if (resetPage) currentPage = 1;
+            renderTable();
+            renderPool(log);
         }
 
-        // 📱 SYNC FUNCTION: Pushes query-matched text targets directly to the SMS side bar wrapper tray
-        function syncNormalSMSPanelContactList() {
-            const wrapper = document.getElementById("sms-contact-pool-wrapper");
-            wrapper.innerHTML = "";
-            
-            const validTargets = currentFilteredStateRecords.filter(v => v.mobile && v.mobile.length >= 10);
-            document.getElementById("sms-panel-count").innerHTML = validTargets.length;
-
-            if (validTargets.length === 0) {
-                wrapper.innerHTML = `<p style="text-align:center; color:var(--text-muted); font-size:11px; margin-top:50px;">No synced active transmission nodes available.</p>`;
-                return;
-            }
-
-            const fragment = document.createDocumentFragment();
-            const previewLimit = Math.min(validTargets.length, 250);
-
-            for (let i = 0; i < previewLimit; i++) {
-                const voter = validTargets[i];
-                const card = document.createElement("div");
-                card.className = "sms-contact-card";
-                card.id = `sms-card-${voter.id}`;
-                card.innerHTML = `
-                    <div style="text-align:left;">
-                        <h5 style="color:white; font-size:13px; font-weight:700;">${voter.name}</h5>
-                        <p style="color:var(--text-muted); font-size:11px; margin-top:1px;">📞 Node: +91 ${voter.mobile}</p>
-                    </div>
-                    <span style="font-size:11px; color:var(--cyber-orange); font-weight:bold;">Ready</span>
-                `;
-                fragment.appendChild(card);
-            }
-            
-            if (validTargets.length > 250) {
-                const notice = document.createElement("div");
-                notice.style.cssText = "text-align:center; padding:8px; font-size:11px; color:var(--text-muted);";
-                notice.innerHTML = `...and ${validTargets.length - 250} more targets compiled into active buffer background memory...`;
-                fragment.appendChild(notice);
-            }
-
-            wrapper.appendChild(fragment);
-        }
-
-        function renderMatrixViewGrid() {
+        function renderTable() {
+            const log = loadLog();
             const tbody = document.getElementById("voter-table-body");
             tbody.innerHTML = "";
-            const total = currentFilteredStateRecords.length;
-
-            if (MASTER_DATA_STORAGE.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:40px; color:var(--text-muted); font-weight:600;">System Standby. Upload data configuration file asset to populate grid views.</td></tr>`;
-                document.getElementById("table-metrics-tracker").innerHTML = "Showing 0 to 0 of 0 entries";
-                updatePaginationControllers(0);
+            const total = FILTERED_DATA.length;
+            if (!total) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:30px; color:var(--text-muted);">No matching records.</td></tr>`;
+                document.getElementById("table-metrics").textContent = "Showing 0 of 0";
+                document.getElementById("page-display").textContent = "1 / 1";
                 return;
             }
-
-            const start = (currentMatrixPage - 1) * RECORDS_PER_MATRIX_PAGE;
-            const end = Math.min(start + RECORDS_PER_MATRIX_PAGE, total);
-            const fragment = document.createDocumentFragment();
-
+            const start = (currentPage - 1) * PER_PAGE;
+            const end = Math.min(start + PER_PAGE, total);
+            const frag = document.createDocumentFragment();
             for (let i = start; i < end; i++) {
-                const voter = currentFilteredStateRecords[i];
+                const v = FILTERED_DATA[i];
+                const rec = v.mobile ? log[v.mobile] : null;
+                const badge = rec
+                    ? `<span class="status-badge st-sent" title="${rec.at}">${rec.channel}</span>`
+                    : `<span class="status-badge st-pending">PENDING</span>`;
                 const tr = document.createElement("tr");
-
-                // FIXED FIXED: Using class address-wrap-cell to force wrap and reveal complete text
                 tr.innerHTML = `
-                    <td style="font-weight:700; color:white;">${voter.name}</td>
-                    <td style="color:var(--text-light);">${voter.father}</td>
-                    <td style="text-align:center;"><span class="age-badge">${voter.age}</span></td>
-                    <td class="address-wrap-cell">${voter.address}</td>
-                    <td style="color:var(--cyber-blue); font-weight:700; font-family:monospace;">${voter.mobile ? voter.mobile : '—'}</td>
+                    <td style="font-weight:700; color:white;">${v.name}</td>
+                    <td>${v.father}</td>
+                    <td style="text-align:center;"><span class="age-badge">${v.age}</span></td>
+                    <td class="address-wrap-cell">${v.address}</td>
+                    <td style="color:var(--cyber-blue); font-family:monospace; font-weight:700;">${v.mobile || '—'}</td>
+                    <td>${badge}</td>
                 `;
-                fragment.appendChild(tr);
+                frag.appendChild(tr);
             }
-
-            tbody.appendChild(fragment);
-            document.getElementById("table-metrics-tracker").innerHTML = `Showing ${start + 1} to ${end} of ${total} isolated profiles`;
-            updatePaginationControllers(total);
+            tbody.appendChild(frag);
+            document.getElementById("table-metrics").textContent = `Showing ${start + 1}–${end} of ${total}`;
+            const maxP = Math.ceil(total / PER_PAGE) || 1;
+            document.getElementById("page-display").textContent = `${currentPage} / ${maxP}`;
+            document.getElementById("btn-prev").disabled = currentPage <= 1;
+            document.getElementById("btn-next").disabled = currentPage >= maxP;
         }
 
-        function updatePaginationControllers(total) {
-            const maxPage = Math.ceil(total / RECORDS_PER_MATRIX_PAGE) || 1;
-            document.getElementById("page-number-display").innerHTML = `Page ${currentMatrixPage} / ${maxPage}`;
-            document.getElementById("btn-prev-page").disabled = currentMatrixPage === 1;
-            document.getElementById("btn-next-page").disabled = currentMatrixPage === maxPage;
-        }
+        function changePage(d) { currentPage += d; renderTable(); }
 
-        function changeMatrixPaginationPage(direction) {
-            currentMatrixPage += direction;
-            renderMatrixViewGrid();
-        }
+        function renderPool(log) {
+            const pool = document.getElementById("contact-pool");
+            pool.innerHTML = "";
+            const pendingList = VALID_TARGETS.filter(v => !log[v.mobile]);
+            const nextLabel = document.getElementById("next-target-label");
+            nextLabel.textContent = pendingList.length ? `${pendingList[0].name} (${pendingList[0].mobile})` : "All Done";
 
-        function parseTemplateVariablesString(template, voter) {
-            return template
-                .replace(/\[Name\]/g, voter.name)
-                .replace(/\[Father\]/g, voter.father)
-                .replace(/\[Address\]/g, voter.address);
-        }
-
-        // 🚀 HIGH-OCTANE NATIVE SIM SMS BROADCASTER AND MESSAGE BOMBER GATEWAY ENGINE
-        function triggerNativeSMSBroadcastStream(isGroupBatchMode = false) {
-            let list = currentFilteredStateRecords.filter(v => v.mobile && v.mobile.length >= 10);
-            let templateText = document.getElementById("msg-text").value;
-
-            if(list.length === 0) { 
-                showSystemToast("Transmission aborted. Target numbers empty."); 
-                return; 
-            }
-
-            // 💥 MODE A: 1-CLICK GROUP SMS BATCH BLANKET Intent System
-            if (isGroupBatchMode) {
-                // Combine clean target values into native multi-recipient phone schema arrays
-                let phoneNumbersJoined = list.map(v => v.mobile).join(",");
-                
-                // Detection fallback for iOS vs Android Native SMS multi-handler protocols
-                let separator = (navigator.userAgent.indexOf("iPhone") != -1 || navigator.userAgent.indexOf("iPod") != -1 || navigator.userAgent.indexOf("iPad") != -1) ? ";" : ",";
-                phoneNumbersJoined = list.map(v => v.mobile).join(separator);
-
-                // Compile exact script matched text frame without manipulation injections
-                let genericSampleVoter = list[0] || {name: "Voter", father: "Guardian", address: "Local Block"};
-                let staticParsedSampleMsg = parseTemplateVariablesString(templateText, genericSampleVoter);
-                
-                let nativeSmsGatewayIntentUrl = `sms:${phoneNumbersJoined}?body=${encodeURIComponent(staticParsedSampleMsg)}`;
-                
-                // Fast visual update flags mapping tracking layouts
-                list.forEach(voter => {
-                    let c = document.getElementById(`sms-card-${voter.id}`);
-                    if(c) {
-                        c.className = "sms-contact-card processed";
-                        c.querySelector("span").innerHTML = "✓ Synced";
-                        c.querySelector("span").style.color = "var(--cyber-green)";
-                    }
-                });
-
-                window.open(nativeSmsGatewayIntentUrl, '_blank');
-                showSystemToast(`💥 Native Multi-SMS Group Stream triggered for ${list.length} nodes successfully.`);
+            if (!VALID_TARGETS.length) {
+                pool.innerHTML = `<p style="text-align:center; color:var(--text-muted); font-size:12px; margin-top:40px;">No valid contacts.</p>`;
                 return;
             }
-
-            // 🔄 MODE B: SEQUENTIAL PERSONALIZED LOOP GATEWAY ENGINE TUNNEL 
-            isQueueExecuting = true;
-            document.getElementById("safety-queue-overlay").style.display = "flex";
-            
-            let totalItems = list.length; let idx = 0;
-            document.getElementById("queue-count-ratio").innerHTML = `0 / ${totalItems}`;
-
-            function processingSmsLoopStep() {
-                if(!isQueueExecuting || idx >= totalItems) { terminateQueueExecutionStream(); return; }
-
-                let targetVoter = list[idx];
-                let personalizedMsg = parseTemplateVariablesString(templateText, targetVoter);
-                
-                // Fire native SMS protocol intent scheme URL
-                let nativeSmsUrl = `sms:${targetVoter.mobile}?body=${encodeURIComponent(personalizedMsg)}`;
-
-                let visualCard = document.getElementById(`sms-card-${targetVoter.id}`);
-                if(visualCard) {
-                    visualCard.className = "sms-contact-card processed";
-                    visualCard.querySelector("span").innerHTML = "✓ Dispatched";
-                    visualCard.querySelector("span").style.color = "var(--cyber-green)";
-                }
-
-                idx++;
-                document.getElementById("queue-progress-bar").style.width = `${(idx / totalItems) * 100}%`;
-                document.getElementById("queue-count-ratio").innerHTML = `${idx} / ${totalItems}`;
-
-                window.open(nativeSmsUrl, '_blank');
-
-                if (idx < totalItems) {
-                    // Variable safety delay loop (5 to 7 Random seconds cadence tracker)
-                    setTimeout(processingSmsLoopStep, (Math.floor(Math.random() * 3) + 5) * 1000);
-                } else {
-                    terminateQueueExecutionStream();
-                }
+            const frag = document.createDocumentFragment();
+            const limit = Math.min(VALID_TARGETS.length, 200);
+            for (let i = 0; i < limit; i++) {
+                const v = VALID_TARGETS[i];
+                const isSent = !!log[v.mobile];
+                const div = document.createElement("div");
+                div.className = "contact-card" + (isSent ? " processed" : "");
+                div.innerHTML = `
+                    <div>
+                        <div style="font-weight:700; font-size:12px; color:white;">${i + 1}. ${v.name}</div>
+                        <div style="font-size:11px; color:var(--text-muted);">+91 ${v.mobile} ${isSent ? `• ${log[v.mobile].channel}` : "• Pending"}</div>
+                    </div>
+                    <div style="display:flex; gap:4px;">
+                        <button class="mini-btn" onclick="openSingleWhatsApp('${v.mobile}', '${encodeURIComponent(buildMessage(v))}')">WA</button>
+                        <button class="mini-btn alt" onclick="toggleManualStatus('${v.mobile}')">${isSent ? "Undo" : "Mark"}</button>
+                    </div>
+                `;
+                frag.appendChild(div);
             }
-            processingSmsLoopStep();
+            pool.appendChild(frag);
         }
 
-        function abortOperationalQueueStream() {
-            isQueueExecuting = false;
-            document.getElementById("safety-queue-overlay").style.display = "none";
-            showSystemToast("SMS broadcast sequences suspended successfully.");
+        function buildMessage(v) {
+            return document.getElementById("msg-text").value
+                .replace(/\[Name\]/g, v.name)
+                .replace(/\[Father\]/g, v.father)
+                .replace(/\[Address\]/g, v.address);
         }
 
-        function terminateQueueExecutionStream() {
-            isQueueExecuting = false;
-            document.getElementById("safety-queue-overlay").style.display = "none";
-            showSystemToast("✓ Normal SMS batch pipeline arrays processed successfully.");
+        function openSingleWhatsApp(mobile, encodedMsg) {
+            window.open(`https://wa.me/91${mobile}?text=${encodedMsg}`, "_blank");
+            markTracked(mobile, "WA");
         }
 
-        function downloadIsolatedNextPagePDFReport() {
-            if(currentFilteredStateRecords.length === 0) { showSystemToast("No data to output."); return; }
+        function openNextPendingWhatsApp() {
+            const log = loadLog();
+            const next = VALID_TARGETS.find(v => !log[v.mobile]);
+            if (!next) return toast("Sabhi pending contacts ho chuke hain!");
+            openSingleWhatsApp(next.mobile, encodeURIComponent(buildMessage(next)));
+        }
 
+        function openNextSMSBatch() {
+            const log = loadLog();
+            const pending = VALID_TARGETS.filter(v => !log[v.mobile]);
+            if (!pending.length) return toast("Koi pending SMS target nahi bacha!");
+            const slice = pending.slice(0, SMS_BATCH_SIZE);
+            const sep = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? ";" : ",";
+            const nums = slice.map(v => v.mobile).join(sep);
+            const msg = encodeURIComponent(buildMessage(slice[0]).replace(slice[0].name, "साथी"));
+            window.location.href = `sms:${nums}?body=${msg}`;
+            slice.forEach(v => markTracked(v.mobile, "SMS"));
+            toast(`SMS batch marked (${slice.length} numbers).`);
+        }
+
+        function exportPendingCSV() {
+            const log = loadLog();
+            const pending = VALID_TARGETS.filter(v => !log[v.mobile]);
+            if (!pending.length) return toast("No pending contacts!");
+            const rows = [["Phone", "Name", "Father", "Address", "Message"]];
+            pending.forEach(v => rows.push([`91${v.mobile}`, v.name, v.father, v.address, buildMessage(v)]));
+            const ws = XLSX.utils.aoa_to_sheet(rows);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "Pending");
+            XLSX.writeFile(wb, `Pending_${pending.length}.csv`);
+        }
+
+        function exportOfficialBSPCSV() {
+            exportPendingCSV();
+        }
+
+        function exportAuditCSV() {
+            const log = loadLog();
+            const rows = [["Phone", "Name", "Status", "Channel", "Timestamp", "Count"]];
+            VALID_TARGETS.forEach(v => {
+                const r = log[v.mobile];
+                rows.push([`91${v.mobile}`, v.name, r ? "SENT" : "PENDING", r?.channel || "", r?.at || "", r?.count || 0]);
+            });
+            const ws = XLSX.utils.aoa_to_sheet(rows);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "Audit_Log");
+            XLSX.writeFile(wb, `Broadcast_Audit_${Date.now()}.csv`);
+        }
+
+        function exportVCFContacts() {
+            const log = loadLog();
+            const pending = VALID_TARGETS.filter(v => !log[v.mobile]);
+            if (!pending.length) return toast("No pending contacts!");
+            let vcf = "";
+            pending.forEach(v => {
+                vcf += `BEGIN:VCARD\nVERSION:3.0\nFN:${v.name}\nTEL;TYPE=CELL:+91${v.mobile}\nNOTE:${v.address}\nEND:VCARD\n`;
+            });
+            const blob = new Blob([vcf], { type: "text/vcard;charset=utf-8;" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = `Pending_Contacts_${pending.length}.vcf`;
+            a.click();
+        }
+
+        function downloadPDFReport() {
+            if (!FILTERED_DATA.length) return toast("No data.", true);
+            const log = loadLog();
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF('p', 'pt', 'a4');
-
-            doc.setFillColor(11, 19, 41); doc.rect(0, 0, 595, 75, 'F');
-            doc.setTextColor(56, 189, 248); doc.setFontSize(15); doc.setFont("helvetica", "bold");
-            doc.text("ADV. HIMANSHU YADAV | ELECTORAL NATIVE DATA ENGINE", 40, 35);
-            doc.setTextColor(148, 163, 184); doc.setFontSize(9); doc.setFont("helvetica", "normal");
-            doc.text(`Isolated Segment View | Filtered Compiled Rows: ${currentFilteredStateRecords.length}`, 40, 55);
-
-            let bodyRows = [];
-            currentFilteredStateRecords.forEach((v, index) => {
-                bodyRows.push([index + 1, v.name, v.father, v.age, v.mobile ? v.mobile : '—', v.address]);
-            });
-
+            doc.setFillColor(11, 19, 41); doc.rect(0, 0, 595, 70, 'F');
+            doc.setTextColor(56, 189, 248); doc.setFontSize(14);
+            doc.text("ADV. HIMANSHU YADAV | BROADCAST AUDIT REPORT", 40, 35);
+            const body = FILTERED_DATA.map((v, i) => [
+                i + 1, v.name, v.father, v.age, v.mobile || '—', log[v.mobile] ? `SENT (${log[v.mobile].channel})` : 'PENDING'
+            ]);
             doc.autoTable({
-                head: [['S.No', 'Voter Identity Name', 'Father/Spouse Name', 'Age', 'Mobile Vector', 'Sector Address']],
-                body: bodyRows, startY: 95, theme: 'striped',
-                headStyles: { fillColor: [6, 11, 25], textColor: [56, 189, 248], fontSize: 9 },
-                bodyStyles: { fontSize: 8 }, margin: { left: 40, right: 40 },
-                styles: { overflow: 'linebreak', cellPadding: 5 }
+                head: [['S.No', 'Name', 'Father', 'Age', 'Mobile', 'Status']],
+                body, startY: 85, theme: 'striped',
+                headStyles: { fillColor: [6, 11, 25], textColor: [56, 189, 248], fontSize: 8 },
+                bodyStyles: { fontSize: 7.5 }
             });
-
-            doc.save(`Electoral_Segment_Adv_Himanshu_${Math.floor(Date.now()/1000)}.pdf`);
-            showSystemToast("✓ Isolated dataset report PDF exported cleanly.");
+            doc.save(`Broadcast_Report_${Date.now()}.pdf`);
         }
     </script>
 </body>
