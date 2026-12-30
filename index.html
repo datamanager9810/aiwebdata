@@ -3,67 +3,80 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AreaData Pro v10.0 — Smart Directory, Caste/Area/Name Search & Photo Extractor</title>
-  <!-- Tailwind CSS -->
+  <title>AreaData Pro v11.0 — Intelligent Directory, Caste/Area/Name Engine & Photo Extractor</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- SheetJS for Excel/CSV -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <!-- PDF.js for PDF text + embedded photo extraction -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <!-- jsPDF & AutoTable for PDF Download -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', sans-serif; background: radial-gradient(circle at top right, #1e293b, #0f172a 55%, #020617); color: #f8fafc; }
-    .glass { background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(14px); border: 1px solid rgba(148, 163, 184, 0.16); }
-    .card-hover:hover { transform: translateY(-2px); border-color: rgba(56, 189, 248, 0.6); box-shadow: 0 12px 28px -8px rgba(14, 165, 233, 0.25); }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 15% 10%, #1e293b 0%, #0f172a 45%, #020617 100%);
+      color: #f8fafc;
+    }
+    .glass {
+      background: rgba(15, 23, 42, 0.80);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .card-hover {
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.65);
+      box-shadow: 0 12px 26px -8px rgba(14, 165, 233, 0.25);
+    }
     .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
     .scrollbar-thin::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
     .tab-active { background: #0284c7; color: #fff; border-color: #38bdf8; }
   </style>
 </head>
-<body class="min-h-screen p-3 md:p-6">
+<body class="min-h-screen p-3 md:p-5">
 
-  <!-- Login Gate Overlay -->
+  <!-- ====== LOGIN GATE ====== -->
   <div id="loginGate" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/95 backdrop-blur-md p-4">
     <div class="w-full max-w-md glass rounded-2xl p-6 md:p-8 shadow-2xl border border-slate-700/80">
-      <div class="flex items-center gap-3 mb-4">
-        <span class="px-2.5 py-1 text-xs font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 rounded-full">SECURE ACCESS</span>
-        <span class="text-xs text-slate-400">Himanshu Yadav</span>
+      <div class="flex items-center justify-between mb-4">
+        <span class="px-2.5 py-1 text-xs font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 rounded-full">v11.0 SECURE</span>
+        <span class="text-xs text-slate-400 font-medium">Himanshu Yadav</span>
       </div>
-      <h2 class="text-2xl font-bold text-white">AreaData Pro v10 Login</h2>
-      <p class="text-xs text-slate-400 mt-1">Dashboard kholne ke liye apni User ID aur Password dalein.</p>
+      <h2 class="text-2xl font-extrabold text-white">AreaData Pro Login</h2>
+      <p class="text-xs text-slate-400 mt-1">Dashboard access karne ke liye apni User ID aur Password dalein.</p>
       <form onsubmit="handleLogin(event)" class="mt-6 space-y-4">
         <div>
-          <label class="block text-xs text-slate-300 mb-1.5">User ID</label>
+          <label class="block text-xs text-slate-300 font-medium mb-1.5">User ID</label>
           <input type="text" id="loginUserId" required autocomplete="username" placeholder="User ID dalein"
             class="w-full px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-700 focus:border-sky-400 focus:outline-none text-sm text-white" />
         </div>
         <div>
-          <label class="block text-xs text-slate-300 mb-1.5">Password</label>
+          <label class="block text-xs text-slate-300 font-medium mb-1.5">Password</label>
           <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Password dalein"
             class="w-full px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-700 focus:border-sky-400 focus:outline-none text-sm text-white" />
         </div>
         <p id="loginError" class="text-xs text-rose-400 hidden">Galat User ID ya Password! Kripya sahi details dalein.</p>
-        <button type="submit" class="w-full py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold transition">
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold transition shadow-lg shadow-sky-600/20">
           Login Karein
         </button>
       </form>
     </div>
   </div>
 
-  <!-- Detail Modal (with Photo) -->
+  <!-- ====== FULL RECORD DETAIL MODAL ====== -->
   <div id="detailModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4" onclick="if(event.target===this) closeModal()">
     <div class="w-full max-w-2xl glass rounded-2xl p-6 shadow-2xl border border-slate-600/70 max-h-[90vh] overflow-y-auto scrollbar-thin">
       <div class="flex items-start justify-between gap-4 border-b border-slate-700/70 pb-4 mb-4">
         <div class="flex items-center gap-4">
-          <div id="modalPhotoWrap" class="w-24 h-24 rounded-xl bg-slate-800 border border-slate-600 overflow-hidden flex items-center justify-center shrink-0">
-            <span class="text-3xl text-slate-500">👤</span>
-          </div>
+          <div id="modalPhotoWrap" class="w-24 h-24 rounded-2xl bg-slate-800 border border-slate-600 overflow-hidden flex items-center justify-center shrink-0 shadow-lg"></div>
           <div>
-            <h3 id="modalTitle" class="text-xl font-bold text-white">Member Details</h3>
+            <h3 id="modalTitle" class="text-xl font-bold text-white leading-snug">Member Details</h3>
             <p id="modalSub" class="text-xs text-sky-400 mt-1"></p>
+            <div class="flex gap-2 mt-2.5">
+              <button onclick="copyModalDetails()" class="px-2.5 py-1 rounded-md bg-sky-600/25 hover:bg-sky-600/40 border border-sky-500/40 text-sky-300 text-[11px] font-semibold transition">📋 Copy Details</button>
+              <button onclick="downloadSingleCardPDF()" class="px-2.5 py-1 rounded-md bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-500/40 text-emerald-300 text-[11px] font-semibold transition">📄 Save Card PDF</button>
+            </div>
           </div>
         </div>
         <button onclick="closeModal()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold">✕ Close</button>
@@ -72,21 +85,21 @@
     </div>
   </div>
 
-  <!-- Header -->
-  <header class="max-w-7xl mx-auto mb-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+  <!-- ====== HEADER ====== -->
+  <header class="max-w-7xl mx-auto mb-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
     <div>
       <div class="flex items-center gap-2.5">
-        <span class="px-2.5 py-1 text-xs font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 rounded-full">v10.0 INTELLIGENT</span>
-        <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-white">AreaData Pro Command</h1>
+        <span class="px-2.5 py-0.5 text-[11px] font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 rounded-full">v11.0 PRO ENGINE</span>
+        <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-white">AreaData Command</h1>
       </div>
-      <p class="text-xs md:text-sm text-slate-400 mt-1">Name • Caste / Surname • Address / Area • Mobile Search • PDF Photo Card Directory • Export PDF</p>
+      <p class="text-xs text-slate-400 mt-1">Smart PDF Spatial Parser • Auto Photo Pairing • Clean Area &amp; Caste Analytics • Instant PDF Export</p>
     </div>
     <div class="flex flex-wrap gap-2">
-      <button onclick="downloadFilteredPDF()" id="btnPdf" disabled class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold transition flex items-center gap-1.5">
+      <button onclick="downloadFilteredPDF()" id="btnPdf" disabled class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-lg shadow-emerald-600/20">
         <span>📄</span> Download Filtered PDF
       </button>
-      <button onclick="downloadGroupSummaryPDF()" id="btnGroupPdf" disabled class="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold transition flex items-center gap-1.5">
-        <span>📊</span> Download Group Summary PDF
+      <button onclick="downloadGroupSummaryPDF()" id="btnGroupPdf" disabled class="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-lg shadow-indigo-600/20">
+        <span>📊</span> Download Summary PDF
       </button>
       <button onclick="logoutDashboard()" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-medium transition">
         Logout
@@ -94,42 +107,46 @@
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto space-y-5">
+  <main class="max-w-7xl mx-auto space-y-4">
 
-    <!-- Upload & Stats Bar -->
-    <section class="glass rounded-2xl p-4 md:p-5 shadow-xl">
+    <!-- ====== UPLOAD & LIVE METRICS ====== -->
+    <section class="glass rounded-2xl p-4 shadow-xl">
       <div class="flex flex-col lg:flex-row gap-4 items-center justify-between">
         <label for="fileInput" class="w-full lg:w-auto flex-1 cursor-pointer border-2 border-dashed border-slate-600 hover:border-sky-400 rounded-xl p-4 transition flex items-center justify-center gap-4 bg-slate-900/50">
-          <div class="text-3xl">📂</div>
+          <div class="text-3xl">⚡</div>
           <div>
             <p class="font-semibold text-white text-sm md:text-base">PDF ya Excel (.xlsx, .xls, .csv) File Upload Karein</p>
-            <p class="text-xs text-slate-400 mt-0.5">PDF ke andar photo aur saari details automatically read hogi (100% browser mein, private)</p>
+            <p class="text-xs text-slate-400 mt-0.5">Name, Mobile, Address, Area, Caste aur Photos sab automatically alag-alag detect honge</p>
           </div>
           <input type="file" id="fileInput" accept=".xlsx,.xls,.csv,.pdf" class="hidden" onchange="handleFileUpload(event)" />
         </label>
 
-        <div class="w-full lg:w-96 space-y-2">
+        <div class="w-full lg:w-[420px] space-y-2">
           <div class="flex justify-between text-xs text-slate-400">
-            <span id="statusText">Ready for file upload...</span>
-            <span id="progressPct">0%</span>
+            <span id="statusText" class="truncate pr-2">Ready for file upload...</span>
+            <span id="progressPct" class="font-semibold text-sky-400">0%</span>
           </div>
-          <div class="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
-            <div id="progressBar" class="bg-gradient-to-r from-sky-500 to-emerald-400 h-2.5 transition-all duration-200" style="width: 0%"></div>
+          <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+            <div id="progressBar" class="bg-gradient-to-r from-sky-500 via-cyan-400 to-emerald-400 h-2 transition-all duration-200" style="width: 0%"></div>
           </div>
-          <div class="grid grid-cols-4 gap-2 text-center pt-1">
-            <div class="bg-slate-900/70 rounded-lg py-1.5 px-1 border border-slate-700/60">
+          <div class="grid grid-cols-5 gap-1.5 text-center pt-0.5">
+            <div class="bg-slate-900/80 rounded-lg py-1.5 px-1 border border-slate-700/60">
               <div class="text-[10px] text-slate-400">Total</div>
               <div id="statTotal" class="text-sm font-bold text-sky-400">0</div>
             </div>
-            <div class="bg-slate-900/70 rounded-lg py-1.5 px-1 border border-slate-700/60">
+            <div class="bg-slate-900/80 rounded-lg py-1.5 px-1 border border-slate-700/60">
               <div class="text-[10px] text-slate-400">Showing</div>
               <div id="statShown" class="text-sm font-bold text-emerald-400">0</div>
             </div>
-            <div class="bg-slate-900/70 rounded-lg py-1.5 px-1 border border-slate-700/60">
+            <div class="bg-slate-900/80 rounded-lg py-1.5 px-1 border border-slate-700/60">
               <div class="text-[10px] text-slate-400">Areas</div>
               <div id="statAreas" class="text-sm font-bold text-amber-400">0</div>
             </div>
-            <div class="bg-slate-900/70 rounded-lg py-1.5 px-1 border border-slate-700/60">
+            <div class="bg-slate-900/80 rounded-lg py-1.5 px-1 border border-slate-700/60">
+              <div class="text-[10px] text-slate-400">Castes</div>
+              <div id="statCastes" class="text-sm font-bold text-violet-400">0</div>
+            </div>
+            <div class="bg-slate-900/80 rounded-lg py-1.5 px-1 border border-slate-700/60">
               <div class="text-[10px] text-slate-400">Photos</div>
               <div id="statPhotos" class="text-sm font-bold text-pink-400">0</div>
             </div>
@@ -138,99 +155,113 @@
       </div>
     </section>
 
-    <!-- Multi-Field Smart Search Panel -->
-    <section class="glass rounded-2xl p-4 md:p-5 shadow-xl space-y-3">
-      <div class="flex items-center justify-between">
-        <h2 class="text-sm font-bold text-white flex items-center gap-2"><span>🔍</span> Smart Filter & Multi-Search (Ek saath ya alag-alag search karein)</h2>
+    <!-- ====== MULTI-FIELD SEARCH + ACTIVE FILTER CHIPS ====== -->
+    <section class="glass rounded-2xl p-4 shadow-xl space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm font-bold text-white flex items-center gap-2">
+          <span>🔍</span> Smart Multi-Search
+          <span class="text-[11px] font-normal text-slate-400">(Alag-alag ya ek saath search karein)</span>
+        </h2>
         <div class="flex items-center gap-2">
           <button onclick="setViewMode('cards')" id="btnViewCards" class="px-2.5 py-1 rounded-md text-xs font-semibold border border-sky-400 bg-sky-600 text-white">🪪 Card + Photo</button>
           <button onclick="setViewMode('table')" id="btnViewTable" class="px-2.5 py-1 rounded-md text-xs font-semibold border border-slate-600 bg-slate-800 text-slate-300">📋 Table</button>
-          <button onclick="resetFilters()" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-rose-600/80 hover:bg-rose-500 text-white">Reset</button>
+          <button onclick="resetAllFilters()" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-rose-600/85 hover:bg-rose-500 text-white transition">↺ Reset All</button>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
         <div>
-          <label class="block text-[11px] text-sky-300 font-semibold mb-1">👤 Name Wise Search</label>
-          <input type="text" id="qName" oninput="applyFilters()" placeholder="Naam likhein..."
+          <label class="block text-[11px] text-sky-300 font-semibold mb-1">👤 Name Wise</label>
+          <input type="text" id="qName" oninput="onSearchInput('name')" placeholder="Naam likhein..."
             class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 focus:border-sky-400 focus:outline-none text-xs text-white" />
         </div>
         <div>
           <label class="block text-[11px] text-amber-300 font-semibold mb-1">🏷️ Caste / Surname Wise</label>
-          <input type="text" id="qCaste" oninput="applyFilters()" placeholder="Jaise: Yadav, Tiwari, Verma..."
+          <input type="text" id="qCaste" oninput="onSearchInput('caste')" placeholder="Yadav, Tiwari, Sethi..."
             class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 focus:border-amber-400 focus:outline-none text-xs text-white" />
         </div>
         <div>
           <label class="block text-[11px] text-emerald-300 font-semibold mb-1">📍 Address / Area Wise</label>
-          <input type="text" id="qAddress" oninput="applyFilters()" placeholder="Kidwai Nagar, M Block..."
+          <input type="text" id="qAddress" oninput="onSearchInput('address')" placeholder="Kidwai Nagar, M Block..."
             class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 focus:border-emerald-400 focus:outline-none text-xs text-white" />
         </div>
         <div>
           <label class="block text-[11px] text-indigo-300 font-semibold mb-1">📞 Mobile / ID Wise</label>
-          <input type="text" id="qContact" oninput="applyFilters()" placeholder="98765... ya Enrollment No."
+          <input type="text" id="qContact" oninput="onSearchInput('contact')" placeholder="Mobile ya Enrollment No."
             class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 focus:border-indigo-400 focus:outline-none text-xs text-white" />
         </div>
         <div>
-          <label class="block text-[11px] text-pink-300 font-semibold mb-1">🌐 Kuch Bhi (Any Detail)</label>
-          <input type="text" id="qAny" oninput="applyFilters()" placeholder="Koi bhi word/number..."
+          <label class="block text-[11px] text-pink-300 font-semibold mb-1">🌐 Any Detail (Universal)</label>
+          <input type="text" id="qAny" oninput="onSearchInput('any')" placeholder="Koi bhi shabd ya number..."
             class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 focus:border-pink-400 focus:outline-none text-xs text-white" />
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-2 pt-2 border-t border-slate-800 text-xs">
-        <div class="flex items-center gap-2">
+      <!-- Active Filter Chips Bar -->
+      <div id="activeChipsBar" class="hidden flex-wrap items-center gap-2 pt-2 border-t border-slate-800/80">
+        <span class="text-[11px] text-slate-400 font-medium">Active Filters:</span>
+        <div id="activeChipsWrap" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Auto-Detected Columns (Collapsible/Clean) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 pt-2 border-t border-slate-800/80 text-xs">
+        <div class="flex items-center gap-1.5">
           <span class="text-slate-400 whitespace-nowrap">Name Col:</span>
           <select id="colName" onchange="rebuildGroups(); applyFilters();" class="flex-1 px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200"></select>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5">
           <span class="text-slate-400 whitespace-nowrap">Address Col:</span>
           <select id="colAddr" onchange="rebuildGroups(); applyFilters();" class="flex-1 px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200"></select>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5">
+          <span class="text-slate-400 whitespace-nowrap">Mobile Col:</span>
+          <select id="colMobile" onchange="applyFilters();" class="flex-1 px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200"></select>
+        </div>
+        <div class="flex items-center gap-1.5">
           <span class="text-slate-400 whitespace-nowrap">Caste Col:</span>
           <select id="colCaste" onchange="rebuildGroups(); applyFilters();" class="flex-1 px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200"></select>
         </div>
       </div>
     </section>
 
-    <!-- Main Layout: Sidebar Analytics + Records View -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+    <!-- ====== MAIN SPLIT: LEFT ANALYTICS + RIGHT RECORDS ====== -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
 
-      <!-- Left: Auto Group Summary (Area / Caste Toggle) -->
+      <!-- Left Sidebar: Area Wise / Caste Wise Analytics -->
       <aside class="lg:col-span-4 glass rounded-2xl p-4 shadow-xl flex flex-col max-h-[760px]">
         <div class="flex items-center justify-between gap-2 mb-3">
-          <div class="flex gap-1.5 bg-slate-900 p-1 rounded-lg border border-slate-700/70">
+          <div class="flex gap-1 bg-slate-900 p-1 rounded-lg border border-slate-700/70">
             <button onclick="switchGroupTab('area')" id="tabArea" class="px-3 py-1.5 rounded-md text-xs font-semibold tab-active transition">📍 Area Wise</button>
             <button onclick="switchGroupTab('caste')" id="tabCaste" class="px-3 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white transition">🏷️ Caste/Surname</button>
           </div>
-          <button onclick="clearGroupFilter()" class="text-xs text-sky-400 hover:underline">Show All</button>
+          <button onclick="clearSidebarFilters()" class="text-xs text-sky-400 hover:underline font-medium">Show All</button>
         </div>
 
-        <input type="text" id="groupSearch" oninput="renderGroupList()" placeholder="List mein search karein..."
+        <input type="text" id="groupSearch" oninput="renderGroupList()" placeholder="Area ya Caste list mein search karein..."
           class="w-full px-3 py-2 mb-3 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:border-sky-400 focus:outline-none" />
 
         <div id="groupListContainer" class="flex-1 overflow-y-auto scrollbar-thin space-y-2 pr-1">
-          <div class="text-xs text-slate-500 text-center py-12">File upload karne ke baad Area-wise aur Caste/Surname-wise count yahan dikhega.</div>
+          <div class="text-xs text-slate-500 text-center py-14">File upload karne ke baad Area-wise aur Caste/Surname-wise accurate count yahan dikhega.</div>
         </div>
       </aside>
 
-      <!-- Right: Records (Card Grid with Photos OR Full Table) -->
+      <!-- Right Panel: Cards + Photos OR Table -->
       <section class="lg:col-span-8 glass rounded-2xl p-4 shadow-xl flex flex-col max-h-[760px]">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div>
-            <h2 class="text-base font-bold text-white" id="resultsTitle">All Records</h2>
+          <div class="min-w-0">
+            <h2 class="text-base font-bold text-white truncate" id="resultsTitle">All Records</h2>
             <p class="text-xs text-slate-400" id="resultsSub">File upload karein</p>
           </div>
-          <div class="flex items-center gap-2 text-xs">
-            <button onclick="prevPage()" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600">Prev</button>
-            <span id="pageInfo" class="text-slate-300 px-1">Page 1 / 1</span>
-            <button onclick="nextPage()" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600">Next</button>
+          <div class="flex items-center gap-2 text-xs shrink-0">
+            <button onclick="prevPage()" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 transition">Prev</button>
+            <span id="pageInfo" class="text-slate-300 px-1 font-medium">Page 1 / 1</span>
+            <button onclick="nextPage()" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 transition">Next</button>
           </div>
         </div>
 
-        <!-- Card View with Photos -->
+        <!-- Card Grid View -->
         <div id="cardsContainer" class="flex-1 overflow-y-auto scrollbar-thin grid grid-cols-1 sm:grid-cols-2 gap-3 pr-1">
-          <div class="col-span-full text-center text-slate-500 text-xs py-16">Koi data load nahi hua hai. PDF ya Excel upload karein.</div>
+          <div class="col-span-full text-center text-slate-500 text-xs py-16">Koi data load nahi hua hai. Upar PDF ya Excel file upload karein.</div>
         </div>
 
         <!-- Table View -->
@@ -246,10 +277,10 @@
   </main>
 
   <script>
-    // ====== LOGIN GATE ======
+    // ====== 1. LOGIN GATE ======
     const AUTH_USER = 'adv@himanshu9810';
     const AUTH_PASS = 'adv@himanshu14791';
-    const AUTH_KEY = 'areadata_v10_auth';
+    const AUTH_KEY = 'areadata_v11_auth';
 
     function checkAuth() {
       const ok = sessionStorage.getItem(AUTH_KEY) === '1';
@@ -275,13 +306,13 @@
     }
     checkAuth();
 
-    // ====== PDF.js SETUP ======
+    // ====== 2. PDF.JS WORKER ======
     if (window.pdfjsLib) {
       pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
 
-    // ====== STATE ======
-    let rawData = [];       // Array of row objects; may include _photo (data URL)
+    // ====== 3. GLOBAL STATE ======
+    let rawData = [];
     let headers = [];
     let filteredData = [];
     let areaGroups = [];
@@ -291,6 +322,8 @@
     let activeCaste = '';
     let viewMode = 'cards';
     let currentPage = 1;
+    let currentModalRow = null;
+    let searchTimer = null;
     const PAGE_SIZE = 60;
 
     function setProgress(text, pct) {
@@ -299,12 +332,70 @@
       document.getElementById('progressBar').style.width = pct + '%';
     }
 
-    // ====== FILE UPLOAD HANDLER ======
+    // ====== 4. SURNAME & AREA DICTIONARIES (ZERO POLLUTION) ======
+    const SURNAME_LIST = [
+      'Yadav','Tiwari','Sharma','Verma','Singh','Mishra','Gupta','Shukla','Dubey','Pandey','Tripathi','Chauhan',
+      'Srivastava','Saxena','Jain','Agarwal','Agrawal','Maurya','Kushwaha','Patel','Saini','Pal','Sahu','Dwivedi',
+      'Bajpai','Dixit','Awasthi','Katiyar','Nigam','Tandon','Mehrotra','Kapoor','Khanna','Chaudhary','Rajput',
+      'Thakur','Bhadauria','Bhadouriya','Sengar','Tomar','Rathore','Gaur','Pathak','Chaturvedi','Upadhyay','Trivedi',
+      'Sethi','Arora','Malhotra','Bhatia','Grover','Luthra','Oberoi','Bajaj','Ahuja','Khurana','Sachdeva','Batra',
+      'Khan','Ansari','Siddiqui','Qureshi','Ali','Husain','Hussain','Ahmed','Ahmad','Sheikh','Rizvi','Zaidi','Hashmi',
+      'Bano','Begum','Khatoon','Farooqui','Usmani','Mansoori','Abbasi','Gautam','Kori','Valmiki','Sonkar','Nishad',
+      'Bind','Prajapati','Chaurasia','Jaiswal','Seth','Rastogi','Bharti','Paswan','Ahirwar','Kamble','Sankhwar',
+      'Dohare','Rawat','Bisht','Joshi','Pant','Bhatt','Pande','Kulkarni','Deshmukh','Shinde','Pawar','Jadhav',
+      'Srivastav','Kashyap','Vishwakarma','Lohar','Soni','Swarnkar','Kesarwani','Barnwal','Omar','Agrahari','Modi',
+      'Goyal','Bansal','Mittal','Singhal','Garg','Goel','Khandelwal','Maheshwari','Porwal','Chandel','Parihar',
+      'Dikshit','Agnihotri','Vajpayee','Shastri','Goswami','Giri','Puri','Bhardwaj','Kaushik','Tyagi','Rana',
+      'Solanki','Sisodia','Parmar','Panwar','Chahar','Dagar','Malik','Hooda','Gill','Sandhu','Dhillon','Sodhi',
+      'Bedi','Suri','Nanda','Kohli','Chopra','Mehta','Bhatnagar','Mathur','Johari','Kulshrestha','Asthana','Khare'
+    ];
+
+    // Words that must NEVER be classified as a Caste/Surname
+    const NON_CASTE_WORDS = new Set([
+      'purwa','nawabganj','dehat','kanpur','nagar','block','colony','road','ward','mohalla','tehsil','district',
+      'uttar','pradesh','india','pin','code','advocate','adv','shri','smt','km','kumari','late','mr','mrs','ms',
+      'dr','ramesh','suresh','rajesh','mukesh','dinesh','mahesh','naresh','umesh','ganesh','rakesh','lokesh',
+      'hitesh','yogesh','nitin','amit','sumit','rohit','mohit','ankit','arun','varun','tarun','vijay','ajay',
+      'sanjay','manoj','vinod','pramod','ashok','alok','deepak','pankaj','neeraj','dheeraj','suraj','ravi',
+      'kavi','anil','sunil','kapil','nikhil','rahul','vipul','atul','kunal','vishal','vikas','prakash','akash',
+      'subhash','santosh','ashish','manish','harish','girish','satish','nitish','abhishek','himanshu','anshu',
+      'priya','pooja','neha','sneha','rekha','seema','reema','meena','geeta','sita','rita','anita','sunita',
+      'kavita','savita','babita','mamta','shweta','divya','kiran','suman','kusum','lata','asha','usha','nisha',
+      'kidwai','yashoda','govind','swaroop','kakadeo','barra','kalyanpur','civil','lines','shyam','lal','bangla',
+      'awas','vikas','sector','phase','enclave','vihar','puram','bagh','kunj','ganj','chowk','market','lane',
+      'house','plot','flat','floor','near','opp','behind','front','chauraha','crossing','station','gate','court',
+      'bar','association','member','serial','page','mobile','phone','contact','address','name','father','husband',
+      'son','daughter','wife','enrollment','registration','date','birth','year','chamber','office','residence'
+    ]);
+
+    const KNOWN_LOCALITIES = [
+      'Kidwai Nagar','Yashoda Nagar','Govind Nagar','Swaroop Nagar','Civil Lines','Shyam Nagar','Kakadeo',
+      'Kalyanpur','Barra','Nawabganj','Lal Bangla','Awas Vikas','Tilak Nagar','Arya Nagar','Ashok Nagar',
+      'Kaushalpuri','Gumti','Darshan Purwa','Jajmau','Panki','Ratan Lal Nagar','Gujaini','Naubasta','Keshav Nagar',
+      'Saket Nagar','Juhi','Babupurwa','Chakeri','Rawatpur','Sharda Nagar','Geeta Nagar','Vikas Nagar','Indira Nagar',
+      'Azad Nagar','Vishnupuri','Harsh Nagar','Gandhi Nagar','Nehru Nagar','Shastri Nagar','Pandu Nagar','Sarvodaya Nagar',
+      'Lajpat Nagar','Model Town','Mall Road','Birhana Road','General Ganj','Collectorganj','Gwaltoli','Colonelganj',
+      'Chaman Ganj','Becon Ganj','Moolganj','Nayaganj','Halsey Road','Bithoor','Mandhana','Sachendi','Ghatampur',
+      'Bilhaur','Unnao','Shuklaganj','Kanpur Dehat','Rania','Akbarpur','KDA Colony','Defence Colony','Cantt'
+    ];
+
+    function toTitleCase(str) {
+      return String(str || '').toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+    }
+
+    function getInitials(name) {
+      const parts = String(name || '').replace(/[^A-Za-z\s]/g, '').trim().split(/\s+/).filter(Boolean);
+      if (parts.length === 0) return 'ID';
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    // ====== 5. FILE UPLOAD ROUTER ======
     async function handleFileUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
       const t0 = performance.now();
-      setProgress('Reading ' + file.name + '...', 10);
+      setProgress('Reading ' + file.name + '...', 8);
       rawData = [];
       headers = [];
       activeArea = '';
@@ -313,13 +404,13 @@
       try {
         const ext = file.name.split('.').pop().toLowerCase();
         if (ext === 'pdf') {
-          await parsePDFWithPhotos(file);
+          await parsePDFSpatial(file);
         } else {
           await parseSpreadsheet(file);
         }
 
         if (rawData.length === 0) {
-          setProgress('File mein koi readable record nahi mila.', 0);
+          setProgress('File mein koi valid record nahi mila.', 0);
           return;
         }
 
@@ -340,20 +431,26 @@
       }
     }
 
-    // ====== EXCEL / CSV PARSER ======
+    // ====== 6. EXCEL / CSV PARSER ======
     function parseSpreadsheet(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (evt) => {
-          setProgress('Parsing Excel/CSV...', 55);
+          setProgress('Parsing Excel/CSV rows...', 50);
           setTimeout(() => {
             try {
               const data = new Uint8Array(evt.target.result);
               const wb = XLSX.read(data, { type: 'array', dense: true });
               const ws = wb.Sheets[wb.SheetNames[0]];
               const json = XLSX.utils.sheet_to_json(ws, { defval: '' });
-              rawData = json;
-              headers = json.length > 0 ? Object.keys(json[0]) : [];
+              rawData = json.map(row => {
+                const cleanRow = {};
+                for (const k of Object.keys(row)) {
+                  cleanRow[k.trim()] = row[k];
+                }
+                return cleanRow;
+              });
+              headers = rawData.length > 0 ? Object.keys(rawData[0]) : [];
               resolve();
             } catch (err) { reject(err); }
           }, 20);
@@ -363,163 +460,262 @@
       });
     }
 
-    // ====== PDF TEXT + EMBEDDED IMAGE/PHOTO EXTRACTOR ======
-    async function parsePDFWithPhotos(file) {
+    // ====== 7. SPATIAL PDF PARSER (TEXT + COORDINATE-PAIRED PHOTOS) ======
+    function multiplyMatrix(m1, m2) {
+      return [
+        m1[0]*m2[0] + m1[2]*m2[1],
+        m1[1]*m2[0] + m1[3]*m2[1],
+        m1[0]*m2[2] + m1[2]*m2[3],
+        m1[1]*m2[2] + m1[3]*m2[3],
+        m1[0]*m2[4] + m1[2]*m2[5] + m1[4],
+        m1[1]*m2[4] + m1[3]*m2[5] + m1[5]
+      ];
+    }
+
+    function parseFieldsFromText(fullText) {
+      const mobileMatch = fullText.match(/(?:\+91[\s-]?)?[6-9]\d{9}/);
+      const mobile = mobileMatch ? mobileMatch[0].replace(/\D/g, '').slice(-10) : '';
+
+      const idMatch = fullText.match(/\b(?:UP|COP|EN|REG|ID)[\s\/-]*\d{2,6}(?:[\s\/-]\d{2,4})?\b/i);
+      const enrollId = idMatch ? idMatch[0] : '';
+
+      const segments = fullText.split(/\s*\|\s*/).map(s => s.trim()).filter(Boolean);
+      let name = '';
+      let addrParts = [];
+
+      for (let i = 0; i < segments.length; i++) {
+        const seg = segments[i];
+        const cleaned = seg.replace(/^(?:Name|Naam|Adv\.?|Advocate|S\.?\s*No\.?|Sr\.?\s*No\.?)\s*[:.-]?\s*/i, '').trim();
+        if (!name && cleaned.length >= 3 && /[A-Za-z]{3,}/.test(cleaned) && !/^\d+$/.test(cleaned) && !/^(?:Address|Mob|Phone|Tel|Res|Off)/i.test(seg)) {
+          // Strip trailing mobile or address label from name
+          name = cleaned.replace(/(?:\+91[\s-]?)?[6-9]\d{9}.*$/, '').replace(/\b(?:S\/o|D\/o|W\/o|R\/o|Add|Address)\b.*$/i, '').trim();
+          if (name.length > 55) name = name.slice(0, 55).trim();
+        } else {
+          addrParts.push(seg);
+        }
+      }
+
+      if (!name && segments.length > 0) name = segments[0].slice(0, 55);
+      const address = addrParts.length > 0 ? addrParts.join(', ') : fullText;
+
+      return { name, mobile, enrollId, address };
+    }
+
+    async function parsePDFSpatial(file) {
       const arrayBuffer = await file.arrayBuffer();
       const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
       const numPages = pdf.numPages;
       const records = [];
 
       for (let p = 1; p <= numPages; p++) {
-        setProgress(`Reading PDF page ${p}/${numPages} (text + photos)...`, Math.round((p / numPages) * 90));
+        setProgress(`Extracting PDF page ${p}/${numPages} (text + photos)...`, Math.round((p / numPages) * 88));
         const page = await pdf.getPage(p);
 
-        // 1. Extract text lines grouped by Y coordinate
+        // A. Extract text lines with X, Y coordinates
         const textContent = await page.getTextContent();
         const rowsMap = new Map();
         for (const item of textContent.items) {
           const str = (item.str || '').trim();
           if (!str) continue;
-          const y = Math.round(item.transform[5] / 6) * 6;
+          const x = item.transform[4];
+          const y = Math.round(item.transform[5] / 5) * 5;
           if (!rowsMap.has(y)) rowsMap.set(y, []);
-          rowsMap.get(y).push({ x: item.transform[4], str });
+          rowsMap.get(y).push({ x, y: item.transform[5], str });
         }
         const sortedYs = Array.from(rowsMap.keys()).sort((a, b) => b - a);
-        const lines = sortedYs.map(y => rowsMap.get(y).sort((a, b) => a.x - b.x).map(i => i.str).join(' ')).filter(l => l.length > 1);
+        const lineObjs = sortedYs.map(y => {
+          const items = rowsMap.get(y).sort((a, b) => a.x - b.x);
+          return {
+            x: items[0].x,
+            y: y,
+            text: items.map(i => i.str).join(' ').trim()
+          };
+        }).filter(l => l.text.length > 1);
 
-        // 2. Render page snapshot onto offscreen canvas for image/photo extraction fallback
-        let pageImages = [];
+        // B. Extract embedded images WITH their page (x, y) coordinates
+        const pagePhotos = [];
         try {
           const ops = await page.getOperatorList();
           const OPS = pdfjsLib.OPS;
+          let ctm = [1, 0, 0, 1, 0, 0];
+          const stack = [];
+
           for (let i = 0; i < ops.fnArray.length; i++) {
             const fn = ops.fnArray[i];
-            if (fn === OPS.paintImageXObject || fn === OPS.paintInlineImageXObject) {
-              const objName = ops.argsArray[i][0];
+            const args = ops.argsArray[i];
+            if (fn === OPS.save) {
+              stack.push(ctm.slice());
+            } else if (fn === OPS.restore) {
+              if (stack.length) ctm = stack.pop();
+            } else if (fn === OPS.transform) {
+              ctm = multiplyMatrix(ctm, args);
+            } else if (fn === OPS.paintImageXObject || fn === OPS.paintInlineImageXObject) {
+              const objName = args[0];
+              const imgX = ctm[4];
+              const imgY = ctm[5];
               try {
                 const imgObj = await new Promise((res) => {
                   if (page.objs.has(objName)) return res(page.objs.get(objName));
                   page.objs.get(objName, (obj) => res(obj));
-                  setTimeout(() => res(null), 150);
+                  setTimeout(() => res(null), 120);
                 });
-                if (imgObj && imgObj.width > 28 && imgObj.height > 28) {
+                if (imgObj && imgObj.width >= 30 && imgObj.height >= 30 && imgObj.data) {
                   const c = document.createElement('canvas');
                   c.width = imgObj.width;
                   c.height = imgObj.height;
                   const ctx = c.getContext('2d');
-                  if (imgObj.data) {
-                    const id = ctx.createImageData(imgObj.width, imgObj.height);
-                    const src = imgObj.data;
-                    const dst = id.data;
-                    if (src.length === imgObj.width * imgObj.height * 4) {
-                      dst.set(src);
-                    } else if (src.length === imgObj.width * imgObj.height * 3) {
-                      for (let j = 0, k = 0; j < src.length; j += 3, k += 4) {
-                        dst[k] = src[j]; dst[k + 1] = src[j + 1]; dst[k + 2] = src[j + 2]; dst[k + 3] = 255;
-                      }
-                    } else {
-                      continue;
+                  const id = ctx.createImageData(imgObj.width, imgObj.height);
+                  const src = imgObj.data;
+                  const dst = id.data;
+                  if (src.length === imgObj.width * imgObj.height * 4) {
+                    dst.set(src);
+                  } else if (src.length === imgObj.width * imgObj.height * 3) {
+                    for (let j = 0, k = 0; j < src.length; j += 3, k += 4) {
+                      dst[k] = src[j]; dst[k + 1] = src[j + 1]; dst[k + 2] = src[j + 2]; dst[k + 3] = 255;
                     }
-                    ctx.putImageData(id, 0, 0);
-                    pageImages.push(c.toDataURL('image/jpeg', 0.8));
+                  } else {
+                    continue;
                   }
+                  ctx.putImageData(id, 0, 0);
+                  pagePhotos.push({ x: imgX, y: imgY, dataUrl: c.toDataURL('image/jpeg', 0.82) });
                 }
               } catch (_) {}
             }
           }
         } catch (_) {}
 
-        // 3. Build intelligent records for each line (or grouped block per photo)
-        const fullText = lines.join(' | ');
-        if (lines.length === 0 && pageImages.length === 0) continue;
+        if (lineObjs.length === 0) continue;
 
-        if (pageImages.length > 0 && pageImages.length <= lines.length) {
-          // Distribute lines across photos on the page (typical ID/directory PDF)
-          const perCard = Math.max(1, Math.floor(lines.length / pageImages.length));
-          for (let idx = 0; idx < pageImages.length; idx++) {
-            const chunk = lines.slice(idx * perCard, idx === pageImages.length - 1 ? lines.length : (idx + 1) * perCard);
-            const joined = chunk.join(' | ');
+        // C. Pair text lines with nearest photo by spatial distance (when directory PDF has photos)
+        if (pagePhotos.length >= 2 && pagePhotos.length <= lineObjs.length) {
+          const buckets = pagePhotos.map(() => []);
+          for (const line of lineObjs) {
+            let bestIdx = 0;
+            let bestDist = Infinity;
+            for (let pi = 0; pi < pagePhotos.length; pi++) {
+              const dy = (line.y - pagePhotos[pi].y) * 1.6;
+              const dx = (line.x - pagePhotos[pi].x) * 0.4;
+              const d = dx * dx + dy * dy;
+              if (d < bestDist) { bestDist = d; bestIdx = pi; }
+            }
+            buckets[bestIdx].push(line.text);
+          }
+
+          for (let pi = 0; pi < pagePhotos.length; pi++) {
+            const joined = buckets[pi].join(' | ');
+            if (!joined) continue;
+            const parsed = parseFieldsFromText(joined);
             records.push({
               Page: p,
-              Name: chunk[0] || `Member ${records.length + 1}`,
-              Details: joined,
-              _photo: pageImages[idx]
+              Name: parsed.name || `Member ${records.length + 1}`,
+              Mobile: parsed.mobile,
+              ID: parsed.enrollId,
+              Address: parsed.address,
+              Full_Details: joined,
+              _photo: pagePhotos[pi].dataUrl
             });
           }
         } else {
-          // Text-heavy PDF: create row-level records
-          for (const line of lines) {
+          // Standard row-based PDF
+          const singlePhoto = pagePhotos.length === 1 ? pagePhotos[0].dataUrl : '';
+          for (const line of lineObjs) {
+            const parsed = parseFieldsFromText(line.text);
             records.push({
               Page: p,
-              Name: line.split(/[,|:-]/)[0].trim().slice(0, 60),
-              Details: line,
-              _photo: pageImages.length === 1 ? pageImages[0] : ''
+              Name: parsed.name,
+              Mobile: parsed.mobile,
+              ID: parsed.enrollId,
+              Address: parsed.address,
+              Full_Details: line.text,
+              _photo: singlePhoto
             });
           }
         }
       }
 
       rawData = records;
-      headers = ['Page', 'Name', 'Details'];
+      headers = ['Page', 'Name', 'Mobile', 'ID', 'Address', 'Full_Details'];
     }
 
-    // ====== AUTO COLUMN DETECTION ======
+    // ====== 8. AUTO COLUMN DETECTION (NEVER STUCK ON BLANK) ======
     function populateColumnSelectors() {
       const colName = document.getElementById('colName');
       const colAddr = document.getElementById('colAddr');
+      const colMobile = document.getElementById('colMobile');
       const colCaste = document.getElementById('colCaste');
 
-      const opts = '<option value="">-- Auto / None --</option>' +
+      const baseOpts = '<option value="">-- Auto Detect --</option>' +
         headers.map(h => `<option value="${escapeHtml(h)}">${escapeHtml(h)}</option>`).join('');
 
-      colName.innerHTML = opts;
-      colAddr.innerHTML = opts;
-      colCaste.innerHTML = opts;
+      colName.innerHTML = baseOpts;
+      colAddr.innerHTML = baseOpts;
+      colMobile.innerHTML = baseOpts;
+      colCaste.innerHTML = baseOpts;
 
       const findCol = (re) => headers.find(h => re.test(h)) || '';
-      colName.value = findCol(/name|naam|member|advocate|candidate/i) || headers[0] || '';
-      colAddr.value = findCol(/address|addr|locality|area|nagar|block|colony|ward|pata|details/i) || headers[headers.length - 1] || '';
+
+      colName.value = findCol(/^(name|naam|member|advocate|candidate|full.?name)/i) || findCol(/name|naam|member/i) || headers[0] || '';
+      colAddr.value = findCol(/^(address|addr|pata|residence|locality|area)/i) || findCol(/address|addr|locality|area|nagar|block|colony|ward|details/i) || headers[headers.length - 1] || '';
+      colMobile.value = findCol(/mobile|phone|contact|mob|tel|whatsapp|cell/i) || '';
       colCaste.value = findCol(/caste|jati|category|surname|community|samaj/i) || '';
     }
 
-    // ====== SMART AREA & CASTE/SURNAME EXTRACTORS ======
-    const COMMON_SURNAMES = [
-      'Yadav','Tiwari','Sharma','Verma','Singh','Mishra','Gupta','Shukla','Dubey','Pandey','Tripathi','Chauhan',
-      'Srivastava','Saxena','Jain','Agarwal','Agrawal','Maurya','Kushwaha','Patel','Saini','Pal','Sahu','Dwivedi',
-      'Bajpai','Dixit','Awasthi','Katiyar','Nigam','Tandon','Mehrotra','Kapoor','Khanna','Chaudhary','Rajput',
-      'Thakur','Khan','Ansari','Siddiqui','Qureshi','Ali','Husain','Ahmed','Sheikh','Bano','Begum','Khatoon',
-      'Gautam','Kori','Valmiki','Sonkar','Nishad','Bind','Prajapati','Chaurasia','Jaiswal','Seth','Rastogi','Bhatia'
-    ];
-
-    function extractAreaToken(str) {
-      if (!str) return 'Unknown / Blank';
-      const clean = String(str).replace(/\s+/g, ' ').trim();
+    // ====== 9. CLEAN AREA & CASTE EXTRACTORS ======
+    function extractAreaToken(addrStr) {
+      if (!addrStr) return 'Unknown / Blank';
+      const clean = String(addrStr).replace(/\s+/g, ' ').trim();
       if (!clean) return 'Unknown / Blank';
-      const pattern = /([A-Za-z0-9\-]+(?:\s+[A-Za-z]+)?\s+(?:Nagar|Colony|Vihar|Puram|Enclave|Lines|Market|Bagh|Kunj|Ganj|Puri|Road|Chowk|Phase|Sector|Ward)|[A-Z0-9\-]+\s+Block|Block\s+[A-Z0-9\-]+)/i;
+
+      // 1. Check known localities first (high precision)
+      const lower = clean.toLowerCase();
+      for (const loc of KNOWN_LOCALITIES) {
+        if (lower.includes(loc.toLowerCase())) return loc;
+      }
+
+      // 2. Match Indian locality patterns (e.g. "M Block", "Sector 12", "Saket Nagar")
+      const pattern = /([A-Za-z0-9\-]+(?:\s+[A-Za-z]+)?\s+(?:Nagar|Colony|Vihar|Puram|Enclave|Lines|Market|Bagh|Kunj|Ganj|Puri|Road|Chowk|Phase|Sector|Ward)|[A-Z0-9]{1,3}\s+Block|Block\s+[A-Z0-9]{1,3})/i;
       const m = clean.match(pattern);
-      if (m && m[1]) return toTitleCase(m[1].trim());
-      const parts = clean.split(/[,|;]+/).map(s => s.trim()).filter(s => s.length > 2 && !/^\d{5,6}$/.test(s));
-      if (parts.length > 0) return toTitleCase((parts.length >= 2 ? parts[parts.length - 2] : parts[0]).slice(0, 32));
-      return 'Other';
+      if (m && m[1]) {
+        const token = m[1].trim();
+        if (token.length >= 4 && token.length <= 32) return toTitleCase(token);
+      }
+
+      // 3. Fallback: meaningful comma-separated locality chunk (skip pure numbers / pin codes)
+      const parts = clean.split(/[,|;]+/).map(s => s.trim()).filter(s => s.length >= 3 && !/^\d+$/.test(s) && !/^[6-9]\d{9}$/.test(s));
+      if (parts.length >= 2) {
+        const cand = parts[parts.length - 2].replace(/^(?:Near|Opp|Behind|R\/o|Add|Address)\s*[:.-]?\s*/i, '').trim();
+        if (cand.length >= 3) return toTitleCase(cand.slice(0, 30));
+      }
+      return 'Other / Unclassified';
     }
 
-    function extractCasteOrSurname(row, casteCol, nameCol) {
+    function extractCasteClean(row, casteCol, nameCol) {
+      // 1. Explicit Caste column if present
       if (casteCol && row[casteCol]) {
         const val = String(row[casteCol]).trim();
-        if (val) return toTitleCase(val);
+        if (val && !NON_CASTE_WORDS.has(val.toLowerCase())) return toTitleCase(val);
       }
-      const nameStr = String((nameCol ? row[nameCol] : '') || row.Name || row.Details || '');
-      for (const sn of COMMON_SURNAMES) {
-        if (new RegExp('\\b' + sn + '\\b', 'i').test(nameStr)) return sn;
-      }
-      // Fallback: last word of Name if clean alphabetic
-      const words = nameStr.split(/[\s,|:-]+/).map(w => w.trim()).filter(w => /^[A-Za-z]{3,18}$/.test(w));
-      if (words.length >= 2) return toTitleCase(words[words.length - 1]);
-      return 'Unspecified';
-    }
 
-    function toTitleCase(str) {
-      return String(str).toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+      // 2. Strict dictionary match ONLY on Name field (not on Address!)
+      const nameStr = String((nameCol ? row[nameCol] : '') || row.Name || '').trim();
+      if (!nameStr) return 'Unspecified';
+
+      for (const sn of SURNAME_LIST) {
+        if (new RegExp('\\b' + sn + '\\b', 'i').test(nameStr)) {
+          return sn;
+        }
+      }
+
+      // 3. Safe last-word surname fallback (strictly blocking place names & common first names)
+      const cleanName = nameStr.replace(/\b(?:Adv\.?|Advocate|Shri|Smt\.?|Km\.?|Dr\.?|Mr\.?|Mrs\.?|Late)\b/gi, '').trim();
+      const words = cleanName.split(/[\s.,|:-]+/).map(w => w.trim()).filter(w => /^[A-Za-z]{3,16}$/.test(w));
+      if (words.length >= 2) {
+        const last = words[words.length - 1];
+        if (!NON_CASTE_WORDS.has(last.toLowerCase())) {
+          return toTitleCase(last);
+        }
+      }
+      return 'Unspecified';
     }
 
     function rebuildGroups() {
@@ -532,11 +728,13 @@
 
       for (let i = 0; i < rawData.length; i++) {
         const row = rawData[i];
-        const aKey = extractAreaToken(colAddr ? row[colAddr] : Object.values(row).join(' '));
-        const cKey = extractCasteOrSurname(row, colCaste, colName);
+        const addrVal = colAddr ? row[colAddr] : (row.Address || row.Full_Details || '');
+        const aKey = extractAreaToken(addrVal);
+        const cKey = extractCasteClean(row, colCaste, colName);
 
         row._area = aKey;
         row._caste = cKey;
+        row._searchAll = headers.map(h => String(row[h] ?? '')).join(' ').toLowerCase();
 
         if (!aMap.has(aKey)) aMap.set(aKey, []);
         aMap.get(aKey).push(i);
@@ -550,9 +748,11 @@
 
       document.getElementById('statTotal').innerText = rawData.length.toLocaleString();
       document.getElementById('statAreas').innerText = areaGroups.length.toLocaleString();
+      document.getElementById('statCastes').innerText = casteGroups.length.toLocaleString();
       renderGroupList();
     }
 
+    // ====== 10. SIDEBAR ANALYTICS ======
     function switchGroupTab(tab) {
       activeGroupTab = tab;
       document.getElementById('tabArea').className = 'px-3 py-1.5 rounded-md text-xs font-semibold transition ' + (tab === 'area' ? 'tab-active' : 'text-slate-300 hover:text-white');
@@ -580,7 +780,7 @@
         const barColor = activeGroupTab === 'area' ? 'bg-sky-500' : 'bg-amber-500';
         const activeCls = isActive ? 'bg-sky-500/20 border-sky-400' : 'bg-slate-900/60 border-slate-700/70';
         return `
-          <button onclick="selectGroup('${escapeJs(item.key)}')" class="w-full text-left p-2.5 rounded-xl border transition card-hover ${activeCls}">
+          <button onclick="selectGroup('${escapeJs(item.key)}')" class="w-full text-left p-2.5 rounded-xl border card-hover ${activeCls}">
             <div class="flex justify-between items-center text-xs font-semibold">
               <span class="text-white truncate pr-2">${escapeHtml(item.key)}</span>
               <span class="${activeGroupTab === 'area' ? 'text-sky-400' : 'text-amber-400'} whitespace-nowrap">${item.count.toLocaleString()} <span class="text-slate-400 font-normal">(${pct}%)</span></span>
@@ -603,14 +803,57 @@
       applyFilters();
     }
 
-    function clearGroupFilter() {
+    function clearSidebarFilters() {
       activeArea = '';
       activeCaste = '';
       renderGroupList();
       applyFilters();
     }
 
-    // ====== MULTI-FIELD SEARCH & FILTER ======
+    // ====== 11. SMART NON-CLASHING SEARCH + FILTER CHIPS ======
+    function onSearchInput(sourceField) {
+      // Prevent old sidebar clicks from silently hiding results when user types a new search
+      if (sourceField === 'address' && activeArea) {
+        activeArea = '';
+        renderGroupList();
+      }
+      if (sourceField === 'caste' && activeCaste) {
+        activeCaste = '';
+        renderGroupList();
+      }
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(applyFilters, 120);
+    }
+
+    function removeChip(type) {
+      if (type === 'area') { activeArea = ''; renderGroupList(); }
+      else if (type === 'caste') { activeCaste = ''; renderGroupList(); }
+      else if (type === 'qName') document.getElementById('qName').value = '';
+      else if (type === 'qCaste') document.getElementById('qCaste').value = '';
+      else if (type === 'qAddress') document.getElementById('qAddress').value = '';
+      else if (type === 'qContact') document.getElementById('qContact').value = '';
+      else if (type === 'qAny') document.getElementById('qAny').value = '';
+      applyFilters();
+    }
+
+    function renderActiveChips(chips) {
+      const bar = document.getElementById('activeChipsBar');
+      const wrap = document.getElementById('activeChipsWrap');
+      if (chips.length === 0) {
+        bar.classList.add('hidden');
+        bar.classList.remove('flex');
+        return;
+      }
+      bar.classList.remove('hidden');
+      bar.classList.add('flex');
+      wrap.innerHTML = chips.map(c => `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/40">
+          ${escapeHtml(c.label)}
+          <button onclick="removeChip('${c.type}')" class="hover:text-white font-bold ml-0.5" title="Remove filter">✕</button>
+        </span>
+      `).join('');
+    }
+
     function applyFilters() {
       const qName = document.getElementById('qName').value.trim().toLowerCase();
       const qCaste = document.getElementById('qCaste').value.trim().toLowerCase();
@@ -620,42 +863,46 @@
 
       const colName = document.getElementById('colName').value;
       const colAddr = document.getElementById('colAddr').value;
+      const colMobile = document.getElementById('colMobile').value;
       const colCaste = document.getElementById('colCaste').value;
 
       filteredData = rawData.filter(row => {
         if (activeArea && row._area !== activeArea) return false;
         if (activeCaste && row._caste !== activeCaste) return false;
 
-        const allText = headers.map(h => String(row[h] ?? '')).join(' ').toLowerCase();
+        const allText = row._searchAll || '';
         const nameText = (colName ? String(row[colName] ?? '') : allText).toLowerCase();
-        const addrText = (colAddr ? String(row[colAddr] ?? '') : allText).toLowerCase();
+        const addrText = ((colAddr ? String(row[colAddr] ?? '') : '') + ' ' + (row._area || '')).toLowerCase();
+        const mobText = (colMobile ? String(row[colMobile] ?? '') : allText).toLowerCase();
         const casteText = ((colCaste ? String(row[colCaste] ?? '') : '') + ' ' + (row._caste || '') + ' ' + nameText).toLowerCase();
 
         if (qName && !nameText.includes(qName) && !allText.includes(qName)) return false;
         if (qCaste && !casteText.includes(qCaste)) return false;
         if (qAddr && !addrText.includes(qAddr) && !allText.includes(qAddr)) return false;
-        if (qContact && !allText.includes(qContact)) return false;
+        if (qContact && !mobText.includes(qContact) && !allText.includes(qContact)) return false;
         if (qAny && !allText.includes(qAny)) return false;
-
         return true;
       });
 
+      const chips = [];
+      if (activeArea) chips.push({ type: 'area', label: 'Area: ' + activeArea });
+      if (activeCaste) chips.push({ type: 'caste', label: 'Caste: ' + activeCaste });
+      if (qName) chips.push({ type: 'qName', label: 'Name: ' + qName });
+      if (qCaste) chips.push({ type: 'qCaste', label: 'Caste: ' + qCaste });
+      if (qAddr) chips.push({ type: 'qAddress', label: 'Address: ' + qAddr });
+      if (qContact) chips.push({ type: 'qContact', label: 'Mobile/ID: ' + qContact });
+      if (qAny) chips.push({ type: 'qAny', label: 'Search: ' + qAny });
+      renderActiveChips(chips);
+
       currentPage = 1;
       document.getElementById('statShown').innerText = filteredData.length.toLocaleString();
-
-      const tags = [];
-      if (activeArea) tags.push('Area: ' + activeArea);
-      if (activeCaste) tags.push('Caste: ' + activeCaste);
-      if (qName) tags.push('Name: ' + qName);
-      if (qCaste) tags.push('Caste: ' + qCaste);
-      if (qAddr) tags.push('Addr: ' + qAddr);
-      document.getElementById('resultsTitle').innerText = tags.length ? tags.join(' • ') : 'All Records';
+      document.getElementById('resultsTitle').innerText = chips.length ? chips.map(c => c.label).join(' • ') : 'All Records';
       document.getElementById('resultsSub').innerText = `Showing ${filteredData.length.toLocaleString()} matching records`;
 
       renderResults();
     }
 
-    function resetFilters() {
+    function resetAllFilters() {
       ['qName', 'qCaste', 'qAddress', 'qContact', 'qAny', 'groupSearch'].forEach(id => document.getElementById(id).value = '');
       activeArea = '';
       activeCaste = '';
@@ -663,6 +910,7 @@
       applyFilters();
     }
 
+    // ====== 12. RENDER CARDS & TABLE ======
     function setViewMode(mode) {
       viewMode = mode;
       document.getElementById('cardsContainer').classList.toggle('hidden', mode !== 'cards');
@@ -681,28 +929,32 @@
       if (viewMode === 'cards') {
         const container = document.getElementById('cardsContainer');
         if (slice.length === 0) {
-          container.innerHTML = '<div class="col-span-full text-center text-slate-500 text-xs py-16">Koi matching record nahi mila.</div>';
+          container.innerHTML = '<div class="col-span-full text-center text-slate-500 text-xs py-16">Koi matching record nahi mila. Upar active filter chips check karein ya Reset All dabayein.</div>';
           return;
         }
         const colName = document.getElementById('colName').value;
         const colAddr = document.getElementById('colAddr').value;
+        const colMob = document.getElementById('colMobile').value;
+
         container.innerHTML = slice.map((row, idx) => {
-          const title = (colName && row[colName]) ? row[colName] : (row.Name || `Record #${start + idx + 1}`);
-          const addr = (colAddr && row[colAddr]) ? row[colAddr] : (row._area || '');
-          const photoHtml = row._photo
-            ? `<img src="${row._photo}" alt="photo" class="w-16 h-16 rounded-xl object-cover border border-slate-600 shrink-0" />`
-            : `<div class="w-16 h-16 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-2xl text-slate-500 shrink-0">👤</div>`;
+          const title = String((colName && row[colName]) ? row[colName] : (row.Name || `Record #${start + idx + 1}`));
+          const addr = String((colAddr && row[colAddr]) ? row[colAddr] : (row._area || ''));
+          const mob = String((colMob && row[colMob]) ? row[colMob] : (row.Mobile || ''));
+          const avatarHtml = row._photo
+            ? `<img src="${row._photo}" alt="photo" class="w-16 h-16 rounded-xl object-cover border border-slate-600 shrink-0 shadow" />`
+            : `<div class="w-16 h-16 rounded-xl bg-gradient-to-br from-sky-600/30 to-indigo-600/30 border border-sky-500/30 flex items-center justify-center text-lg font-extrabold text-sky-300 shrink-0">${escapeHtml(getInitials(title))}</div>`;
           const globalIdx = start + idx;
           return `
-            <div onclick="openModal(${globalIdx})" class="cursor-pointer bg-slate-900/75 border border-slate-700/70 rounded-xl p-3 flex gap-3 transition card-hover">
-              ${photoHtml}
+            <div onclick="openModal(${globalIdx})" class="cursor-pointer bg-slate-900/75 border border-slate-700/70 rounded-xl p-3 flex gap-3 card-hover">
+              ${avatarHtml}
               <div class="min-w-0 flex-1">
-                <div class="font-bold text-sm text-white truncate">${escapeHtml(String(title))}</div>
-                <div class="flex flex-wrap gap-1.5 mt-1">
+                <div class="font-bold text-sm text-white truncate">${escapeHtml(title)}</div>
+                <div class="flex flex-wrap gap-1 mt-1">
                   <span class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">${escapeHtml(row._caste || 'Unspecified')}</span>
                   <span class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">${escapeHtml(row._area || 'Unknown')}</span>
+                  ${mob ? `<span class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">📞 ${escapeHtml(mob)}</span>` : ''}
                 </div>
-                <p class="text-[11px] text-slate-400 mt-1.5 line-clamp-2">${escapeHtml(String(addr))}</p>
+                <p class="text-[11px] text-slate-400 mt-1.5 line-clamp-2">${escapeHtml(addr)}</p>
               </div>
             </div>
           `;
@@ -724,15 +976,18 @@
       }
     }
 
+    // ====== 13. FULL DETAIL MODAL ======
     function openModal(filteredIdx) {
       const row = filteredData[filteredIdx];
       if (!row) return;
+      currentModalRow = row;
       const colName = document.getElementById('colName').value;
-      document.getElementById('modalTitle').innerText = String((colName && row[colName]) ? row[colName] : (row.Name || 'Member Details'));
+      const title = String((colName && row[colName]) ? row[colName] : (row.Name || 'Member Details'));
+      document.getElementById('modalTitle').innerText = title;
       document.getElementById('modalSub').innerText = `Area: ${row._area || 'Unknown'}  •  Caste/Surname: ${row._caste || 'Unspecified'}`;
       document.getElementById('modalPhotoWrap').innerHTML = row._photo
         ? `<img src="${row._photo}" class="w-full h-full object-cover" />`
-        : `<span class="text-4xl text-slate-500">👤</span>`;
+        : `<span class="text-3xl font-extrabold text-sky-300">${escapeHtml(getInitials(title))}</span>`;
 
       document.getElementById('modalBody').innerHTML = headers.map(h => `
         <div class="bg-slate-900/80 border border-slate-700/70 rounded-lg p-2.5">
@@ -744,9 +999,46 @@
       document.getElementById('detailModal').classList.remove('hidden');
       document.getElementById('detailModal').classList.add('flex');
     }
+
     function closeModal() {
       document.getElementById('detailModal').classList.add('hidden');
       document.getElementById('detailModal').classList.remove('flex');
+    }
+
+    function copyModalDetails() {
+      if (!currentModalRow) return;
+      const text = headers.map(h => `${h}: ${currentModalRow[h] ?? ''}`).join('\n');
+      navigator.clipboard.writeText(text).then(() => alert('Details copied to clipboard!'));
+    }
+
+    function downloadSingleCardPDF() {
+      if (!currentModalRow) return;
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      const colName = document.getElementById('colName').value;
+      const title = String((colName && currentModalRow[colName]) ? currentModalRow[colName] : (currentModalRow.Name || 'Member Profile'));
+      doc.setFontSize(16);
+      doc.text(title, 14, 18);
+      doc.setFontSize(10);
+      doc.text(`Area: ${currentModalRow._area || 'Unknown'} | Caste/Surname: ${currentModalRow._caste || 'Unspecified'}`, 14, 25);
+
+      let startY = 32;
+      if (currentModalRow._photo) {
+        try {
+          doc.addImage(currentModalRow._photo, 'JPEG', 155, 12, 38, 38);
+          startY = 55;
+        } catch (_) {}
+      }
+
+      const body = headers.map(h => [h, String(currentModalRow[h] ?? '—')]);
+      doc.autoTable({
+        head: [['Field', 'Details']],
+        body,
+        startY,
+        styles: { fontSize: 9, cellPadding: 3 },
+        headStyles: { fillColor: [15, 23, 42] }
+      });
+      doc.save(title.replace(/[^A-Za-z0-9]+/g, '_').slice(0, 30) + '_Card.pdf');
     }
 
     function prevPage() { if (currentPage > 1) { currentPage--; renderResults(); } }
@@ -755,25 +1047,28 @@
       if (currentPage < totalPages) { currentPage++; renderResults(); }
     }
 
-    // ====== PDF EXPORTS ======
+    // ====== 14. PDF EXPORTS ======
     function downloadFilteredPDF() {
       if (filteredData.length === 0) return;
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF({ orientation: headers.length > 3 ? 'landscape' : 'portrait' });
       doc.setFontSize(14);
-      doc.text(document.getElementById('resultsTitle').innerText, 14, 15);
+      doc.text(document.getElementById('resultsTitle').innerText.slice(0, 95), 14, 15);
       doc.setFontSize(9);
       doc.text(`Total Records: ${filteredData.length} | Generated: ${new Date().toLocaleString()}`, 14, 21);
 
-      const body = filteredData.map((row, i) => [i + 1, ...headers.map(h => String(row[h] ?? ''))]);
+      const exportCols = headers.filter(h => h !== 'Full_Details');
+      const finalCols = exportCols.length > 0 ? exportCols : headers;
+      const body = filteredData.map((row, i) => [i + 1, ...finalCols.map(h => String(row[h] ?? ''))]);
+
       doc.autoTable({
-        head: [['#', ...headers]],
+        head: [['#', ...finalCols]],
         body,
         startY: 26,
-        styles: { fontSize: 7, cellPadding: 2 },
+        styles: { fontSize: 7.5, cellPadding: 2 },
         headStyles: { fillColor: [15, 23, 42] }
       });
-      doc.save('Filtered_Records_v10.pdf');
+      doc.save('Filtered_Records_v11.pdf');
     }
 
     function downloadGroupSummaryPDF() {
@@ -781,23 +1076,24 @@
       if (list.length === 0) return;
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF();
-      const label = activeGroupTab === 'area' ? 'Area-Wise' : 'Caste/Surname-Wise';
+      const label = activeGroupTab === 'area' ? 'Area-Wise' : 'Caste_Surname-Wise';
       doc.setFontSize(15);
-      doc.text(`${label} Summary Report`, 14, 16);
+      doc.text(`${label.replace('_', '/')} Summary Report`, 14, 16);
       doc.setFontSize(9);
       doc.text(`Total Records: ${rawData.length} | Total Groups: ${list.length} | Generated: ${new Date().toLocaleString()}`, 14, 22);
 
       const body = list.map((item, i) => [i + 1, item.key, item.count, ((item.count / Math.max(1, rawData.length)) * 100).toFixed(1) + '%']);
       doc.autoTable({
-        head: [['#', label + ' Name', 'Total Count', 'Percentage']],
+        head: [['#', label.replace('_', '/') + ' Name', 'Total Count', 'Percentage']],
         body,
         startY: 28,
         styles: { fontSize: 9, cellPadding: 3 },
         headStyles: { fillColor: [2, 132, 199] }
       });
-      doc.save(`${label}_Summary_v10.pdf`);
+      doc.save(`${label}_Summary_v11.pdf`);
     }
 
+    // ====== 15. SAFE ESCAPERS ======
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
     }
