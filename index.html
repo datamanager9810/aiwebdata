@@ -1,580 +1,307 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ADV. HIMANSHU YADAV | BROADCAST COMMAND v8.0</title>
-    
+    <title>ADV. HIMANSHU YADAV | BROADCAST COMMAND v9.0</title>
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
-    
     <style>
-        :root {
-            --bg-main: #030712;
-            --bg-card: #0b1329;
-            --cyber-blue: #38bdf8;
-            --cyber-green: #10b981;
-            --cyber-orange: #f97316;
-            --wa-green: #22c55e;
-            --amber: #f59e0b;
-            --text-light: #f3f4f6;
-            --text-muted: #94a3b8;
-            --border-color: #1e293b;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-        body { background-color: var(--bg-main); color: var(--text-light); padding: 15px; min-height: 100vh; overflow-x: hidden; }
-        
-        #login-screen { max-width: 450px; margin: 100px auto; background: var(--bg-card); padding: 40px 30px; border-radius: 20px; border: 1px solid #1e3a8a; text-align: center; }
-        #login-screen h2 { color: var(--cyber-blue); margin-bottom: 5px; font-size: 24px; font-weight: 800; text-transform: uppercase; }
-        .input-group { margin-bottom: 18px; text-align: left; }
-        .input-group label { display: block; font-size: 12px; color: var(--cyber-blue); margin-bottom: 6px; font-weight: 600; text-transform: uppercase; }
-        .input-field { width: 100%; padding: 12px 14px; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: 10px; color: white; font-size: 14px; outline: none; }
-        .input-field:focus { border-color: var(--cyber-blue); }
-        .login-btn { width: 100%; padding: 14px; background: linear-gradient(135deg, #0284c7, #0369a1); color: white; border: none; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
-        #login-error { color: #f43f5e; margin-top: 15px; display: none; font-weight: bold; font-size: 13px; background: rgba(244, 63, 94, 0.1); padding: 10px; border-radius: 8px; }
-
-        #main-panel { display: none; max-width: 1800px; margin: 0 auto; }
-        .header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 15px; border-bottom: 2px solid #1f2937; margin-bottom: 18px; flex-wrap: wrap; gap: 10px; }
-        .header h1 { color: var(--cyber-blue); font-size: 22px; font-weight: 800; }
-
-        .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 18px; }
-        .kpi-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 14px 16px; }
-        .kpi-label { font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
-        .kpi-val { font-size: 24px; font-weight: 800; margin-top: 4px; font-family: monospace; }
-        
-        .workspace-grid { display: grid; grid-template-columns: 1fr 440px; gap: 20px; align-items: start; }
-        @media (max-width: 1200px) { .workspace-grid { grid-template-columns: 1fr; } }
-
-        .dashboard-left-panel { display: flex; flex-direction: column; gap: 16px; }
-        .matrix-card { background: var(--bg-card); padding: 16px; border-radius: 16px; border: 1px solid var(--border-color); }
-        .upload-container { background: var(--bg-card); border: 2px dashed #3b82f6; padding: 20px; border-radius: 16px; text-align: center; }
-        
-        .page-btn { background: #1e293b; border: none; color: white; padding: 9px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 12px; }
-        .page-btn:hover { background: #334155; }
-        .page-btn.active { background: #0284c7; }
-        .filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
-
-        .table-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
-        .table-container { background: var(--bg-card); border-radius: 12px; overflow-x: auto; border: 1px solid var(--border-color); max-height: 540px; overflow-y: auto; }
-        table { width: 100%; border-collapse: collapse; text-align: left; }
-        th, td { padding: 10px 12px; border-bottom: 1px solid var(--border-color); font-size: 13px; vertical-align: top; }
-        th { background: #060b19; color: var(--cyber-blue); font-weight: 700; text-transform: uppercase; font-size: 11px; position: sticky; top: 0; z-index: 10; }
-        tr:hover { background: #111c38; }
-        .address-wrap-cell { white-space: normal; word-break: break-word; color: #e5e7eb; line-height: 1.35; min-width: 200px; }
-
-        .status-badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
-        .st-pending { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
-        .st-sent { background: rgba(16, 185, 129, 0.18); color: #34d399; }
-
-        .side-panel { background: #070f21; border: 2px solid var(--wa-green); border-radius: 20px; display: flex; flex-direction: column; height: 790px; position: sticky; top: 15px; overflow: hidden; }
-        .panel-header { background: #15803d; padding: 15px; }
-        .panel-header h3 { font-size: 15px; color: white; font-weight: 800; text-transform: uppercase; }
-        .panel-header p { color: rgba(255,255,255,0.92); font-size: 11px; margin-top: 4px; }
-        
-        .contact-list-container { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 6px; background: #040814; }
-        .contact-card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 10px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-        .contact-card.processed { border-color: var(--cyber-green); background: rgba(16, 185, 129, 0.08); }
-        .mini-btn { padding: 5px 9px; border: none; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; color: white; background: var(--wa-green); }
-        .mini-btn.alt { background: #334155; }
-
-        .panel-footer { background: #0b1329; padding: 14px; border-top: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 9px; }
-        .message-textarea { width: 100%; height: 86px; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: 10px; color: white; padding: 10px; resize: none; outline: none; font-size: 13px; }
-        
-        .action-btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-        .action-btn { padding: 10px 8px; color: white; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 11px; text-transform: uppercase; }
-        .action-btn.full { grid-column: span 2; font-size: 12px; padding: 12px; }
-
-        #toast { position: fixed; top: 20px; right: 20px; padding: 12px 20px; background: var(--cyber-green); color: white; font-weight: 700; border-radius: 10px; z-index: 10000; display: none; }
-        .age-badge { background: #1e293b; padding: 2px 6px; border-radius: 4px; font-weight: bold; font-size: 11px; }
+        :root { --bg:#030712; --card:#0b1329; --blue:#38bdf8; --green:#10b981; --wa:#22c55e; --amber:#f59e0b; --text:#f3f4f6; --muted:#94a3b8; --border:#1e293b; }
+        *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif;}
+        body{background:var(--bg);color:var(--text);padding:14px;min-height:100vh;}
+        #login-screen{max-width:440px;margin:90px auto;background:var(--card);padding:34px 28px;border-radius:18px;border:1px solid #1e3a8a;text-align:center;}
+        #login-screen h2{color:var(--blue);font-size:22px;font-weight:800;margin-bottom:6px;}
+        .field{width:100%;padding:10px 12px;background:var(--bg);border:1px solid var(--border);border-radius:9px;color:#fff;font-size:13px;outline:none;}
+        .field:focus{border-color:var(--blue);}
+        .btn{background:#1e293b;color:#fff;border:none;padding:9px 13px;border-radius:8px;cursor:pointer;font-weight:700;font-size:12px;}
+        .btn.blue{background:#0284c7;} .btn.green{background:#16a34a;} .btn.amber{background:#d97706;} .btn.red{background:#dc2626;}
+        #main-panel{display:none;max-width:1820px;margin:0 auto;}
+        .header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:14px;}
+        .header h1{color:var(--blue);font-size:20px;font-weight:800;}
+        .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px;}
+        .kpi{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;}
+        .kpi small{color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:700;}
+        .kpi strong{display:block;font-size:22px;margin-top:4px;font-family:monospace;}
+        .grid{display:grid;grid-template-columns:1fr 410px;gap:16px;align-items:start;}
+        @media(max-width:1200px){.grid{grid-template-columns:1fr;}}
+        .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:14px;}
+        .upload{border:2px dashed #3b82f6;text-align:center;padding:18px;}
+        .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;}
+        .area-strip{display:flex;flex-wrap:wrap;gap:7px;max-height:135px;overflow-y:auto;margin-top:10px;}
+        .area-chip{background:#060b19;border:1px solid var(--border);color:#e2e8f0;padding:6px 10px;border-radius:999px;font-size:12px;cursor:pointer;display:flex;gap:6px;align-items:center;}
+        .area-chip.active{border-color:var(--blue);background:rgba(56,189,248,.16);color:#fff;}
+        .area-chip b{color:var(--blue);font-family:monospace;}
+        .tbl-wrap{max-height:520px;overflow:auto;border:1px solid var(--border);border-radius:10px;}
+        table{width:100%;border-collapse:collapse;}
+        th,td{padding:9px 11px;border-bottom:1px solid var(--border);font-size:13px;text-align:left;vertical-align:top;}
+        th{position:sticky;top:0;background:#060b19;color:var(--blue);font-size:11px;text-transform:uppercase;}
+        .badge{padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;}
+        .b-pend{background:rgba(245,158,11,.16);color:#fbbf24;} .b-sent{background:rgba(16,185,129,.18);color:#34d399;}
+        .side{background:#070f21;border:2px solid var(--wa);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;height:780px;position:sticky;top:14px;}
+        .side-h{background:#15803d;padding:13px;color:#fff;}
+        .pool{flex:1;overflow-y:auto;padding:9px;display:flex;flex-direction:column;gap:6px;background:#040814;}
+        .c-card{background:var(--card);border:1px solid var(--border);padding:9px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;}
+        .side-f{padding:12px;background:var(--card);border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px;}
+        textarea{width:100%;height:78px;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:#fff;padding:8px;resize:none;font-size:12px;}
+        .progress{height:6px;background:#060b19;border-radius:999px;overflow:hidden;margin-top:8px;}
+        .progress>div{height:100%;width:0;background:var(--green);transition:width .2s;}
+        #toast{position:fixed;top:18px;right:18px;padding:11px 18px;background:var(--green);color:#fff;font-weight:700;border-radius:10px;display:none;z-index:9999;}
+        @media print{body{background:#fff;color:#000;} .side,.upload,.header button,.filters,.area-strip,.tbl-controls{display:none!important;} .card,.tbl-wrap{border:none;max-height:none;overflow:visible;} th{background:#eee;color:#000;position:static;}}
     </style>
 </head>
 <body>
+<div id="toast">Ready</div>
 
-    <div id="toast">System Ready</div>
-
-    <div id="login-screen">
-        <h2>Secure Broadcast Portal</h2>
-        <p style="color: var(--text-muted); font-size: 12px; margin-bottom: 24px;">ADV. HIMANSHU YADAV | v8.0 PERSISTENT ENGINE</p>
-        <div class="input-group">
-            <label>Username</label>
-            <input type="text" id="username" class="input-field" placeholder="Enter Username">
-        </div>
-        <div class="input-group">
-            <label>Password</label>
-            <input type="password" id="password" class="input-field" placeholder="Enter Password">
-        </div>
-        <button class="login-btn" onclick="validateLogin()">Authorize System Access ➔</button>
-        <div id="login-error">Access Denied. Incorrect credentials.</div>
+<div id="login-screen">
+    <h2>Secure Broadcast Portal</h2>
+    <p style="color:var(--muted);font-size:12px;margin-bottom:20px;">ADV. HIMANSHU YADAV | v9.0 AREA INTELLIGENCE</p>
+    <div style="margin-bottom:14px;text-align:left;">
+        <label style="font-size:11px;color:var(--blue);font-weight:700;">Username</label>
+        <input id="username" class="field" placeholder="Enter Username">
     </div>
+    <div style="margin-bottom:18px;text-align:left;">
+        <label style="font-size:11px;color:var(--blue);font-weight:700;">Password</label>
+        <input id="password" type="password" class="field" placeholder="Enter Password">
+    </div>
+    <button class="btn blue" style="width:100%;padding:12px;" onclick="validateLogin()">Authorize System Access</button>
+    <div id="login-error" style="color:#f43f5e;font-size:12px;margin-top:10px;display:none;">Access Denied.</div>
+</div>
 
-    <div id="main-panel">
-        <div class="header">
-            <h1>ADV. HIMANSHU YADAV | Broadcast Command v8.0 (Tracked & Persistent)</h1>
-            <div style="display:flex; gap:8px;">
-                <button class="page-btn" onclick="exportAuditCSV()" style="background:#0f766e;">Audit Log CSV</button>
-                <button class="page-btn" onclick="logout()" style="background:#f43f5e;">Disconnect</button>
-            </div>
-        </div>
-
-        <div class="kpi-strip">
-            <div class="kpi-box"><div class="kpi-label">Total Valid</div><div class="kpi-val" id="kpi-total" style="color:var(--cyber-blue);">0</div></div>
-            <div class="kpi-box"><div class="kpi-label">Sent / Opened</div><div class="kpi-val" id="kpi-sent" style="color:var(--cyber-green);">0</div></div>
-            <div class="kpi-box"><div class="kpi-label">Pending (Baaki)</div><div class="kpi-val" id="kpi-pending" style="color:var(--amber);">0</div></div>
-            <div class="kpi-box"><div class="kpi-label">Completion</div><div class="kpi-val" id="kpi-pct" style="color:white;">0%</div></div>
-        </div>
-
-        <div class="workspace-grid">
-            <div class="dashboard-left-panel">
-                <div class="upload-container">
-                    <h3 style="color:var(--cyber-blue); font-size:17px; font-weight:700; margin-bottom:4px;">Upload Contact / Voter File (.xlsx / .csv / .pdf)</h3>
-                    <p style="color:var(--text-muted); font-size:12px; margin-bottom:12px;">Har number ka status browser memory mein auto-save hota hai.</p>
-                    <div style="position:relative; display:inline-block;">
-                        <span class="page-btn" style="background:#0284c7;">Choose File</span>
-                        <input type="file" id="universal-file-picker" style="position:absolute; left:0; top:0; opacity:0; width:100%; height:100%; cursor:pointer;" accept=".xlsx, .xls, .csv, .pdf" onchange="ingestFile(event)">
-                    </div>
-                    <div id="file-status" style="margin-top:10px; color:var(--cyber-green); font-weight:700; display:none; font-size:13px;"></div>
-                </div>
-
-                <div class="matrix-card">
-                    <h3 style="color:var(--cyber-blue); font-size:13px; font-weight:700; margin-bottom:10px; text-transform:uppercase;">Filters, Queue Mode & Exports</h3>
-                    <div class="filter-grid">
-                        <div>
-                            <label style="font-size:11px; color:var(--text-muted);">Search Name</label>
-                            <input type="text" id="filter-name" class="input-field" placeholder="e.g., Shukla, Yadav" oninput="applyFilters()" style="padding:9px; margin-top:4px;">
-                        </div>
-                        <div>
-                            <label style="font-size:11px; color:var(--text-muted);">Search Address</label>
-                            <input type="text" id="filter-address" class="input-field" placeholder="e.g., Gumti, Kidwai" oninput="applyFilters()" style="padding:9px; margin-top:4px;">
-                        </div>
-                        <div>
-                            <label style="font-size:11px; color:var(--text-muted);">Status Filter</label>
-                            <select id="filter-status" class="input-field" onchange="applyFilters()" style="padding:9px; margin-top:4px;">
-                                <option value="ALL">All Contacts</option>
-                                <option value="PENDING">Pending Only (Baaki)</option>
-                                <option value="SENT">Sent / Opened Only</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
-                        <button onclick="exportPendingCSV()" class="page-btn" style="background:#d97706;">Export Pending CSV</button>
-                        <button onclick="exportOfficialBSPCSV()" class="page-btn" style="background:#16a34a;">Export BSP CSV (Pending)</button>
-                        <button onclick="downloadPDFReport()" class="page-btn" style="background:#dc2626;">PDF Report</button>
-                    </div>
-                </div>
-
-                <div class="matrix-card" style="padding:14px;">
-                    <div class="table-controls">
-                        <div id="table-metrics" style="color:var(--text-muted); font-size:13px; font-weight:600;">Showing 0 of 0 entries</div>
-                        <div style="display:flex; gap:6px; align-items:center;">
-                            <button class="page-btn" id="btn-prev" onclick="changePage(-1)" style="padding:5px 12px;">◀</button>
-                            <span id="page-display" style="font-weight:700; color:var(--cyber-blue); font-size:13px;">1 / 1</span>
-                            <button class="page-btn" id="btn-next" onclick="changePage(1)" style="padding:5px 12px;">▶</button>
-                        </div>
-                    </div>
-                    <div class="table-container">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Name</th>
-                                    <th>Father / Spouse</th>
-                                    <th style="text-align:center;">Age</th>
-                                    <th>Address</th>
-                                    <th>Mobile</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
-                            <tbody id="voter-table-body">
-                                <tr><td colspan="6" style="text-align:center; padding:35px; color:var(--text-muted);">Upload .xlsx, .csv, or .pdf file to load contacts.</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <div class="side-panel">
-                <div class="panel-header">
-                    <h3>Pending-First Safe Dispatcher</h3>
-                    <p>Next Pending: <strong id="next-target-label">None</strong> | Tracked Log Saved Locally</p>
-                </div>
-
-                <div class="contact-list-container" id="contact-pool">
-                    <p style="text-align:center; color:var(--text-muted); font-size:12px; margin-top:40px;">No contacts loaded yet.</p>
-                </div>
-
-                <div class="panel-footer">
-                    <textarea id="msg-text" class="message-textarea">नमस्ते [Name] जी, पिता: [Father], आपके क्षेत्र [Address] के विकास और अधिवक्ता हित हेतु जुड़े रहने के लिए धन्यवाद। सादर - एडवोकेट हिमांशु यादव।</textarea>
-                    
-                    <div class="action-btn-grid">
-                        <button class="action-btn full" style="background: linear-gradient(135deg, #22c55e, #15803d);" onclick="openNextPendingWhatsApp()">
-                            ▶ Next Pending WhatsApp
-                        </button>
-                        <button class="action-btn" style="background: linear-gradient(135deg, #f97316, #c2410c);" onclick="openNextSMSBatch()">
-                            SMS Batch (20)
-                        </button>
-                        <button class="action-btn" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);" onclick="exportVCFContacts()">
-                            Export VCF
-                        </button>
-                        <button class="action-btn full" style="background: #1e293b; border: 1px solid #334155;" onclick="clearTrackingLog()">
-                            Clear Saved Tracking Log
-                        </button>
-                    </div>
-                </div>
-            </div>
+<div id="main-panel">
+    <div class="header">
+        <h1>ADV. HIMANSHU YADAV | Broadcast Command v9.0</h1>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn blue" onclick="window.print()">Print / Hindi PDF</button>
+            <button class="btn red" onclick="downloadASCIIPDF()">PDF Report</button>
+            <button class="btn" onclick="clearDB()">Reset DB</button>
+            <button class="btn red" onclick="logout()">Disconnect</button>
         </div>
     </div>
 
-    <script>
-        if (window.pdfjsLib) {
-            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.worker.min.js';
-        }
+    <div class="kpis">
+        <div class="kpi"><small>Total Records</small><strong id="k-total" style="color:var(--blue)">0</strong></div>
+        <div class="kpi"><small>Detected Areas</small><strong id="k-areas" style="color:var(--amber)">0</strong></div>
+        <div class="kpi"><small>Sent / Tracked</small><strong id="k-sent" style="color:var(--green)">0</strong></div>
+        <div class="kpi"><small>Pending</small><strong id="k-pend">0</strong></div>
+    </div>
 
-        const TRACK_KEY = "ADV_HIMANSHU_TRACK_V8";
-        let MASTER_DATA = [];
-        let FILTERED_DATA = [];
-        let VALID_TARGETS = [];
-        let currentPage = 1;
-        const PER_PAGE = 50;
-        let smsBatchIndex = 0;
-        const SMS_BATCH_SIZE = 20;
+    <div class="grid">
+        <div>
+            <div class="card upload">
+                <h3 style="color:var(--blue);margin-bottom:4px;">Upload Data (.csv streaming / .xlsx / .pdf)</h3>
+                <p style="color:var(--muted);font-size:12px;margin-bottom:10px;">CSV chunked IndexedDB में सेव होता है; Area/Block अपने-आप गिने जाते हैं।</p>
+                <input type="file" id="file-input" accept=".csv,.xlsx,.xls,.pdf" onchange="handleFile(event)">
+                <div class="progress"><div id="prog"></div></div>
+                <div id="status-txt" style="margin-top:8px;font-size:12px;color:var(--green);font-weight:700;"></div>
+            </div>
 
-        function loadLog() {
-            try { return JSON.parse(localStorage.getItem(TRACK_KEY) || "{}"); }
-            catch { return {}; }
-        }
-        function saveLog(log) {
-            localStorage.setItem(TRACK_KEY, JSON.stringify(log));
-        }
-        function markTracked(mobile, channel) {
-            const log = loadLog();
-            log[mobile] = {
-                channel,
-                at: new Date().toLocaleString("en-IN"),
-                count: (log[mobile]?.count || 0) + 1
-            };
-            saveLog(log);
-            refreshAllViews(false);
-        }
-        function toggleManualStatus(mobile) {
-            const log = loadLog();
-            if (log[mobile]) delete log[mobile];
-            else log[mobile] = { channel: "MANUAL", at: new Date().toLocaleString("en-IN"), count: 1 };
-            saveLog(log);
-            refreshAllViews(false);
-        }
-        function clearTrackingLog() {
-            if (!confirm("Kya aap sach mein poora sent/pending tracking log clear karna chahte hain?")) return;
-            localStorage.removeItem(TRACK_KEY);
-            smsBatchIndex = 0;
-            refreshAllViews(false);
-            toast("Tracking log cleared.");
-        }
-
-        function toast(msg, isErr = false) {
-            const t = document.getElementById("toast");
-            t.textContent = msg;
-            t.style.background = isErr ? "#e11d48" : "#10b981";
-            t.style.display = "block";
-            setTimeout(() => { t.style.display = "none"; }, 3200);
-        }
-
-        function validateLogin() {
-            const u = document.getElementById("username").value.trim();
-            const p = document.getElementById("password").value.trim();
-            if (u === "adv@himanshu9810" && p === "adv@himanshu14791") {
-                document.getElementById("login-screen").style.display = "none";
-                document.getElementById("main-panel").style.display = "block";
-                toast("Login Successful.");
-            } else {
-                document.getElementById("login-error").style.display = "block";
-            }
-        }
-
-        function logout() {
-            document.getElementById("login-screen").style.display = "block";
-            document.getElementById("main-panel").style.display = "none";
-        }
-
-        function cleanIndianMobile(raw) {
-            let digits = String(raw || "").replace(/[^0-9]/g, "");
-            if (digits.length > 10 && digits.startsWith("91")) digits = digits.slice(-10);
-            if (digits.length > 10 && digits.startsWith("0")) digits = digits.slice(-10);
-            return digits.length === 10 && /^[6-9]/.test(digits) ? digits : "";
-        }
-
-        function findKey(row, keywords) {
-            for (let k in row) {
-                let low = String(k).trim().toLowerCase();
-                if (keywords.some(w => low.includes(w))) return row[k];
-            }
-            return "";
-        }
-
-        function ingestFile(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            if (file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf")) parseRealPDF(file);
-            else parseExcelOrCSV(file);
-        }
-
-        function parseExcelOrCSV(file) {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                try {
-                    const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
-                    let out = [], id = 1;
-                    wb.SheetNames.forEach(s => {
-                        const json = XLSX.utils.sheet_to_json(wb.Sheets[s], { defval: "" });
-                        json.forEach(r => {
-                            const name = String(findKey(r, ["नाम", "name", "voter", "member"]) || "").trim();
-                            const father = String(findKey(r, ["पिता", "father", "husband", "पति", "spouse"]) || "—").trim();
-                            const addr = String(findKey(r, ["पता", "address", "location", "chamber", "ward"]) || "Kanpur").trim();
-                            const age = parseInt(findKey(r, ["उम्र", "age", "आयु"])) || "—";
-                            const mob = cleanIndianMobile(findKey(r, ["मोबाइल", "mobile", "phone", "contact", "number", "tel"]));
-                            if (!name && !mob) return;
-                            out.push({ id: id++, name: name || "Member", father, address: addr, age, mobile: mob });
-                        });
-                    });
-                    MASTER_DATA = out;
-                    const st = document.getElementById("file-status");
-                    st.textContent = `✓ Loaded ${MASTER_DATA.length} records.`;
-                    st.style.display = "block";
-                    applyFilters();
-                } catch { toast("Error reading file.", true); }
-            };
-            reader.readAsArrayBuffer(file);
-        }
-
-        async function parseRealPDF(file) {
-            try {
-                const buf = await file.arrayBuffer();
-                const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
-                let text = "";
-                for (let i = 1; i <= pdf.numPages; i++) {
-                    const page = await pdf.getPage(i);
-                    const content = await page.getTextContent();
-                    text += content.items.map(it => it.str).join(" ") + "\n";
-                }
-                const matches = [...new Set(text.match(/(?:\+91[\s-]?)?[6-9]\d{9}/g) || [])];
-                MASTER_DATA = matches.map((m, i) => ({
-                    id: i + 1, name: `Member #${i + 1}`, father: "—",
-                    address: "Imported from PDF", age: "—", mobile: cleanIndianMobile(m)
-                })).filter(x => x.mobile);
-                const st = document.getElementById("file-status");
-                st.textContent = `✓ Extracted ${MASTER_DATA.length} numbers from PDF.`;
-                st.style.display = "block";
-                applyFilters();
-            } catch { toast("PDF parse failed.", true); }
-        }
-
-        function applyFilters() {
-            currentPage = 1;
-            smsBatchIndex = 0;
-            refreshAllViews(true);
-        }
-
-        function refreshAllViews(resetPage) {
-            const log = loadLog();
-            const n = document.getElementById("filter-name").value.trim().toLowerCase();
-            const a = document.getElementById("filter-address").value.trim().toLowerCase();
-            const stFilter = document.getElementById("filter-status").value;
-
-            const baseValid = MASTER_DATA.filter(v => v.mobile && v.mobile.length === 10);
-            const sentCount = baseValid.filter(v => !!log[v.mobile]).length;
-            const pendingCount = baseValid.length - sentCount;
-            const pct = baseValid.length ? Math.round((sentCount / baseValid.length) * 100) : 0;
-
-            document.getElementById("kpi-total").textContent = baseValid.length;
-            document.getElementById("kpi-sent").textContent = sentCount;
-            document.getElementById("kpi-pending").textContent = pendingCount;
-            document.getElementById("kpi-pct").textContent = `${pct}%`;
-
-            FILTERED_DATA = MASTER_DATA.filter(v => {
-                if (n && !v.name.toLowerCase().includes(n)) return false;
-                if (a && !v.address.toLowerCase().includes(a)) return false;
-                const isSent = !!(v.mobile && log[v.mobile]);
-                if (stFilter === "PENDING" && isSent) return false;
-                if (stFilter === "SENT" && !isSent) return false;
-                return true;
-            });
-
-            VALID_TARGETS = FILTERED_DATA.filter(v => v.mobile && v.mobile.length === 10);
-            if (resetPage) currentPage = 1;
-            renderTable();
-            renderPool(log);
-        }
-
-        function renderTable() {
-            const log = loadLog();
-            const tbody = document.getElementById("voter-table-body");
-            tbody.innerHTML = "";
-            const total = FILTERED_DATA.length;
-            if (!total) {
-                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:30px; color:var(--text-muted);">No matching records.</td></tr>`;
-                document.getElementById("table-metrics").textContent = "Showing 0 of 0";
-                document.getElementById("page-display").textContent = "1 / 1";
-                return;
-            }
-            const start = (currentPage - 1) * PER_PAGE;
-            const end = Math.min(start + PER_PAGE, total);
-            const frag = document.createDocumentFragment();
-            for (let i = start; i < end; i++) {
-                const v = FILTERED_DATA[i];
-                const rec = v.mobile ? log[v.mobile] : null;
-                const badge = rec
-                    ? `<span class="status-badge st-sent" title="${rec.at}">${rec.channel}</span>`
-                    : `<span class="status-badge st-pending">PENDING</span>`;
-                const tr = document.createElement("tr");
-                tr.innerHTML = `
-                    <td style="font-weight:700; color:white;">${v.name}</td>
-                    <td>${v.father}</td>
-                    <td style="text-align:center;"><span class="age-badge">${v.age}</span></td>
-                    <td class="address-wrap-cell">${v.address}</td>
-                    <td style="color:var(--cyber-blue); font-family:monospace; font-weight:700;">${v.mobile || '—'}</td>
-                    <td>${badge}</td>
-                `;
-                frag.appendChild(tr);
-            }
-            tbody.appendChild(frag);
-            document.getElementById("table-metrics").textContent = `Showing ${start + 1}–${end} of ${total}`;
-            const maxP = Math.ceil(total / PER_PAGE) || 1;
-            document.getElementById("page-display").textContent = `${currentPage} / ${maxP}`;
-            document.getElementById("btn-prev").disabled = currentPage <= 1;
-            document.getElementById("btn-next").disabled = currentPage >= maxP;
-        }
-
-        function changePage(d) { currentPage += d; renderTable(); }
-
-        function renderPool(log) {
-            const pool = document.getElementById("contact-pool");
-            pool.innerHTML = "";
-            const pendingList = VALID_TARGETS.filter(v => !log[v.mobile]);
-            const nextLabel = document.getElementById("next-target-label");
-            nextLabel.textContent = pendingList.length ? `${pendingList[0].name} (${pendingList[0].mobile})` : "All Done";
-
-            if (!VALID_TARGETS.length) {
-                pool.innerHTML = `<p style="text-align:center; color:var(--text-muted); font-size:12px; margin-top:40px;">No valid contacts.</p>`;
-                return;
-            }
-            const frag = document.createDocumentFragment();
-            const limit = Math.min(VALID_TARGETS.length, 200);
-            for (let i = 0; i < limit; i++) {
-                const v = VALID_TARGETS[i];
-                const isSent = !!log[v.mobile];
-                const div = document.createElement("div");
-                div.className = "contact-card" + (isSent ? " processed" : "");
-                div.innerHTML = `
-                    <div>
-                        <div style="font-weight:700; font-size:12px; color:white;">${i + 1}. ${v.name}</div>
-                        <div style="font-size:11px; color:var(--text-muted);">+91 ${v.mobile} ${isSent ? `• ${log[v.mobile].channel}` : "• Pending"}</div>
+            <div class="card">
+                <div class="filters">
+                    <div><small style="color:var(--muted)">Any Detail Search</small><input id="q-any" class="field" placeholder="Name, Father, Mobile, Area" oninput="runQuery()"></div>
+                    <div><small style="color:var(--muted)">Address / Block</small><input id="q-addr" class="field" placeholder="Kidwai, Yashoda, M-Block" oninput="runQuery()"></div>
+                    <div><small style="color:var(--muted)">Status</small>
+                        <select id="q-status" class="field" onchange="runQuery()">
+                            <option value="ALL">All</option><option value="PENDING">Pending</option><option value="SENT">Sent</option>
+                        </select>
                     </div>
-                    <div style="display:flex; gap:4px;">
-                        <button class="mini-btn" onclick="openSingleWhatsApp('${v.mobile}', '${encodeURIComponent(buildMessage(v))}')">WA</button>
-                        <button class="mini-btn alt" onclick="toggleManualStatus('${v.mobile}')">${isSent ? "Undo" : "Mark"}</button>
+                </div>
+                <div class="area-strip" id="area-strip"></div>
+            </div>
+
+            <div class="card">
+                <div class="tbl-controls" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
+                    <span id="tbl-meta" style="font-size:12px;color:var(--muted);font-weight:700;">0 records</span>
+                    <div style="display:flex;gap:6px;align-items:center;">
+                        <button class="btn" onclick="page(-1)">◀</button>
+                        <span id="pg-lbl" style="font-size:12px;color:var(--blue);font-weight:700;">1 / 1</span>
+                        <button class="btn" onclick="page(1)">▶</button>
+                        <button class="btn amber" onclick="exportFilteredCSV()">Export CSV</button>
+                        <button class="btn blue" onclick="exportVCF()">Export VCF</button>
                     </div>
-                `;
-                frag.appendChild(div);
-            }
-            pool.appendChild(frag);
-        }
+                </div>
+                <div class="tbl-wrap">
+                    <table>
+                        <thead><tr><th>Name</th><th>Father/Spouse</th><th>Age</th><th>Area</th><th>Address</th><th>Mobile</th><th>Status</th></tr></thead>
+                        <tbody id="tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
 
-        function buildMessage(v) {
-            return document.getElementById("msg-text").value
-                .replace(/\[Name\]/g, v.name)
-                .replace(/\[Father\]/g, v.father)
-                .replace(/\[Address\]/g, v.address);
-        }
+        <div class="side">
+            <div class="side-h">
+                <strong style="font-size:13px;">Pending-First Dispatcher</strong>
+                <div id="next-lbl" style="font-size:11px;margin-top:3px;">Next: None</div>
+            </div>
+            <div class="pool" id="pool"></div>
+            <div class="side-f">
+                <textarea id="msg">नमस्ते [Name] जी, क्षेत्र [Area] से जुड़े रहने के लिए धन्यवाद। - हिमांशु यादव</textarea>
+                <button class="btn green" onclick="openNextWA()">▶ Next Pending WhatsApp</button>
+            </div>
+        </div>
+    </div>
+</div>
 
-        function openSingleWhatsApp(mobile, encodedMsg) {
-            window.open(`https://wa.me/91${mobile}?text=${encodedMsg}`, "_blank");
-            markTracked(mobile, "WA");
-        }
+<script>
+if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.worker.min.js';
 
-        function openNextPendingWhatsApp() {
-            const log = loadLog();
-            const next = VALID_TARGETS.find(v => !log[v.mobile]);
-            if (!next) return toast("Sabhi pending contacts ho chuke hain!");
-            openSingleWhatsApp(next.mobile, encodeURIComponent(buildMessage(next)));
-        }
+const DB_NAME = 'BroadcastV9DB', STORE = 'records', LOG_KEY = 'BV9_LOG';
+let db, ALL = [], VIEW = [], AREA_COUNTS = new Map(), SELECTED_AREA = '', PAGE = 1, PER_PAGE = 50;
+const KNOWN_AREAS = ['Kidwai Nagar','Yashoda Nagar','Gumti','Govind Nagar','Kakadeo','Barra','Swaroop Nagar','Arya Nagar','Shastri Nagar','Saket Nagar','Civil Lines','Jajmau','Kalyanpur','Panki','Ratan Lal Nagar','Birhana Road','M-Block','Block'];
 
-        function openNextSMSBatch() {
-            const log = loadLog();
-            const pending = VALID_TARGETS.filter(v => !log[v.mobile]);
-            if (!pending.length) return toast("Koi pending SMS target nahi bacha!");
-            const slice = pending.slice(0, SMS_BATCH_SIZE);
-            const sep = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? ";" : ",";
-            const nums = slice.map(v => v.mobile).join(sep);
-            const msg = encodeURIComponent(buildMessage(slice[0]).replace(slice[0].name, "साथी"));
-            window.location.href = `sms:${nums}?body=${msg}`;
-            slice.forEach(v => markTracked(v.mobile, "SMS"));
-            toast(`SMS batch marked (${slice.length} numbers).`);
-        }
+function toast(msg, err=false){ const t=document.getElementById('toast'); t.textContent=msg; t.style.background=err?'#e11d48':'#10b981'; t.style.display='block'; setTimeout(()=>t.style.display='none',3000); }
+function validateLogin(){
+    const u=document.getElementById('username').value.trim(), p=document.getElementById('password').value.trim();
+    if(u==='adv@himanshu9810' && p==='adv@himanshu14791'){
+        document.getElementById('login-screen').style.display='none';
+        document.getElementById('main-panel').style.display='block';
+        toast('Login Successful');
+    } else document.getElementById('login-error').style.display='block';
+}
+function logout(){ document.getElementById('main-panel').style.display='none'; document.getElementById('login-screen').style.display='block'; }
 
-        function exportPendingCSV() {
-            const log = loadLog();
-            const pending = VALID_TARGETS.filter(v => !log[v.mobile]);
-            if (!pending.length) return toast("No pending contacts!");
-            const rows = [["Phone", "Name", "Father", "Address", "Message"]];
-            pending.forEach(v => rows.push([`91${v.mobile}`, v.name, v.father, v.address, buildMessage(v)]));
-            const ws = XLSX.utils.aoa_to_sheet(rows);
-            const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, ws, "Pending");
-            XLSX.writeFile(wb, `Pending_${pending.length}.csv`);
-        }
+function openDB(){
+    return new Promise((res,rej)=>{
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = e => e.target.result.createObjectStore(STORE, { keyPath:'id', autoIncrement:true });
+        req.onsuccess = e => { db = e.target.result; res(db); };
+        req.onerror = rej;
+    });
+}
+function loadLog(){ try{return JSON.parse(localStorage.getItem(LOG_KEY)||'{}');}catch{return {};} }
+function saveLog(l){ localStorage.setItem(LOG_KEY, JSON.stringify(l)); }
+function cleanMob(r){ let d=String(r||'').replace(/\D/g,''); if(d.length>10&&(d.startsWith('91')||d.startsWith('0'))) d=d.slice(-10); return (d.length===10&&/^[6-9]/.test(d))?d:''; }
+function detectArea(addr){
+    const s=String(addr||'').trim(); if(!s) return 'Unknown';
+    const low=s.toLowerCase();
+    for(const k of KNOWN_AREAS){ if(low.includes(k.toLowerCase())) return k; }
+    return s.split(/[,|-]/).map(x=>x.trim()).filter(Boolean).slice(-1)[0].slice(0,28) || 'General';
+}
+function setProg(p){ document.getElementById('prog').style.width = Math.min(100,Math.max(0,p))+'%'; }
 
-        function exportOfficialBSPCSV() {
-            exportPendingCSV();
+async function handleFile(e){
+    const f=e.target.files[0]; if(!f) return;
+    setProg(5); document.getElementById('status-txt').textContent=`Processing ${f.name}...`;
+    if(f.name.toLowerCase().endsWith('.csv') && f.size > 15*1024*1024) await streamLargeCSV(f);
+    else if(f.name.toLowerCase().endsWith('.pdf')) await parsePDF(f);
+    else {
+        const buf=await f.arrayBuffer(), wb=XLSX.read(new Uint8Array(buf),{type:'array'}), rows=[];
+        wb.SheetNames.forEach(sn=>XLSX.utils.sheet_to_json(wb.Sheets[sn],{defval:''}).forEach(r=>rows.push(normalizeRow(r))));
+        await storeRows(rows);
+    }
+    setProg(100); await reloadFromDB();
+    document.getElementById('status-txt').textContent=`✓ Ready: ${ALL.length} records, ${AREA_COUNTS.size} areas.`;
+}
+function normalizeRow(r){
+    const pick=ks=>{for(const k in r){if(ks.some(w=>k.toLowerCase().includes(w))) return r[k];} return '';};
+    const name=String(pick(['name','नाम','voter','member'])||'Member').trim();
+    const father=String(pick(['father','husband','पिता','पति','spouse'])||'—').trim();
+    const age=String(pick(['age','उम्र','आयु'])||'—').trim();
+    const addr=String(pick(['address','addr','पता','ward','area','mohalla'])||'').trim();
+    const mobile=cleanMob(pick(['mobile','phone','contact','mob','number','tel']));
+    return {name,father,age,addr,area:detectArea(addr),mobile};
+}
+async function streamLargeCSV(file){
+    const reader=file.stream().getReader(), dec=new TextDecoder();
+    let carry='', headers=null, batch=[], read=0;
+    while(true){
+        const {done,value}=await reader.read(); if(done) break;
+        read+=value.length; carry+=dec.decode(value,{stream:true});
+        const lines=carry.split(/\r?\n/); carry=lines.pop();
+        for(const line of lines){
+            if(!line.trim()) continue;
+            const cols=line.split(',').map(c=>c.replace(/^"|"$/g,'').trim());
+            if(!headers){headers=cols;continue;}
+            const obj={}; headers.forEach((h,i)=>obj[h]=cols[i]||'');
+            batch.push(normalizeRow(obj));
+            if(batch.length>=2000){await storeRows(batch);batch=[];setProg((read/file.size)*95);}
         }
+    }
+    if(batch.length) await storeRows(batch);
+}
+async function parsePDF(file){
+    const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise, rows=[];
+    for(let p=1;p<=pdf.numPages;p++){
+        const txt=(await (await pdf.getPage(p)).getTextContent()).items.map(i=>i.str).join(' ');
+        const mobs=[...new Set(txt.match(/(?:\+91[\s-]?)?[6-9]\d{9}/g)||[])];
+        mobs.forEach((m,idx)=>rows.push({name:`Record P${p}-${idx+1}`,father:'—',age:'—',addr:'PDF Import',area:'PDF Import',mobile:cleanMob(m)}));
+        setProg((p/pdf.numPages)*90);
+    }
+    await storeRows(rows);
+}
+function storeRows(rows){
+    return new Promise((res,rej)=>{
+        const tx=db.transaction(STORE,'readwrite'), st=tx.objectStore(STORE);
+        rows.forEach(r=>st.add(r)); tx.oncomplete=res; tx.onerror=rej;
+    });
+}
+function reloadFromDB(){
+    return new Promise(res=>{
+        const req=db.transaction(STORE,'readonly').objectStore(STORE).getAll();
+        req.onsuccess=()=>{
+            ALL=req.result||[]; AREA_COUNTS.clear();
+            ALL.forEach(r=>AREA_COUNTS.set(r.area,(AREA_COUNTS.get(r.area)||0)+1));
+            renderAreas(); runQuery(); res();
+        };
+    });
+}
+function renderAreas(){
+    const el=document.getElementById('area-strip'), sorted=[...AREA_COUNTS.entries()].sort((a,b)=>b[1]-a[1]);
+    el.innerHTML=`<div class="area-chip ${!SELECTED_AREA?'active':''}" onclick="selectArea('')">All Areas <b>${ALL.length}</b></div>`+
+        sorted.map(([k,v])=>`<div class="area-chip ${SELECTED_AREA===k?'active':''}" onclick="selectArea('${k.replace(/'/g,"\\'")}')">${k} <b>${v}</b></div>`).join('');
+}
+function selectArea(a){SELECTED_AREA=a;PAGE=1;renderAreas();runQuery();}
 
-        function exportAuditCSV() {
-            const log = loadLog();
-            const rows = [["Phone", "Name", "Status", "Channel", "Timestamp", "Count"]];
-            VALID_TARGETS.forEach(v => {
-                const r = log[v.mobile];
-                rows.push([`91${v.mobile}`, v.name, r ? "SENT" : "PENDING", r?.channel || "", r?.at || "", r?.count || 0]);
-            });
-            const ws = XLSX.utils.aoa_to_sheet(rows);
-            const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, ws, "Audit_Log");
-            XLSX.writeFile(wb, `Broadcast_Audit_${Date.now()}.csv`);
-        }
+function runQuery(){
+    const qAny=document.getElementById('q-any').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const qAddr=document.getElementById('q-addr').value.trim().toLowerCase();
+    const st=document.getElementById('q-status').value, log=loadLog();
+    VIEW=ALL.filter(r=>{
+        if(SELECTED_AREA && r.area!==SELECTED_AREA) return false;
+        if(qAddr && !`${r.addr} ${r.area}`.toLowerCase().includes(qAddr)) return false;
+        const sent=!!(r.mobile&&log[r.mobile]);
+        if(st==='PENDING'&&sent) return false; if(st==='SENT'&&!sent) return false;
+        if(qAny.length){ const hay=`${r.name} ${r.father} ${r.age} ${r.addr} ${r.area} ${r.mobile}`.toLowerCase(); if(!qAny.every(t=>hay.includes(t))) return false; }
+        return true;
+    });
+    const valid=ALL.filter(r=>r.mobile), sentCnt=valid.filter(r=>!!log[r.mobile]).length;
+    document.getElementById('k-total').textContent=ALL.length;
+    document.getElementById('k-areas').textContent=AREA_COUNTS.size;
+    document.getElementById('k-sent').textContent=sentCnt;
+    document.getElementById('k-pend').textContent=Math.max(0,valid.length-sentCnt);
+    renderTable(); renderPool(log);
+}
+function renderTable(){
+    const log=loadLog(), maxP=Math.max(1,Math.ceil(VIEW.length/PER_PAGE));
+    PAGE=Math.min(PAGE,maxP); const s=(PAGE-1)*PER_PAGE, e=Math.min(s+PER_PAGE,VIEW.length);
+    document.getElementById('tbody').innerHTML=VIEW.slice(s,e).map(r=>{
+        const sent=!!(r.mobile&&log[r.mobile]);
+        return `<tr><td><b>${r.name}</b></td><td>${r.father}</td><td>${r.age}</td><td>${r.area}</td><td>${r.addr}</td><td style="font-family:monospace;color:var(--blue)">${r.mobile||'—'}</td><td><span class="badge ${sent?'b-sent':'b-pend'}">${sent?'SENT':'PENDING'}</span></td></tr>`;
+    }).join('')||`<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--muted)">No matching records</td></tr>`;
+    document.getElementById('tbl-meta').textContent=`${VIEW.length} matching records`;
+    document.getElementById('pg-lbl').textContent=`${PAGE} / ${maxP}`;
+}
+function page(d){PAGE=Math.max(1,PAGE+d);renderTable();}
+function renderPool(log){
+    const targets=VIEW.filter(r=>r.mobile), next=targets.find(r=>!log[r.mobile]);
+    document.getElementById('next-lbl').textContent=next?`Next: ${next.name} (${next.mobile})`:'All Done';
+    document.getElementById('pool').innerHTML=targets.slice(0,150).map(r=>{
+        const sent=!!log[r.mobile];
+        return `<div class="c-card"><div><div style="font-size:12px;font-weight:700">${r.name}</div><div style="font-size:11px;color:var(--muted)">${r.mobile} • ${r.area}</div></div><button class="btn green" onclick="sendWA('${r.mobile}','${encodeURIComponent(buildMsg(r))}')">${sent?'Sent':'WA'}</button></div>`;
+    }).join('');
+}
+function buildMsg(r){return document.getElementById('msg').value.replace(/\[Name\]/g,r.name).replace(/\[Area\]/g,r.area).replace(/\[Address\]/g,r.addr);}
+function sendWA(m,enc){window.open(`https://wa.me/91${m}?text=${enc}`,'_blank');const l=loadLog();l[m]={at:Date.now()};saveLog(l);runQuery();}
+function openNextWA(){const l=loadLog(),n=VIEW.find(r=>r.mobile&&!l[r.mobile]);if(n) sendWA(n.mobile,encodeURIComponent(buildMsg(n)));}
+function exportFilteredCSV(){const ws=XLSX.utils.json_to_sheet(VIEW),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Filtered');XLSX.writeFile(wb,`Filtered_${VIEW.length}.csv`);}
+function exportVCF(){let v='';VIEW.filter(r=>r.mobile).forEach(r=>v+=`BEGIN:VCARD\nVERSION:3.0\nFN:${r.name}\nTEL;TYPE=CELL:+91${r.mobile}\nNOTE:${r.area} - ${r.addr}\nEND:VCARD\n`);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));a.download=`Contacts_${VIEW.length}.vcf`;a.click();}
+function downloadASCIIPDF(){const {jsPDF}=window.jspdf,doc=new jsPDF('l','pt','a4');doc.text(`HIMANSHU YADAV | Area: ${SELECTED_AREA||'ALL'} | Count: ${VIEW.length}`,30,30);doc.autoTable({startY:45,head:[['Name','Father','Age','Area','Mobile']],body:VIEW.slice(0,2000).map(r=>[r.name,r.father,r.age,r.area,r.mobile||'—']),styles:{fontSize:7}});doc.save(`Report_${Date.now()}.pdf`);}
+async function clearDB(){if(!confirm('Clear IndexedDB?'))return;const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).clear();tx.oncomplete=()=>{localStorage.removeItem(LOG_KEY);reloadFromDB();};}
 
-        function exportVCFContacts() {
-            const log = loadLog();
-            const pending = VALID_TARGETS.filter(v => !log[v.mobile]);
-            if (!pending.length) return toast("No pending contacts!");
-            let vcf = "";
-            pending.forEach(v => {
-                vcf += `BEGIN:VCARD\nVERSION:3.0\nFN:${v.name}\nTEL;TYPE=CELL:+91${v.mobile}\nNOTE:${v.address}\nEND:VCARD\n`;
-            });
-            const blob = new Blob([vcf], { type: "text/vcard;charset=utf-8;" });
-            const a = document.createElement("a");
-            a.href = URL.createObjectURL(blob);
-            a.download = `Pending_Contacts_${pending.length}.vcf`;
-            a.click();
-        }
-
-        function downloadPDFReport() {
-            if (!FILTERED_DATA.length) return toast("No data.", true);
-            const log = loadLog();
-            const { jsPDF } = window.jspdf;
-            const doc = new jsPDF('p', 'pt', 'a4');
-            doc.setFillColor(11, 19, 41); doc.rect(0, 0, 595, 70, 'F');
-            doc.setTextColor(56, 189, 248); doc.setFontSize(14);
-            doc.text("ADV. HIMANSHU YADAV | BROADCAST AUDIT REPORT", 40, 35);
-            const body = FILTERED_DATA.map((v, i) => [
-                i + 1, v.name, v.father, v.age, v.mobile || '—', log[v.mobile] ? `SENT (${log[v.mobile].channel})` : 'PENDING'
-            ]);
-            doc.autoTable({
-                head: [['S.No', 'Name', 'Father', 'Age', 'Mobile', 'Status']],
-                body, startY: 85, theme: 'striped',
-                headStyles: { fillColor: [6, 11, 25], textColor: [56, 189, 248], fontSize: 8 },
-                bodyStyles: { fontSize: 7.5 }
-            });
-            doc.save(`Broadcast_Report_${Date.now()}.pdf`);
-        }
-    </script>
+openDB().then(reloadFromDB);
+</script>
 </body>
 </html>
