@@ -3,26 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AreaData Pro v9.0 — Ultra-Fast Smart Data & Area Extractor</title>
-  <!-- Tailwind CSS for modern UI -->
+  <title>AreaData Pro v10.0 — Smart Directory, Caste/Area/Name Search & Photo Extractor</title>
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- SheetJS for Excel/CSV -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <!-- PDF.js for PDF text extraction -->
+  <!-- PDF.js for PDF text + embedded photo extraction -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <!-- jsPDF & AutoTable for PDF Download -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', sans-serif; background: #0f172a; color: #f8fafc; }
-    .glass { background: rgba(30, 41, 59, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(148, 163, 184, 0.15); }
+    body { font-family: 'Inter', sans-serif; background: radial-gradient(circle at top right, #1e293b, #0f172a 55%, #020617); color: #f8fafc; }
+    .glass { background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(14px); border: 1px solid rgba(148, 163, 184, 0.16); }
+    .card-hover:hover { transform: translateY(-2px); border-color: rgba(56, 189, 248, 0.6); box-shadow: 0 12px 28px -8px rgba(14, 165, 233, 0.25); }
     .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
-    .scrollbar-thin::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
-    .area-badge:hover { transform: translateY(-1px); border-color: #38bdf8; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+    .tab-active { background: #0284c7; color: #fff; border-color: #38bdf8; }
   </style>
 </head>
-<body class="min-h-screen p-4 md:p-6">
+<body class="min-h-screen p-3 md:p-6">
 
   <!-- Login Gate Overlay -->
   <div id="loginGate" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/95 backdrop-blur-md p-4">
@@ -31,9 +32,8 @@
         <span class="px-2.5 py-1 text-xs font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 rounded-full">SECURE ACCESS</span>
         <span class="text-xs text-slate-400">Himanshu Yadav</span>
       </div>
-      <h2 class="text-2xl font-bold text-white">Dashboard Login</h2>
-      <p class="text-xs text-slate-400 mt-1">Aage badhne ke liye apni User ID aur Password dalein.</p>
-
+      <h2 class="text-2xl font-bold text-white">AreaData Pro v10 Login</h2>
+      <p class="text-xs text-slate-400 mt-1">Dashboard kholne ke liye apni User ID aur Password dalein.</p>
       <form onsubmit="handleLogin(event)" class="mt-6 space-y-4">
         <div>
           <label class="block text-xs text-slate-300 mb-1.5">User ID</label>
@@ -46,123 +46,180 @@
             class="w-full px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-700 focus:border-sky-400 focus:outline-none text-sm text-white" />
         </div>
         <p id="loginError" class="text-xs text-rose-400 hidden">Galat User ID ya Password! Kripya sahi details dalein.</p>
-        <button type="submit"
-          class="w-full py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold transition">
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold transition">
           Login Karein
         </button>
       </form>
     </div>
   </div>
 
+  <!-- Detail Modal (with Photo) -->
+  <div id="detailModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4" onclick="if(event.target===this) closeModal()">
+    <div class="w-full max-w-2xl glass rounded-2xl p-6 shadow-2xl border border-slate-600/70 max-h-[90vh] overflow-y-auto scrollbar-thin">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-700/70 pb-4 mb-4">
+        <div class="flex items-center gap-4">
+          <div id="modalPhotoWrap" class="w-24 h-24 rounded-xl bg-slate-800 border border-slate-600 overflow-hidden flex items-center justify-center shrink-0">
+            <span class="text-3xl text-slate-500">👤</span>
+          </div>
+          <div>
+            <h3 id="modalTitle" class="text-xl font-bold text-white">Member Details</h3>
+            <p id="modalSub" class="text-xs text-sky-400 mt-1"></p>
+          </div>
+        </div>
+        <button onclick="closeModal()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold">✕ Close</button>
+      </div>
+      <div id="modalBody" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm"></div>
+    </div>
+  </div>
 
   <!-- Header -->
-  <header class="max-w-7xl mx-auto mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+  <header class="max-w-7xl mx-auto mb-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
     <div>
-      <div class="flex items-center gap-3">
-        <span class="px-2.5 py-1 text-xs font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 rounded-full">v9.0 PRO</span>
-        <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-white">AreaData Command</h1>
+      <div class="flex items-center gap-2.5">
+        <span class="px-2.5 py-1 text-xs font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 rounded-full">v10.0 INTELLIGENT</span>
+        <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-white">AreaData Pro Command</h1>
       </div>
-      <p class="text-sm text-slate-400 mt-1">Auto Area-Wise Analytics • Deep Universal Search • Instant PDF Export (100% Local & Private)</p>
+      <p class="text-xs md:text-sm text-slate-400 mt-1">Name • Caste / Surname • Address / Area • Mobile Search • PDF Photo Card Directory • Export PDF</p>
     </div>
     <div class="flex flex-wrap gap-2">
-      <button onclick="downloadFilteredPDF()" id="btnPdf" disabled class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-semibold transition flex items-center gap-2">
+      <button onclick="downloadFilteredPDF()" id="btnPdf" disabled class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold transition flex items-center gap-1.5">
         <span>📄</span> Download Filtered PDF
       </button>
-      <button onclick="logoutDashboard()" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-sm font-medium transition">
-        Logout
+      <button onclick="downloadGroupSummaryPDF()" id="btnGroupPdf" disabled class="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold transition flex items-center gap-1.5">
+        <span>📊</span> Download Group Summary PDF
       </button>
-      <button onclick="downloadAreaSummaryPDF()" id="btnAreaPdf" disabled class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-semibold transition flex items-center gap-2">
-        <span>📊</span> Download Area Summary PDF
+      <button onclick="logoutDashboard()" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-medium transition">
+        Logout
       </button>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto space-y-6">
+  <main class="max-w-7xl mx-auto space-y-5">
 
-    <!-- Upload & Status Bar -->
-    <section class="glass rounded-2xl p-5 shadow-xl">
+    <!-- Upload & Stats Bar -->
+    <section class="glass rounded-2xl p-4 md:p-5 shadow-xl">
       <div class="flex flex-col lg:flex-row gap-4 items-center justify-between">
-        <label for="fileInput" class="w-full lg:w-auto flex-1 cursor-pointer border-2 border-dashed border-slate-600 hover:border-sky-400 rounded-xl p-5 transition flex items-center justify-center gap-4 bg-slate-900/50">
-          <div class="text-3xl">⚡</div>
+        <label for="fileInput" class="w-full lg:w-auto flex-1 cursor-pointer border-2 border-dashed border-slate-600 hover:border-sky-400 rounded-xl p-4 transition flex items-center justify-center gap-4 bg-slate-900/50">
+          <div class="text-3xl">📂</div>
           <div>
-            <p class="font-semibold text-white">Excel (.xlsx, .xls, .csv) ya PDF File Upload Karein</p>
-            <p class="text-xs text-slate-400 mt-0.5">Browser mein direct fast processing • Upload hote hi auto area-wise list ban jayegi</p>
+            <p class="font-semibold text-white text-sm md:text-base">PDF ya Excel (.xlsx, .xls, .csv) File Upload Karein</p>
+            <p class="text-xs text-slate-400 mt-0.5">PDF ke andar photo aur saari details automatically read hogi (100% browser mein, private)</p>
           </div>
           <input type="file" id="fileInput" accept=".xlsx,.xls,.csv,.pdf" class="hidden" onchange="handleFileUpload(event)" />
         </label>
 
-        <div class="w-full lg:w-80 space-y-2">
+        <div class="w-full lg:w-96 space-y-2">
           <div class="flex justify-between text-xs text-slate-400">
             <span id="statusText">Ready for file upload...</span>
             <span id="progressPct">0%</span>
           </div>
           <div class="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
-            <div id="progressBar" class="bg-sky-500 h-2.5 transition-all duration-200" style="width: 0%"></div>
+            <div id="progressBar" class="bg-gradient-to-r from-sky-500 to-emerald-400 h-2.5 transition-all duration-200" style="width: 0%"></div>
           </div>
-          <div class="flex justify-between text-xs text-slate-300 pt-1">
-            <span>Total Records: <strong id="statTotal" class="text-sky-400">0</strong></span>
-            <span>Showing: <strong id="statShown" class="text-emerald-400">0</strong></span>
-            <span>Areas: <strong id="statAreas" class="text-amber-400">0</strong></span>
+          <div class="grid grid-cols-4 gap-2 text-center pt-1">
+            <div class="bg-slate-900/70 rounded-lg py-1.5 px-1 border border-slate-700/60">
+              <div class="text-[10px] text-slate-400">Total</div>
+              <div id="statTotal" class="text-sm font-bold text-sky-400">0</div>
+            </div>
+            <div class="bg-slate-900/70 rounded-lg py-1.5 px-1 border border-slate-700/60">
+              <div class="text-[10px] text-slate-400">Showing</div>
+              <div id="statShown" class="text-sm font-bold text-emerald-400">0</div>
+            </div>
+            <div class="bg-slate-900/70 rounded-lg py-1.5 px-1 border border-slate-700/60">
+              <div class="text-[10px] text-slate-400">Areas</div>
+              <div id="statAreas" class="text-sm font-bold text-amber-400">0</div>
+            </div>
+            <div class="bg-slate-900/70 rounded-lg py-1.5 px-1 border border-slate-700/60">
+              <div class="text-[10px] text-slate-400">Photos</div>
+              <div id="statPhotos" class="text-sm font-bold text-pink-400">0</div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Search & Filter Controls -->
-    <section class="glass rounded-2xl p-5 shadow-xl space-y-4">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
-        <div class="md:col-span-5">
-          <label class="block text-xs text-slate-400 mb-1">Universal Deep Search (Name, Address, Contact ya koi bhi detail)</label>
-          <input type="text" id="searchInput" oninput="applyFilters()" placeholder="Jaise: Rahul, Kidwai Nagar, 987654..." class="w-full px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-700 focus:border-sky-400 focus:outline-none text-sm text-white" />
-        </div>
-        <div class="md:col-span-3">
-          <label class="block text-xs text-slate-400 mb-1">Search Field Mode</label>
-          <select id="searchField" onchange="applyFilters()" class="w-full px-3 py-2.5 rounded-lg bg-slate-900 border border-slate-700 focus:border-sky-400 focus:outline-none text-sm text-white">
-            <option value="__ALL__">All Columns (Poora Data)</option>
-          </select>
-        </div>
-        <div class="md:col-span-3">
-          <label class="block text-xs text-slate-400 mb-1">Select Detected Address Column</label>
-          <select id="addressColSelect" onchange="buildAreaSummary()" class="w-full px-3 py-2.5 rounded-lg bg-slate-900 border border-slate-700 focus:border-sky-400 focus:outline-none text-sm text-white">
-            <option value="">-- Upload file first --</option>
-          </select>
-        </div>
-        <div class="md:col-span-1 flex items-end">
-          <button onclick="resetFilters()" class="w-full py-2.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-semibold text-white transition">Reset</button>
+    <!-- Multi-Field Smart Search Panel -->
+    <section class="glass rounded-2xl p-4 md:p-5 shadow-xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-bold text-white flex items-center gap-2"><span>🔍</span> Smart Filter & Multi-Search (Ek saath ya alag-alag search karein)</h2>
+        <div class="flex items-center gap-2">
+          <button onclick="setViewMode('cards')" id="btnViewCards" class="px-2.5 py-1 rounded-md text-xs font-semibold border border-sky-400 bg-sky-600 text-white">🪪 Card + Photo</button>
+          <button onclick="setViewMode('table')" id="btnViewTable" class="px-2.5 py-1 rounded-md text-xs font-semibold border border-slate-600 bg-slate-800 text-slate-300">📋 Table</button>
+          <button onclick="resetFilters()" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-rose-600/80 hover:bg-rose-500 text-white">Reset</button>
         </div>
       </div>
 
-      <!-- Custom Area Keyword Extractor -->
-      <div class="flex flex-col sm:flex-row gap-2 items-start sm:items-center pt-2 border-t border-slate-700/60">
-        <span class="text-xs text-slate-400 whitespace-nowrap">Custom Area Filter (Comma se alag likhein):</span>
-        <input type="text" id="customAreasInput" placeholder="e.g. Kidwai Nagar, Yashoda Nagar, M Block, Govind Nagar" class="flex-1 w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:border-sky-400 focus:outline-none" />
-        <button onclick="buildAreaSummary()" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-xs font-semibold text-white transition whitespace-nowrap">Re-Scan Areas</button>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div>
+          <label class="block text-[11px] text-sky-300 font-semibold mb-1">👤 Name Wise Search</label>
+          <input type="text" id="qName" oninput="applyFilters()" placeholder="Naam likhein..."
+            class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 focus:border-sky-400 focus:outline-none text-xs text-white" />
+        </div>
+        <div>
+          <label class="block text-[11px] text-amber-300 font-semibold mb-1">🏷️ Caste / Surname Wise</label>
+          <input type="text" id="qCaste" oninput="applyFilters()" placeholder="Jaise: Yadav, Tiwari, Verma..."
+            class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 focus:border-amber-400 focus:outline-none text-xs text-white" />
+        </div>
+        <div>
+          <label class="block text-[11px] text-emerald-300 font-semibold mb-1">📍 Address / Area Wise</label>
+          <input type="text" id="qAddress" oninput="applyFilters()" placeholder="Kidwai Nagar, M Block..."
+            class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 focus:border-emerald-400 focus:outline-none text-xs text-white" />
+        </div>
+        <div>
+          <label class="block text-[11px] text-indigo-300 font-semibold mb-1">📞 Mobile / ID Wise</label>
+          <input type="text" id="qContact" oninput="applyFilters()" placeholder="98765... ya Enrollment No."
+            class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 focus:border-indigo-400 focus:outline-none text-xs text-white" />
+        </div>
+        <div>
+          <label class="block text-[11px] text-pink-300 font-semibold mb-1">🌐 Kuch Bhi (Any Detail)</label>
+          <input type="text" id="qAny" oninput="applyFilters()" placeholder="Koi bhi word/number..."
+            class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 focus:border-pink-400 focus:outline-none text-xs text-white" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2 pt-2 border-t border-slate-800 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="text-slate-400 whitespace-nowrap">Name Col:</span>
+          <select id="colName" onchange="rebuildGroups(); applyFilters();" class="flex-1 px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200"></select>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-slate-400 whitespace-nowrap">Address Col:</span>
+          <select id="colAddr" onchange="rebuildGroups(); applyFilters();" class="flex-1 px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200"></select>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-slate-400 whitespace-nowrap">Caste Col:</span>
+          <select id="colCaste" onchange="rebuildGroups(); applyFilters();" class="flex-1 px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200"></select>
+        </div>
       </div>
     </section>
 
-    <!-- Main Split Layout: Area Summary Panel + Data Table -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <!-- Main Layout: Sidebar Analytics + Records View -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
 
-      <!-- Left: Auto Area-Wise List -->
-      <aside class="lg:col-span-4 glass rounded-2xl p-5 shadow-xl flex flex-col max-h-[680px]">
-        <div class="flex items-center justify-between mb-3">
-          <h2 class="text-base font-bold text-white flex items-center gap-2">
-            <span>📍</span> Area-Wise Suchi
-          </h2>
-          <button onclick="selectArea('')" class="text-xs text-sky-400 hover:underline">Show All</button>
+      <!-- Left: Auto Group Summary (Area / Caste Toggle) -->
+      <aside class="lg:col-span-4 glass rounded-2xl p-4 shadow-xl flex flex-col max-h-[760px]">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="flex gap-1.5 bg-slate-900 p-1 rounded-lg border border-slate-700/70">
+            <button onclick="switchGroupTab('area')" id="tabArea" class="px-3 py-1.5 rounded-md text-xs font-semibold tab-active transition">📍 Area Wise</button>
+            <button onclick="switchGroupTab('caste')" id="tabCaste" class="px-3 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white transition">🏷️ Caste/Surname</button>
+          </div>
+          <button onclick="clearGroupFilter()" class="text-xs text-sky-400 hover:underline">Show All</button>
         </div>
-        <input type="text" id="areaSearchInput" oninput="renderAreaList()" placeholder="Area search karein..." class="w-full px-3 py-2 mb-3 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:border-sky-400 focus:outline-none" />
-        <div id="areaListContainer" class="flex-1 overflow-y-auto scrollbar-thin space-y-2 pr-1">
-          <div class="text-xs text-slate-500 text-center py-12">File upload karne ke baad saare areas aur unke logon ki ginti yahan automatically dikhegi.</div>
+
+        <input type="text" id="groupSearch" oninput="renderGroupList()" placeholder="List mein search karein..."
+          class="w-full px-3 py-2 mb-3 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:border-sky-400 focus:outline-none" />
+
+        <div id="groupListContainer" class="flex-1 overflow-y-auto scrollbar-thin space-y-2 pr-1">
+          <div class="text-xs text-slate-500 text-center py-12">File upload karne ke baad Area-wise aur Caste/Surname-wise count yahan dikhega.</div>
         </div>
       </aside>
 
-      <!-- Right: Full Data Table -->
-      <section class="lg:col-span-8 glass rounded-2xl p-5 shadow-xl flex flex-col max-h-[680px]">
+      <!-- Right: Records (Card Grid with Photos OR Full Table) -->
+      <section class="lg:col-span-8 glass rounded-2xl p-4 shadow-xl flex flex-col max-h-[760px]">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
-            <h2 class="text-base font-bold text-white" id="tableTitle">All Records</h2>
-            <p class="text-xs text-slate-400" id="activeFilterLabel">Showing complete dataset</p>
+            <h2 class="text-base font-bold text-white" id="resultsTitle">All Records</h2>
+            <p class="text-xs text-slate-400" id="resultsSub">File upload karein</p>
           </div>
           <div class="flex items-center gap-2 text-xs">
             <button onclick="prevPage()" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600">Prev</button>
@@ -171,12 +228,16 @@
           </div>
         </div>
 
-        <div class="flex-1 overflow-auto scrollbar-thin border border-slate-700/60 rounded-xl bg-slate-900/40">
-          <table class="w-full text-left text-xs border-collapse" id="dataTable">
+        <!-- Card View with Photos -->
+        <div id="cardsContainer" class="flex-1 overflow-y-auto scrollbar-thin grid grid-cols-1 sm:grid-cols-2 gap-3 pr-1">
+          <div class="col-span-full text-center text-slate-500 text-xs py-16">Koi data load nahi hua hai. PDF ya Excel upload karein.</div>
+        </div>
+
+        <!-- Table View -->
+        <div id="tableContainer" class="hidden flex-1 overflow-auto scrollbar-thin border border-slate-700/60 rounded-xl bg-slate-900/40">
+          <table class="w-full text-left text-xs border-collapse">
             <thead class="bg-slate-800 text-slate-200 sticky top-0 z-10" id="tableHead"></thead>
-            <tbody class="divide-y divide-slate-800 text-slate-300" id="tableBody">
-              <tr><td class="p-10 text-center text-slate-500">Koi data load nahi hua hai.</td></tr>
-            </tbody>
+            <tbody class="divide-y divide-slate-800 text-slate-300" id="tableBody"></tbody>
           </table>
         </div>
       </section>
@@ -185,55 +246,52 @@
   </main>
 
   <script>
-
-    // Login Gate Config
+    // ====== LOGIN GATE ======
     const AUTH_USER = 'adv@himanshu9810';
     const AUTH_PASS = 'adv@himanshu14791';
-    const AUTH_SESSION_KEY = 'areadata_v9_auth_ok';
+    const AUTH_KEY = 'areadata_v10_auth';
 
-    function checkAuthState() {
-      const gate = document.getElementById('loginGate');
-      const ok = sessionStorage.getItem(AUTH_SESSION_KEY) === '1';
-      if (gate) gate.classList.toggle('hidden', ok);
+    function checkAuth() {
+      const ok = sessionStorage.getItem(AUTH_KEY) === '1';
+      document.getElementById('loginGate').classList.toggle('hidden', ok);
     }
-
     function handleLogin(e) {
       e.preventDefault();
-      const uid = document.getElementById('loginUserId').value.trim();
-      const pwd = document.getElementById('loginPassword').value;
-      const err = document.getElementById('loginError');
-
-      if (uid === AUTH_USER && pwd === AUTH_PASS) {
-        sessionStorage.setItem(AUTH_SESSION_KEY, '1');
-        err.classList.add('hidden');
+      const u = document.getElementById('loginUserId').value.trim();
+      const p = document.getElementById('loginPassword').value;
+      if (u === AUTH_USER && p === AUTH_PASS) {
+        sessionStorage.setItem(AUTH_KEY, '1');
+        document.getElementById('loginError').classList.add('hidden');
         document.getElementById('loginGate').classList.add('hidden');
       } else {
-        err.classList.remove('hidden');
+        document.getElementById('loginError').classList.remove('hidden');
       }
     }
-
     function logoutDashboard() {
-      sessionStorage.removeItem(AUTH_SESSION_KEY);
+      sessionStorage.removeItem(AUTH_KEY);
       document.getElementById('loginUserId').value = '';
       document.getElementById('loginPassword').value = '';
-      document.getElementById('loginError').classList.add('hidden');
       document.getElementById('loginGate').classList.remove('hidden');
     }
+    checkAuth();
 
-    checkAuthState();
-
-    // Configure PDF.js worker
+    // ====== PDF.js SETUP ======
     if (window.pdfjsLib) {
       pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
 
-    let rawData = [];
+    // ====== STATE ======
+    let rawData = [];       // Array of row objects; may include _photo (data URL)
     let headers = [];
     let filteredData = [];
-    let areaCounts = []; // [{ area, count, indices }]
+    let areaGroups = [];
+    let casteGroups = [];
+    let activeGroupTab = 'area';
     let activeArea = '';
+    let activeCaste = '';
+    let viewMode = 'cards';
     let currentPage = 1;
-    const PAGE_SIZE = 100;
+    const PAGE_SIZE = 60;
 
     function setProgress(text, pct) {
       document.getElementById('statusText').innerText = text;
@@ -241,66 +299,63 @@
       document.getElementById('progressBar').style.width = pct + '%';
     }
 
+    // ====== FILE UPLOAD HANDLER ======
     async function handleFileUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
-      const startTime = performance.now();
-      setProgress('Reading ' + file.name + '...', 15);
+      const t0 = performance.now();
+      setProgress('Reading ' + file.name + '...', 10);
       rawData = [];
       headers = [];
       activeArea = '';
+      activeCaste = '';
 
       try {
         const ext = file.name.split('.').pop().toLowerCase();
         if (ext === 'pdf') {
-          await parsePDF(file);
+          await parsePDFWithPhotos(file);
         } else {
           await parseSpreadsheet(file);
         }
 
         if (rawData.length === 0) {
-          setProgress('No valid rows found in file.', 0);
+          setProgress('File mein koi readable record nahi mila.', 0);
           return;
         }
 
         populateColumnSelectors();
-        buildAreaSummary();
+        rebuildGroups();
         applyFilters();
 
+        const photoCount = rawData.filter(r => !!r._photo).length;
+        document.getElementById('statPhotos').innerText = photoCount.toLocaleString();
         document.getElementById('btnPdf').disabled = false;
-        document.getElementById('btnAreaPdf').disabled = false;
+        document.getElementById('btnGroupPdf').disabled = false;
 
-        const secs = ((performance.now() - startTime) / 1000).toFixed(2);
-        setProgress(`Loaded ${rawData.length.toLocaleString()} records in ${secs}s`, 100);
+        const secs = ((performance.now() - t0) / 1000).toFixed(2);
+        setProgress(`Loaded ${rawData.length.toLocaleString()} records (${photoCount} photos) in ${secs}s`, 100);
       } catch (err) {
         console.error(err);
-        setProgress('Error reading file: ' + err.message, 0);
+        setProgress('Error: ' + err.message, 0);
       }
     }
 
+    // ====== EXCEL / CSV PARSER ======
     function parseSpreadsheet(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onprogress = (evt) => {
-          if (evt.lengthComputable) {
-            setProgress('Loading file...', Math.round((evt.loaded / evt.total) * 50));
-          }
-        };
         reader.onload = (evt) => {
-          setProgress('Parsing Excel/CSV rows...', 65);
+          setProgress('Parsing Excel/CSV...', 55);
           setTimeout(() => {
             try {
               const data = new Uint8Array(evt.target.result);
               const wb = XLSX.read(data, { type: 'array', dense: true });
-              const firstSheet = wb.SheetNames[0];
-              const ws = wb.Sheets[firstSheet];
+              const ws = wb.Sheets[wb.SheetNames[0]];
               const json = XLSX.utils.sheet_to_json(ws, { defval: '' });
               rawData = json;
               headers = json.length > 0 ? Object.keys(json[0]) : [];
               resolve();
-            } catch (err) {
-              reject(err);
-            }
+            } catch (err) { reject(err); }
           }, 20);
         };
         reader.onerror = reject;
@@ -308,225 +363,405 @@
       });
     }
 
-    async function parsePDF(file) {
+    // ====== PDF TEXT + EMBEDDED IMAGE/PHOTO EXTRACTOR ======
+    async function parsePDFWithPhotos(file) {
       const arrayBuffer = await file.arrayBuffer();
       const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
       const numPages = pdf.numPages;
-      const extracted = [];
+      const records = [];
 
       for (let p = 1; p <= numPages; p++) {
-        setProgress(`Extracting PDF page ${p}/${numPages}...`, Math.round((p / numPages) * 85));
+        setProgress(`Reading PDF page ${p}/${numPages} (text + photos)...`, Math.round((p / numPages) * 90));
         const page = await pdf.getPage(p);
-        const content = await page.getTextContent();
-        // Group text items by Y-coordinate (row)
+
+        // 1. Extract text lines grouped by Y coordinate
+        const textContent = await page.getTextContent();
         const rowsMap = new Map();
-        for (const item of content.items) {
-          const y = Math.round(item.transform[5] / 4) * 4;
+        for (const item of textContent.items) {
+          const str = (item.str || '').trim();
+          if (!str) continue;
+          const y = Math.round(item.transform[5] / 6) * 6;
           if (!rowsMap.has(y)) rowsMap.set(y, []);
-          rowsMap.get(y).push({ x: item.transform[4], str: item.str.trim() });
+          rowsMap.get(y).push({ x: item.transform[4], str });
         }
         const sortedYs = Array.from(rowsMap.keys()).sort((a, b) => b - a);
-        for (const y of sortedYs) {
-          const items = rowsMap.get(y).sort((a, b) => a.x - b.x).map(i => i.str).filter(Boolean);
-          const line = items.join(' | ');
-          if (line.length > 2) {
-            extracted.push({ 'Page': p, 'Record_Details': line });
+        const lines = sortedYs.map(y => rowsMap.get(y).sort((a, b) => a.x - b.x).map(i => i.str).join(' ')).filter(l => l.length > 1);
+
+        // 2. Render page snapshot onto offscreen canvas for image/photo extraction fallback
+        let pageImages = [];
+        try {
+          const ops = await page.getOperatorList();
+          const OPS = pdfjsLib.OPS;
+          for (let i = 0; i < ops.fnArray.length; i++) {
+            const fn = ops.fnArray[i];
+            if (fn === OPS.paintImageXObject || fn === OPS.paintInlineImageXObject) {
+              const objName = ops.argsArray[i][0];
+              try {
+                const imgObj = await new Promise((res) => {
+                  if (page.objs.has(objName)) return res(page.objs.get(objName));
+                  page.objs.get(objName, (obj) => res(obj));
+                  setTimeout(() => res(null), 150);
+                });
+                if (imgObj && imgObj.width > 28 && imgObj.height > 28) {
+                  const c = document.createElement('canvas');
+                  c.width = imgObj.width;
+                  c.height = imgObj.height;
+                  const ctx = c.getContext('2d');
+                  if (imgObj.data) {
+                    const id = ctx.createImageData(imgObj.width, imgObj.height);
+                    const src = imgObj.data;
+                    const dst = id.data;
+                    if (src.length === imgObj.width * imgObj.height * 4) {
+                      dst.set(src);
+                    } else if (src.length === imgObj.width * imgObj.height * 3) {
+                      for (let j = 0, k = 0; j < src.length; j += 3, k += 4) {
+                        dst[k] = src[j]; dst[k + 1] = src[j + 1]; dst[k + 2] = src[j + 2]; dst[k + 3] = 255;
+                      }
+                    } else {
+                      continue;
+                    }
+                    ctx.putImageData(id, 0, 0);
+                    pageImages.push(c.toDataURL('image/jpeg', 0.8));
+                  }
+                }
+              } catch (_) {}
+            }
+          }
+        } catch (_) {}
+
+        // 3. Build intelligent records for each line (or grouped block per photo)
+        const fullText = lines.join(' | ');
+        if (lines.length === 0 && pageImages.length === 0) continue;
+
+        if (pageImages.length > 0 && pageImages.length <= lines.length) {
+          // Distribute lines across photos on the page (typical ID/directory PDF)
+          const perCard = Math.max(1, Math.floor(lines.length / pageImages.length));
+          for (let idx = 0; idx < pageImages.length; idx++) {
+            const chunk = lines.slice(idx * perCard, idx === pageImages.length - 1 ? lines.length : (idx + 1) * perCard);
+            const joined = chunk.join(' | ');
+            records.push({
+              Page: p,
+              Name: chunk[0] || `Member ${records.length + 1}`,
+              Details: joined,
+              _photo: pageImages[idx]
+            });
+          }
+        } else {
+          // Text-heavy PDF: create row-level records
+          for (const line of lines) {
+            records.push({
+              Page: p,
+              Name: line.split(/[,|:-]/)[0].trim().slice(0, 60),
+              Details: line,
+              _photo: pageImages.length === 1 ? pageImages[0] : ''
+            });
           }
         }
       }
-      rawData = extracted;
-      headers = ['Page', 'Record_Details'];
+
+      rawData = records;
+      headers = ['Page', 'Name', 'Details'];
     }
 
+    // ====== AUTO COLUMN DETECTION ======
     function populateColumnSelectors() {
-      const searchField = document.getElementById('searchField');
-      const addrSel = document.getElementById('addressColSelect');
-      searchField.innerHTML = '<option value="__ALL__">All Columns (Poora Data)</option>';
-      addrSel.innerHTML = '';
+      const colName = document.getElementById('colName');
+      const colAddr = document.getElementById('colAddr');
+      const colCaste = document.getElementById('colCaste');
 
-      let bestAddrCol = headers[0] || '';
-      const addrRegex = /address|addr|locality|area|nagar|block|colony|ward|pata|location|record_details/i;
+      const opts = '<option value="">-- Auto / None --</option>' +
+        headers.map(h => `<option value="${escapeHtml(h)}">${escapeHtml(h)}</option>`).join('');
 
-      headers.forEach(h => {
-        searchField.innerHTML += `<option value="${escapeHtml(h)}">${escapeHtml(h)}</option>`;
-        addrSel.innerHTML += `<option value="${escapeHtml(h)}">${escapeHtml(h)}</option>`;
-        if (addrRegex.test(h)) bestAddrCol = h;
-      });
-      addrSel.value = bestAddrCol;
+      colName.innerHTML = opts;
+      colAddr.innerHTML = opts;
+      colCaste.innerHTML = opts;
+
+      const findCol = (re) => headers.find(h => re.test(h)) || '';
+      colName.value = findCol(/name|naam|member|advocate|candidate/i) || headers[0] || '';
+      colAddr.value = findCol(/address|addr|locality|area|nagar|block|colony|ward|pata|details/i) || headers[headers.length - 1] || '';
+      colCaste.value = findCol(/caste|jati|category|surname|community|samaj/i) || '';
     }
 
-    // Smart Area Extractor: groups addresses by common Nagar / Block / Sector / Colony / Locality keywords
-    function extractAreaToken(addrStr, customKeywords) {
-      if (!addrStr) return 'Unknown / Blank';
-      const clean = String(addrStr).replace(/\s+/g, ' ').trim();
+    // ====== SMART AREA & CASTE/SURNAME EXTRACTORS ======
+    const COMMON_SURNAMES = [
+      'Yadav','Tiwari','Sharma','Verma','Singh','Mishra','Gupta','Shukla','Dubey','Pandey','Tripathi','Chauhan',
+      'Srivastava','Saxena','Jain','Agarwal','Agrawal','Maurya','Kushwaha','Patel','Saini','Pal','Sahu','Dwivedi',
+      'Bajpai','Dixit','Awasthi','Katiyar','Nigam','Tandon','Mehrotra','Kapoor','Khanna','Chaudhary','Rajput',
+      'Thakur','Khan','Ansari','Siddiqui','Qureshi','Ali','Husain','Ahmed','Sheikh','Bano','Begum','Khatoon',
+      'Gautam','Kori','Valmiki','Sonkar','Nishad','Bind','Prajapati','Chaurasia','Jaiswal','Seth','Rastogi','Bhatia'
+    ];
+
+    function extractAreaToken(str) {
+      if (!str) return 'Unknown / Blank';
+      const clean = String(str).replace(/\s+/g, ' ').trim();
       if (!clean) return 'Unknown / Blank';
-
-      // 1. Check user-specified custom keywords first
-      if (customKeywords.length > 0) {
-        const lower = clean.toLowerCase();
-        for (const kw of customKeywords) {
-          if (lower.includes(kw.toLowerCase())) return kw;
-        }
-      }
-
-      // 2. Match Indian address patterns like "Kidwai Nagar", "Yashoda Nagar", "M Block", "Sector 12", "Civil Lines", "Govind Nagar"
       const pattern = /([A-Za-z0-9\-]+(?:\s+[A-Za-z]+)?\s+(?:Nagar|Colony|Vihar|Puram|Enclave|Lines|Market|Bagh|Kunj|Ganj|Puri|Road|Chowk|Phase|Sector|Ward)|[A-Z0-9\-]+\s+Block|Block\s+[A-Z0-9\-]+)/i;
       const m = clean.match(pattern);
-      if (m && m[1]) {
-        return toTitleCase(m[1].trim());
-      }
-
-      // 3. Fallback: take the last meaningful comma-separated chunk (usually locality/city)
+      if (m && m[1]) return toTitleCase(m[1].trim());
       const parts = clean.split(/[,|;]+/).map(s => s.trim()).filter(s => s.length > 2 && !/^\d{5,6}$/.test(s));
-      if (parts.length > 0) {
-        const candidate = parts.length >= 2 ? parts[parts.length - 2] : parts[0];
-        return toTitleCase(candidate.slice(0, 35));
+      if (parts.length > 0) return toTitleCase((parts.length >= 2 ? parts[parts.length - 2] : parts[0]).slice(0, 32));
+      return 'Other';
+    }
+
+    function extractCasteOrSurname(row, casteCol, nameCol) {
+      if (casteCol && row[casteCol]) {
+        const val = String(row[casteCol]).trim();
+        if (val) return toTitleCase(val);
       }
-      return 'Other / Unclassified';
+      const nameStr = String((nameCol ? row[nameCol] : '') || row.Name || row.Details || '');
+      for (const sn of COMMON_SURNAMES) {
+        if (new RegExp('\\b' + sn + '\\b', 'i').test(nameStr)) return sn;
+      }
+      // Fallback: last word of Name if clean alphabetic
+      const words = nameStr.split(/[\s,|:-]+/).map(w => w.trim()).filter(w => /^[A-Za-z]{3,18}$/.test(w));
+      if (words.length >= 2) return toTitleCase(words[words.length - 1]);
+      return 'Unspecified';
     }
 
     function toTitleCase(str) {
-      return str.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+      return String(str).toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
     }
 
-    function buildAreaSummary() {
-      const addrCol = document.getElementById('addressColSelect').value;
-      const customRaw = document.getElementById('customAreasInput').value.trim();
-      const customKeywords = customRaw ? customRaw.split(',').map(s => s.trim()).filter(Boolean) : [];
+    function rebuildGroups() {
+      const colName = document.getElementById('colName').value;
+      const colAddr = document.getElementById('colAddr').value;
+      const colCaste = document.getElementById('colCaste').value;
 
-      const map = new Map();
+      const aMap = new Map();
+      const cMap = new Map();
+
       for (let i = 0; i < rawData.length; i++) {
-        const val = addrCol ? rawData[i][addrCol] : '';
-        const area = extractAreaToken(val, customKeywords);
-        if (!map.has(area)) map.set(area, []);
-        map.get(area).push(i);
+        const row = rawData[i];
+        const aKey = extractAreaToken(colAddr ? row[colAddr] : Object.values(row).join(' '));
+        const cKey = extractCasteOrSurname(row, colCaste, colName);
+
+        row._area = aKey;
+        row._caste = cKey;
+
+        if (!aMap.has(aKey)) aMap.set(aKey, []);
+        aMap.get(aKey).push(i);
+
+        if (!cMap.has(cKey)) cMap.set(cKey, []);
+        cMap.get(cKey).push(i);
       }
 
-      areaCounts = Array.from(map.entries())
-        .map(([area, indices]) => ({ area, count: indices.length, indices }))
-        .sort((a, b) => b.count - a.count);
+      areaGroups = Array.from(aMap.entries()).map(([key, indices]) => ({ key, count: indices.length, indices })).sort((a, b) => b.count - a.count);
+      casteGroups = Array.from(cMap.entries()).map(([key, indices]) => ({ key, count: indices.length, indices })).sort((a, b) => b.count - a.count);
 
       document.getElementById('statTotal').innerText = rawData.length.toLocaleString();
-      document.getElementById('statAreas').innerText = areaCounts.length.toLocaleString();
-      renderAreaList();
+      document.getElementById('statAreas').innerText = areaGroups.length.toLocaleString();
+      renderGroupList();
     }
 
-    function renderAreaList() {
-      const q = document.getElementById('areaSearchInput').value.trim().toLowerCase();
-      const container = document.getElementById('areaListContainer');
-      const filteredAreas = q ? areaCounts.filter(a => a.area.toLowerCase().includes(q)) : areaCounts;
+    function switchGroupTab(tab) {
+      activeGroupTab = tab;
+      document.getElementById('tabArea').className = 'px-3 py-1.5 rounded-md text-xs font-semibold transition ' + (tab === 'area' ? 'tab-active' : 'text-slate-300 hover:text-white');
+      document.getElementById('tabCaste').className = 'px-3 py-1.5 rounded-md text-xs font-semibold transition ' + (tab === 'caste' ? 'tab-active' : 'text-slate-300 hover:text-white');
+      renderGroupList();
+    }
 
-      if (filteredAreas.length === 0) {
-        container.innerHTML = '<div class="text-xs text-slate-500 text-center py-8">Koi area match nahi hua.</div>';
+    function renderGroupList() {
+      const list = activeGroupTab === 'area' ? areaGroups : casteGroups;
+      const activeKey = activeGroupTab === 'area' ? activeArea : activeCaste;
+      const q = document.getElementById('groupSearch').value.trim().toLowerCase();
+      const filtered = q ? list.filter(item => item.key.toLowerCase().includes(q)) : list;
+      const container = document.getElementById('groupListContainer');
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="text-xs text-slate-500 text-center py-10">Koi group match nahi hua.</div>';
         return;
       }
 
-      const maxCount = areaCounts[0] ? areaCounts[0].count : 1;
-      container.innerHTML = filteredAreas.map(item => {
-        const isActive = activeArea === item.area;
+      const maxCount = list[0] ? list[0].count : 1;
+      container.innerHTML = filtered.map(item => {
+        const isActive = item.key === activeKey;
         const pct = ((item.count / Math.max(1, rawData.length)) * 100).toFixed(1);
         const barW = Math.max(4, Math.round((item.count / maxCount) * 100));
+        const barColor = activeGroupTab === 'area' ? 'bg-sky-500' : 'bg-amber-500';
+        const activeCls = isActive ? 'bg-sky-500/20 border-sky-400' : 'bg-slate-900/60 border-slate-700/70';
         return `
-          <button onclick="selectArea('${escapeJs(item.area)}')" class="area-badge w-full text-left p-2.5 rounded-xl border transition ${isActive ? 'bg-sky-500/20 border-sky-400' : 'bg-slate-900/60 border-slate-700/70'}">
+          <button onclick="selectGroup('${escapeJs(item.key)}')" class="w-full text-left p-2.5 rounded-xl border transition card-hover ${activeCls}">
             <div class="flex justify-between items-center text-xs font-semibold">
-              <span class="text-white truncate pr-2">${escapeHtml(item.area)}</span>
-              <span class="text-sky-400 whitespace-nowrap">${item.count.toLocaleString()} <span class="text-slate-400 font-normal">(${pct}%)</span></span>
+              <span class="text-white truncate pr-2">${escapeHtml(item.key)}</span>
+              <span class="${activeGroupTab === 'area' ? 'text-sky-400' : 'text-amber-400'} whitespace-nowrap">${item.count.toLocaleString()} <span class="text-slate-400 font-normal">(${pct}%)</span></span>
             </div>
             <div class="w-full bg-slate-800 h-1.5 rounded-full mt-1.5 overflow-hidden">
-              <div class="bg-sky-500 h-1.5 rounded-full" style="width: ${barW}%"></div>
+              <div class="${barColor} h-1.5 rounded-full" style="width:${barW}%"></div>
             </div>
           </button>
         `;
       }).join('');
     }
 
-    function selectArea(area) {
-      activeArea = area;
-      renderAreaList();
+    function selectGroup(key) {
+      if (activeGroupTab === 'area') {
+        activeArea = activeArea === key ? '' : key;
+      } else {
+        activeCaste = activeCaste === key ? '' : key;
+      }
+      renderGroupList();
       applyFilters();
     }
 
+    function clearGroupFilter() {
+      activeArea = '';
+      activeCaste = '';
+      renderGroupList();
+      applyFilters();
+    }
+
+    // ====== MULTI-FIELD SEARCH & FILTER ======
     function applyFilters() {
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const field = document.getElementById('searchField').value;
+      const qName = document.getElementById('qName').value.trim().toLowerCase();
+      const qCaste = document.getElementById('qCaste').value.trim().toLowerCase();
+      const qAddr = document.getElementById('qAddress').value.trim().toLowerCase();
+      const qContact = document.getElementById('qContact').value.trim().toLowerCase();
+      const qAny = document.getElementById('qAny').value.trim().toLowerCase();
 
-      let pool = rawData;
-      if (activeArea) {
-        const found = areaCounts.find(a => a.area === activeArea);
-        pool = found ? found.indices.map(idx => rawData[idx]) : [];
-      }
+      const colName = document.getElementById('colName').value;
+      const colAddr = document.getElementById('colAddr').value;
+      const colCaste = document.getElementById('colCaste').value;
 
-      if (q) {
-        filteredData = pool.filter(row => {
-          if (field === '__ALL__') {
-            return headers.some(h => String(row[h] ?? '').toLowerCase().includes(q));
-          }
-          return String(row[field] ?? '').toLowerCase().includes(q);
-        });
-      } else {
-        filteredData = pool;
-      }
+      filteredData = rawData.filter(row => {
+        if (activeArea && row._area !== activeArea) return false;
+        if (activeCaste && row._caste !== activeCaste) return false;
+
+        const allText = headers.map(h => String(row[h] ?? '')).join(' ').toLowerCase();
+        const nameText = (colName ? String(row[colName] ?? '') : allText).toLowerCase();
+        const addrText = (colAddr ? String(row[colAddr] ?? '') : allText).toLowerCase();
+        const casteText = ((colCaste ? String(row[colCaste] ?? '') : '') + ' ' + (row._caste || '') + ' ' + nameText).toLowerCase();
+
+        if (qName && !nameText.includes(qName) && !allText.includes(qName)) return false;
+        if (qCaste && !casteText.includes(qCaste)) return false;
+        if (qAddr && !addrText.includes(qAddr) && !allText.includes(qAddr)) return false;
+        if (qContact && !allText.includes(qContact)) return false;
+        if (qAny && !allText.includes(qAny)) return false;
+
+        return true;
+      });
 
       currentPage = 1;
       document.getElementById('statShown').innerText = filteredData.length.toLocaleString();
-      document.getElementById('tableTitle').innerText = activeArea ? `Area: ${activeArea}` : 'All Records';
-      document.getElementById('activeFilterLabel').innerText =
-        (activeArea ? `Filtered by Area "${activeArea}"` : 'All Areas') +
-        (q ? ` • Search: "${q}"` : '') +
-        ` (${filteredData.length.toLocaleString()} rows)`;
 
-      renderTable();
+      const tags = [];
+      if (activeArea) tags.push('Area: ' + activeArea);
+      if (activeCaste) tags.push('Caste: ' + activeCaste);
+      if (qName) tags.push('Name: ' + qName);
+      if (qCaste) tags.push('Caste: ' + qCaste);
+      if (qAddr) tags.push('Addr: ' + qAddr);
+      document.getElementById('resultsTitle').innerText = tags.length ? tags.join(' • ') : 'All Records';
+      document.getElementById('resultsSub').innerText = `Showing ${filteredData.length.toLocaleString()} matching records`;
+
+      renderResults();
     }
 
     function resetFilters() {
-      document.getElementById('searchInput').value = '';
-      document.getElementById('searchField').value = '__ALL__';
-      document.getElementById('areaSearchInput').value = '';
+      ['qName', 'qCaste', 'qAddress', 'qContact', 'qAny', 'groupSearch'].forEach(id => document.getElementById(id).value = '');
       activeArea = '';
-      renderAreaList();
+      activeCaste = '';
+      renderGroupList();
       applyFilters();
     }
 
-    function renderTable() {
-      const thead = document.getElementById('tableHead');
-      const tbody = document.getElementById('tableBody');
+    function setViewMode(mode) {
+      viewMode = mode;
+      document.getElementById('cardsContainer').classList.toggle('hidden', mode !== 'cards');
+      document.getElementById('tableContainer').classList.toggle('hidden', mode !== 'table');
+      document.getElementById('btnViewCards').className = 'px-2.5 py-1 rounded-md text-xs font-semibold border ' + (mode === 'cards' ? 'border-sky-400 bg-sky-600 text-white' : 'border-slate-600 bg-slate-800 text-slate-300');
+      document.getElementById('btnViewTable').className = 'px-2.5 py-1 rounded-md text-xs font-semibold border ' + (mode === 'table' ? 'border-sky-400 bg-sky-600 text-white' : 'border-slate-600 bg-slate-800 text-slate-300');
+      renderResults();
+    }
 
-      thead.innerHTML = '<tr><th class="p-2.5 border-b border-slate-700">#</th>' +
-        headers.map(h => `<th class="p-2.5 border-b border-slate-700 whitespace-nowrap">${escapeHtml(h)}</th>`).join('') +
-        '</tr>';
-
+    function renderResults() {
       const totalPages = Math.max(1, Math.ceil(filteredData.length / PAGE_SIZE));
       document.getElementById('pageInfo').innerText = `Page ${currentPage} / ${totalPages}`;
-
-      if (filteredData.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="${headers.length + 1}" class="p-8 text-center text-slate-500">Koi matching record nahi mila.</td></tr>`;
-        return;
-      }
-
       const start = (currentPage - 1) * PAGE_SIZE;
       const slice = filteredData.slice(start, start + PAGE_SIZE);
-      tbody.innerHTML = slice.map((row, idx) => {
-        return `<tr class="hover:bg-slate-800/60 transition"><td class="p-2.5 text-slate-500">${start + idx + 1}</td>` +
-          headers.map(h => `<td class="p-2.5 max-w-xs truncate" title="${escapeHtml(String(row[h] ?? ''))}">${escapeHtml(String(row[h] ?? ''))}</td>`).join('') +
-          '</tr>';
-      }).join('');
+
+      if (viewMode === 'cards') {
+        const container = document.getElementById('cardsContainer');
+        if (slice.length === 0) {
+          container.innerHTML = '<div class="col-span-full text-center text-slate-500 text-xs py-16">Koi matching record nahi mila.</div>';
+          return;
+        }
+        const colName = document.getElementById('colName').value;
+        const colAddr = document.getElementById('colAddr').value;
+        container.innerHTML = slice.map((row, idx) => {
+          const title = (colName && row[colName]) ? row[colName] : (row.Name || `Record #${start + idx + 1}`);
+          const addr = (colAddr && row[colAddr]) ? row[colAddr] : (row._area || '');
+          const photoHtml = row._photo
+            ? `<img src="${row._photo}" alt="photo" class="w-16 h-16 rounded-xl object-cover border border-slate-600 shrink-0" />`
+            : `<div class="w-16 h-16 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-2xl text-slate-500 shrink-0">👤</div>`;
+          const globalIdx = start + idx;
+          return `
+            <div onclick="openModal(${globalIdx})" class="cursor-pointer bg-slate-900/75 border border-slate-700/70 rounded-xl p-3 flex gap-3 transition card-hover">
+              ${photoHtml}
+              <div class="min-w-0 flex-1">
+                <div class="font-bold text-sm text-white truncate">${escapeHtml(String(title))}</div>
+                <div class="flex flex-wrap gap-1.5 mt-1">
+                  <span class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">${escapeHtml(row._caste || 'Unspecified')}</span>
+                  <span class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">${escapeHtml(row._area || 'Unknown')}</span>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-1.5 line-clamp-2">${escapeHtml(String(addr))}</p>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        const thead = document.getElementById('tableHead');
+        const tbody = document.getElementById('tableBody');
+        thead.innerHTML = '<tr><th class="p-2 border-b border-slate-700">#</th><th class="p-2 border-b border-slate-700">Photo</th>' +
+          headers.map(h => `<th class="p-2 border-b border-slate-700 whitespace-nowrap">${escapeHtml(h)}</th>`).join('') + '</tr>';
+        if (slice.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="${headers.length + 2}" class="p-8 text-center text-slate-500">Koi matching record nahi mila.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = slice.map((row, idx) => {
+          const pCell = row._photo ? `<img src="${row._photo}" class="w-9 h-9 rounded object-cover" />` : '—';
+          return `<tr onclick="openModal(${start + idx})" class="cursor-pointer hover:bg-slate-800/70 transition"><td class="p-2 text-slate-500">${start + idx + 1}</td><td class="p-2">${pCell}</td>` +
+            headers.map(h => `<td class="p-2 max-w-xs truncate" title="${escapeHtml(String(row[h] ?? ''))}">${escapeHtml(String(row[h] ?? ''))}</td>`).join('') + '</tr>';
+        }).join('');
+      }
     }
 
-    function prevPage() {
-      if (currentPage > 1) { currentPage--; renderTable(); }
+    function openModal(filteredIdx) {
+      const row = filteredData[filteredIdx];
+      if (!row) return;
+      const colName = document.getElementById('colName').value;
+      document.getElementById('modalTitle').innerText = String((colName && row[colName]) ? row[colName] : (row.Name || 'Member Details'));
+      document.getElementById('modalSub').innerText = `Area: ${row._area || 'Unknown'}  •  Caste/Surname: ${row._caste || 'Unspecified'}`;
+      document.getElementById('modalPhotoWrap').innerHTML = row._photo
+        ? `<img src="${row._photo}" class="w-full h-full object-cover" />`
+        : `<span class="text-4xl text-slate-500">👤</span>`;
+
+      document.getElementById('modalBody').innerHTML = headers.map(h => `
+        <div class="bg-slate-900/80 border border-slate-700/70 rounded-lg p-2.5">
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">${escapeHtml(h)}</div>
+          <div class="text-xs text-white mt-0.5 break-words">${escapeHtml(String(row[h] ?? '—'))}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('detailModal').classList.remove('hidden');
+      document.getElementById('detailModal').classList.add('flex');
     }
+    function closeModal() {
+      document.getElementById('detailModal').classList.add('hidden');
+      document.getElementById('detailModal').classList.remove('flex');
+    }
+
+    function prevPage() { if (currentPage > 1) { currentPage--; renderResults(); } }
     function nextPage() {
       const totalPages = Math.max(1, Math.ceil(filteredData.length / PAGE_SIZE));
-      if (currentPage < totalPages) { currentPage++; renderTable(); }
+      if (currentPage < totalPages) { currentPage++; renderResults(); }
     }
 
+    // ====== PDF EXPORTS ======
     function downloadFilteredPDF() {
       if (filteredData.length === 0) return;
       const { jsPDF } = window.jspdf;
-      const doc = new jsPDF({ orientation: headers.length > 4 ? 'landscape' : 'portrait' });
-      const title = activeArea ? `Area Report: ${activeArea}` : 'Filtered Data Report';
+      const doc = new jsPDF({ orientation: headers.length > 3 ? 'landscape' : 'portrait' });
       doc.setFontSize(14);
-      doc.text(title, 14, 15);
+      doc.text(document.getElementById('resultsTitle').innerText, 14, 15);
       doc.setFontSize(9);
       doc.text(`Total Records: ${filteredData.length} | Generated: ${new Date().toLocaleString()}`, 14, 21);
 
@@ -538,35 +773,29 @@
         styles: { fontSize: 7, cellPadding: 2 },
         headStyles: { fillColor: [15, 23, 42] }
       });
-
-      const fname = (activeArea ? activeArea.replace(/\s+/g, '_') : 'Filtered_Data') + '.pdf';
-      doc.save(fname);
+      doc.save('Filtered_Records_v10.pdf');
     }
 
-    function downloadAreaSummaryPDF() {
-      if (areaCounts.length === 0) return;
+    function downloadGroupSummaryPDF() {
+      const list = activeGroupTab === 'area' ? areaGroups : casteGroups;
+      if (list.length === 0) return;
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF();
+      const label = activeGroupTab === 'area' ? 'Area-Wise' : 'Caste/Surname-Wise';
       doc.setFontSize(15);
-      doc.text('Area-Wise Data Summary Report', 14, 16);
+      doc.text(`${label} Summary Report`, 14, 16);
       doc.setFontSize(9);
-      doc.text(`Total Records: ${rawData.length} | Total Areas Found: ${areaCounts.length} | Generated: ${new Date().toLocaleString()}`, 14, 22);
+      doc.text(`Total Records: ${rawData.length} | Total Groups: ${list.length} | Generated: ${new Date().toLocaleString()}`, 14, 22);
 
-      const body = areaCounts.map((item, i) => [
-        i + 1,
-        item.area,
-        item.count,
-        ((item.count / Math.max(1, rawData.length)) * 100).toFixed(1) + '%'
-      ]);
+      const body = list.map((item, i) => [i + 1, item.key, item.count, ((item.count / Math.max(1, rawData.length)) * 100).toFixed(1) + '%']);
       doc.autoTable({
-        head: [['#', 'Area / Locality Name', 'Total Log (Count)', 'Percentage']],
+        head: [['#', label + ' Name', 'Total Count', 'Percentage']],
         body,
         startY: 28,
         styles: { fontSize: 9, cellPadding: 3 },
         headStyles: { fillColor: [2, 132, 199] }
       });
-
-      doc.save('Area_Wise_Summary.pdf');
+      doc.save(`${label}_Summary_v10.pdf`);
     }
 
     function escapeHtml(str) {
