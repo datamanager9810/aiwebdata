@@ -1,1105 +1,1138 @@
+```html
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AreaData Pro v11.0 — Intelligent Directory, Caste/Area/Name Engine & Photo Extractor</title>
+  <title>LAVIQORA — Complete Fabric Care | The Art of Caring for Every Fabric</title>
+  <meta name="description" content="LAVIQORA – Luxury Fabric Care, Laundry Innovation & Home Aroma Experience. Founded by Himanshu Yadav." />
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF8F5',
+            champagne: '#EDE4D3',
+            forest: '#1B332A',
+            midnight: '#111C2D',
+            beige: '#D8CBB8',
+            gold: '#B89B5E',
+            charcoal: '#1E1E1E',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          },
+          letterSpacing: {
+            luxury: '0.22em',
+            editorial: '0.12em',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
   <style>
     body {
-      font-family: 'Inter', sans-serif;
-      background: radial-gradient(circle at 15% 10%, #1e293b 0%, #0f172a 45%, #020617 100%);
-      color: #f8fafc;
+      background-color: #FAF8F5;
+      color: #1E1E1E;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
     }
-    .glass {
-      background: rgba(15, 23, 42, 0.80);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(148, 163, 184, 0.16);
+
+    /* Subtle editorial animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .card-hover {
-      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    .animate-fade-up {
+      animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    .card-hover:hover {
-      transform: translateY(-2px);
-      border-color: rgba(56, 189, 248, 0.65);
-      box-shadow: 0 12px 26px -8px rgba(14, 165, 233, 0.25);
+
+    /* Custom luxury scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
     }
-    .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
-    .scrollbar-thin::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
-    .tab-active { background: #0284c7; color: #fff; border-color: #38bdf8; }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D8CBB8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B89B5E;
+    }
+
+    /* Glass header transition */
+    .header-scrolled {
+      background-color: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(216, 203, 184, 0.5);
+    }
+
+    /* Modal & Drawer transitions */
+    .drawer-panel {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
   </style>
 </head>
-<body class="min-h-screen p-3 md:p-5">
+<body class="bg-ivory text-charcoal antialiased selection:bg-forest selection:text-ivory">
 
-  <!-- ====== LOGIN GATE ====== -->
-  <div id="loginGate" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/95 backdrop-blur-md p-4">
-    <div class="w-full max-w-md glass rounded-2xl p-6 md:p-8 shadow-2xl border border-slate-700/80">
-      <div class="flex items-center justify-between mb-4">
-        <span class="px-2.5 py-1 text-xs font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 rounded-full">v11.0 SECURE</span>
-        <span class="text-xs text-slate-400 font-medium">Himanshu Yadav</span>
-      </div>
-      <h2 class="text-2xl font-extrabold text-white">AreaData Pro Login</h2>
-      <p class="text-xs text-slate-400 mt-1">Dashboard access karne ke liye apni User ID aur Password dalein.</p>
-      <form onsubmit="handleLogin(event)" class="mt-6 space-y-4">
-        <div>
-          <label class="block text-xs text-slate-300 font-medium mb-1.5">User ID</label>
-          <input type="text" id="loginUserId" required autocomplete="username" placeholder="User ID dalein"
-            class="w-full px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-700 focus:border-sky-400 focus:outline-none text-sm text-white" />
-        </div>
-        <div>
-          <label class="block text-xs text-slate-300 font-medium mb-1.5">Password</label>
-          <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Password dalein"
-            class="w-full px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-700 focus:border-sky-400 focus:outline-none text-sm text-white" />
-        </div>
-        <p id="loginError" class="text-xs text-rose-400 hidden">Galat User ID ya Password! Kripya sahi details dalein.</p>
-        <button type="submit" class="w-full py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold transition shadow-lg shadow-sky-600/20">
-          Login Karein
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 pointer-events-none w-[90vw] max-w-md items-center"></div>
+
+  <!-- ==================== TOP ANNOUNCEMENT STRIP ==================== -->
+  <div class="fixed top-0 left-0 right-0 z-[51] bg-midnight text-champagne text-[10px] sm:text-[11px] uppercase tracking-[0.2em] h-8 flex items-center justify-center px-4 border-b border-gold/25">
+    <p class="truncate text-center">
+      Complimentary Shipping Above ₹2,500 &nbsp;·&nbsp; Use <span class="text-gold font-semibold">LAVIQORA10</span> or <span class="text-gold font-semibold">WELCOME15</span> &nbsp;·&nbsp; Direct Concierge: <a href="https://wa.me/919450903018?text=Hello%20LAVIQORA%20Concierge%2C%20I%20would%20like%20assistance." target="_blank" rel="noopener" class="underline hover:text-ivory">+91 9450903018</a>
+    </p>
+  </div>
+
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <header id="main-header" class="fixed top-8 left-0 right-0 z-50 transition-all duration-300 bg-ivory/85 backdrop-blur-md border-b border-beige/40">
+
+      <!-- Brand Wordmark -->
+      <a href="#top" class="flex flex-col items-center lg:items-start group">
+        <span class="font-serif text-2xl sm:text-3xl tracking-luxury text-forest font-medium group-hover:text-gold transition-colors">LAVIQORA</span>
+        <span class="text-[9px] uppercase tracking-[0.28em] text-charcoal/60 -mt-1 hidden sm:block">Complete Fabric Care</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-8 text-xs uppercase tracking-editorial text-charcoal/80 font-medium">
+        <a href="#collection" class="hover:text-forest transition-colors py-1">Collection</a>
+        <a href="#aroma-experience" class="hover:text-forest transition-colors py-1">Aroma Experience</a>
+        <a href="#brand-story" class="hover:text-forest transition-colors py-1">Brand Story</a>
+        <button onclick="openTrackOrderModal()" class="uppercase hover:text-forest transition-colors py-1">Track Order</button>
+        <button onclick="openAdminModal()" class="uppercase text-gold hover:text-forest transition-colors py-1 flex items-center gap-1.5">
+          <i data-lucide="shield" class="w-3.5 h-3.5"></i> Admin
         </button>
-      </form>
-    </div>
-  </div>
+      </nav>
 
-  <!-- ====== FULL RECORD DETAIL MODAL ====== -->
-  <div id="detailModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4" onclick="if(event.target===this) closeModal()">
-    <div class="w-full max-w-2xl glass rounded-2xl p-6 shadow-2xl border border-slate-600/70 max-h-[90vh] overflow-y-auto scrollbar-thin">
-      <div class="flex items-start justify-between gap-4 border-b border-slate-700/70 pb-4 mb-4">
-        <div class="flex items-center gap-4">
-          <div id="modalPhotoWrap" class="w-24 h-24 rounded-2xl bg-slate-800 border border-slate-600 overflow-hidden flex items-center justify-center shrink-0 shadow-lg"></div>
-          <div>
-            <h3 id="modalTitle" class="text-xl font-bold text-white leading-snug">Member Details</h3>
-            <p id="modalSub" class="text-xs text-sky-400 mt-1"></p>
-            <div class="flex gap-2 mt-2.5">
-              <button onclick="copyModalDetails()" class="px-2.5 py-1 rounded-md bg-sky-600/25 hover:bg-sky-600/40 border border-sky-500/40 text-sky-300 text-[11px] font-semibold transition">📋 Copy Details</button>
-              <button onclick="downloadSingleCardPDF()" class="px-2.5 py-1 rounded-md bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-500/40 text-emerald-300 text-[11px] font-semibold transition">📄 Save Card PDF</button>
-            </div>
-          </div>
-        </div>
-        <button onclick="closeModal()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold">✕ Close</button>
+      <!-- Utility Icons -->
+      <div class="flex items-center gap-2 sm:gap-4">
+        <button onclick="toggleSearchBar()" aria-label="Search" class="p-2 text-charcoal hover:text-forest transition-colors rounded-full hover:bg-champagne/50">
+          <i data-lucide="search" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        </button>
+        <button onclick="openAccountModal()" aria-label="Account" class="p-2 text-charcoal hover:text-forest transition-colors rounded-full hover:bg-champagne/50 relative">
+          <i data-lucide="user" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          <span id="account-dot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-gold"></span>
+        </button>
+        <button onclick="toggleWishlistDrawer(true)" aria-label="Wishlist" class="p-2 text-charcoal hover:text-forest transition-colors rounded-full hover:bg-champagne/50 relative">
+          <i data-lucide="heart" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          <span id="wishlist-badge" class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-gold text-ivory text-[10px] font-medium flex items-center justify-center">0</span>
+        </button>
+        <button onclick="toggleCartDrawer(true)" aria-label="Shopping Bag" class="p-2 text-charcoal hover:text-forest transition-colors rounded-full hover:bg-champagne/50 relative">
+          <i data-lucide="shopping-bag" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          <span id="cart-badge" class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-forest text-ivory text-[10px] font-medium flex items-center justify-center">0</span>
+        </button>
       </div>
-      <div id="modalBody" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm"></div>
     </div>
-  </div>
 
-  <!-- ====== HEADER ====== -->
-  <header class="max-w-7xl mx-auto mb-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-    <div>
-      <div class="flex items-center gap-2.5">
-        <span class="px-2.5 py-0.5 text-[11px] font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 rounded-full">v11.0 PRO ENGINE</span>
-        <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-white">AreaData Command</h1>
+    <!-- Expandable Search Bar -->
+    <div id="header-search-bar" class="hidden border-t border-beige/40 bg-ivory px-4 py-3.5 transition-all">
+      <div class="max-w-3xl mx-auto flex items-center gap-3">
+        <i data-lucide="search" class="w-4 h-4 text-charcoal/50"></i>
+        <input id="global-search-input" type="text" placeholder="Search detergents, laundry sheets, fragrance notes..." class="w-full bg-transparent text-sm focus:outline-none text-charcoal placeholder:text-charcoal/40" oninput="handleSearchInput(this.value)" />
+        <button onclick="toggleSearchBar()" class="text-xs uppercase tracking-editorial text-charcoal/60 hover:text-forest px-2 py-1">Close</button>
       </div>
-      <p class="text-xs text-slate-400 mt-1">Smart PDF Spatial Parser • Auto Photo Pairing • Clean Area &amp; Caste Analytics • Instant PDF Export</p>
-    </div>
-    <div class="flex flex-wrap gap-2">
-      <button onclick="downloadFilteredPDF()" id="btnPdf" disabled class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-lg shadow-emerald-600/20">
-        <span>📄</span> Download Filtered PDF
-      </button>
-      <button onclick="downloadGroupSummaryPDF()" id="btnGroupPdf" disabled class="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-lg shadow-indigo-600/20">
-        <span>📊</span> Download Summary PDF
-      </button>
-      <button onclick="logoutDashboard()" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-medium transition">
-        Logout
-      </button>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto space-y-4">
-
-    <!-- ====== UPLOAD & LIVE METRICS ====== -->
-    <section class="glass rounded-2xl p-4 shadow-xl">
-      <div class="flex flex-col lg:flex-row gap-4 items-center justify-between">
-        <label for="fileInput" class="w-full lg:w-auto flex-1 cursor-pointer border-2 border-dashed border-slate-600 hover:border-sky-400 rounded-xl p-4 transition flex items-center justify-center gap-4 bg-slate-900/50">
-          <div class="text-3xl">⚡</div>
-          <div>
-            <p class="font-semibold text-white text-sm md:text-base">PDF ya Excel (.xlsx, .xls, .csv) File Upload Karein</p>
-            <p class="text-xs text-slate-400 mt-0.5">Name, Mobile, Address, Area, Caste aur Photos sab automatically alag-alag detect honge</p>
-          </div>
-          <input type="file" id="fileInput" accept=".xlsx,.xls,.csv,.pdf" class="hidden" onchange="handleFileUpload(event)" />
-        </label>
-
-        <div class="w-full lg:w-[420px] space-y-2">
-          <div class="flex justify-between text-xs text-slate-400">
-            <span id="statusText" class="truncate pr-2">Ready for file upload...</span>
-            <span id="progressPct" class="font-semibold text-sky-400">0%</span>
-          </div>
-          <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
-            <div id="progressBar" class="bg-gradient-to-r from-sky-500 via-cyan-400 to-emerald-400 h-2 transition-all duration-200" style="width: 0%"></div>
-          </div>
-          <div class="grid grid-cols-5 gap-1.5 text-center pt-0.5">
-            <div class="bg-slate-900/80 rounded-lg py-1.5 px-1 border border-slate-700/60">
-              <div class="text-[10px] text-slate-400">Total</div>
-              <div id="statTotal" class="text-sm font-bold text-sky-400">0</div>
-            </div>
-            <div class="bg-slate-900/80 rounded-lg py-1.5 px-1 border border-slate-700/60">
-              <div class="text-[10px] text-slate-400">Showing</div>
-              <div id="statShown" class="text-sm font-bold text-emerald-400">0</div>
-            </div>
-            <div class="bg-slate-900/80 rounded-lg py-1.5 px-1 border border-slate-700/60">
-              <div class="text-[10px] text-slate-400">Areas</div>
-              <div id="statAreas" class="text-sm font-bold text-amber-400">0</div>
-            </div>
-            <div class="bg-slate-900/80 rounded-lg py-1.5 px-1 border border-slate-700/60">
-              <div class="text-[10px] text-slate-400">Castes</div>
-              <div id="statCastes" class="text-sm font-bold text-violet-400">0</div>
-            </div>
-            <div class="bg-slate-900/80 rounded-lg py-1.5 px-1 border border-slate-700/60">
-              <div class="text-[10px] text-slate-400">Photos</div>
-              <div id="statPhotos" class="text-sm font-bold text-pink-400">0</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====== MULTI-FIELD SEARCH + ACTIVE FILTER CHIPS ====== -->
-    <section class="glass rounded-2xl p-4 shadow-xl space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-sm font-bold text-white flex items-center gap-2">
-          <span>🔍</span> Smart Multi-Search
-          <span class="text-[11px] font-normal text-slate-400">(Alag-alag ya ek saath search karein)</span>
-        </h2>
-        <div class="flex items-center gap-2">
-          <button onclick="setViewMode('cards')" id="btnViewCards" class="px-2.5 py-1 rounded-md text-xs font-semibold border border-sky-400 bg-sky-600 text-white">🪪 Card + Photo</button>
-          <button onclick="setViewMode('table')" id="btnViewTable" class="px-2.5 py-1 rounded-md text-xs font-semibold border border-slate-600 bg-slate-800 text-slate-300">📋 Table</button>
-          <button onclick="resetAllFilters()" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-rose-600/85 hover:bg-rose-500 text-white transition">↺ Reset All</button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
-        <div>
-          <label class="block text-[11px] text-sky-300 font-semibold mb-1">👤 Name Wise</label>
-          <input type="text" id="qName" oninput="onSearchInput('name')" placeholder="Naam likhein..."
-            class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 focus:border-sky-400 focus:outline-none text-xs text-white" />
-        </div>
-        <div>
-          <label class="block text-[11px] text-amber-300 font-semibold mb-1">🏷️ Caste / Surname Wise</label>
-          <input type="text" id="qCaste" oninput="onSearchInput('caste')" placeholder="Yadav, Tiwari, Sethi..."
-            class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 focus:border-amber-400 focus:outline-none text-xs text-white" />
-        </div>
-        <div>
-          <label class="block text-[11px] text-emerald-300 font-semibold mb-1">📍 Address / Area Wise</label>
-          <input type="text" id="qAddress" oninput="onSearchInput('address')" placeholder="Kidwai Nagar, M Block..."
-            class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 focus:border-emerald-400 focus:outline-none text-xs text-white" />
-        </div>
-        <div>
-          <label class="block text-[11px] text-indigo-300 font-semibold mb-1">📞 Mobile / ID Wise</label>
-          <input type="text" id="qContact" oninput="onSearchInput('contact')" placeholder="Mobile ya Enrollment No."
-            class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 focus:border-indigo-400 focus:outline-none text-xs text-white" />
-        </div>
-        <div>
-          <label class="block text-[11px] text-pink-300 font-semibold mb-1">🌐 Any Detail (Universal)</label>
-          <input type="text" id="qAny" oninput="onSearchInput('any')" placeholder="Koi bhi shabd ya number..."
-            class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 focus:border-pink-400 focus:outline-none text-xs text-white" />
-        </div>
-      </div>
-
-      <!-- Active Filter Chips Bar -->
-      <div id="activeChipsBar" class="hidden flex-wrap items-center gap-2 pt-2 border-t border-slate-800/80">
-        <span class="text-[11px] text-slate-400 font-medium">Active Filters:</span>
-        <div id="activeChipsWrap" class="flex flex-wrap gap-1.5"></div>
-      </div>
-
-      <!-- Auto-Detected Columns (Collapsible/Clean) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 pt-2 border-t border-slate-800/80 text-xs">
-        <div class="flex items-center gap-1.5">
-          <span class="text-slate-400 whitespace-nowrap">Name Col:</span>
-          <select id="colName" onchange="rebuildGroups(); applyFilters();" class="flex-1 px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200"></select>
-        </div>
-        <div class="flex items-center gap-1.5">
-          <span class="text-slate-400 whitespace-nowrap">Address Col:</span>
-          <select id="colAddr" onchange="rebuildGroups(); applyFilters();" class="flex-1 px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200"></select>
-        </div>
-        <div class="flex items-center gap-1.5">
-          <span class="text-slate-400 whitespace-nowrap">Mobile Col:</span>
-          <select id="colMobile" onchange="applyFilters();" class="flex-1 px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200"></select>
-        </div>
-        <div class="flex items-center gap-1.5">
-          <span class="text-slate-400 whitespace-nowrap">Caste Col:</span>
-          <select id="colCaste" onchange="rebuildGroups(); applyFilters();" class="flex-1 px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200"></select>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====== MAIN SPLIT: LEFT ANALYTICS + RIGHT RECORDS ====== -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-
-      <!-- Left Sidebar: Area Wise / Caste Wise Analytics -->
-      <aside class="lg:col-span-4 glass rounded-2xl p-4 shadow-xl flex flex-col max-h-[760px]">
-        <div class="flex items-center justify-between gap-2 mb-3">
-          <div class="flex gap-1 bg-slate-900 p-1 rounded-lg border border-slate-700/70">
-            <button onclick="switchGroupTab('area')" id="tabArea" class="px-3 py-1.5 rounded-md text-xs font-semibold tab-active transition">📍 Area Wise</button>
-            <button onclick="switchGroupTab('caste')" id="tabCaste" class="px-3 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white transition">🏷️ Caste/Surname</button>
-          </div>
-          <button onclick="clearSidebarFilters()" class="text-xs text-sky-400 hover:underline font-medium">Show All</button>
-        </div>
-
-        <input type="text" id="groupSearch" oninput="renderGroupList()" placeholder="Area ya Caste list mein search karein..."
-          class="w-full px-3 py-2 mb-3 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:border-sky-400 focus:outline-none" />
-
-        <div id="groupListContainer" class="flex-1 overflow-y-auto scrollbar-thin space-y-2 pr-1">
-          <div class="text-xs text-slate-500 text-center py-14">File upload karne ke baad Area-wise aur Caste/Surname-wise accurate count yahan dikhega.</div>
-        </div>
-      </aside>
-
-      <!-- Right Panel: Cards + Photos OR Table -->
-      <section class="lg:col-span-8 glass rounded-2xl p-4 shadow-xl flex flex-col max-h-[760px]">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div class="min-w-0">
-            <h2 class="text-base font-bold text-white truncate" id="resultsTitle">All Records</h2>
-            <p class="text-xs text-slate-400" id="resultsSub">File upload karein</p>
-          </div>
-          <div class="flex items-center gap-2 text-xs shrink-0">
-            <button onclick="prevPage()" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 transition">Prev</button>
-            <span id="pageInfo" class="text-slate-300 px-1 font-medium">Page 1 / 1</span>
-            <button onclick="nextPage()" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 transition">Next</button>
-          </div>
-        </div>
-
-        <!-- Card Grid View -->
-        <div id="cardsContainer" class="flex-1 overflow-y-auto scrollbar-thin grid grid-cols-1 sm:grid-cols-2 gap-3 pr-1">
-          <div class="col-span-full text-center text-slate-500 text-xs py-16">Koi data load nahi hua hai. Upar PDF ya Excel file upload karein.</div>
-        </div>
-
-        <!-- Table View -->
-        <div id="tableContainer" class="hidden flex-1 overflow-auto scrollbar-thin border border-slate-700/60 rounded-xl bg-slate-900/40">
-          <table class="w-full text-left text-xs border-collapse">
-            <thead class="bg-slate-800 text-slate-200 sticky top-0 z-10" id="tableHead"></thead>
-            <tbody class="divide-y divide-slate-800 text-slate-300" id="tableBody"></tbody>
-          </table>
-        </div>
-      </section>
-
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-menu-overlay" class="fixed inset-0 z-50 bg-midnight/40 backdrop-blur-sm hidden" onclick="closeMobileMenu()"></div>
+  <aside id="mobile-menu-drawer" class="fixed top-0 left-0 bottom-0 w-72 max-w-[85vw] bg-ivory z-50 shadow-2xl transform -translate-x-full drawer-panel flex flex-col p-6">
+    <div class="flex items-center justify-between pb-6 border-b border-beige/50">
+      <span class="font-serif text-2xl tracking-luxury text-forest">LAVIQORA</span>
+      <button onclick="closeMobileMenu()" class="p-2 text-charcoal hover:text-forest rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
     </div>
+    <nav class="flex flex-col gap-5 py-8 text-xs uppercase tracking-editorial font-medium text-charcoal">
+      <a href="#collection" onclick="closeMobileMenu()" class="hover:text-forest py-1">Collection</a>
+      <a href="#aroma-experience" onclick="closeMobileMenu()" class="hover:text-forest py-1">Aroma Experience</a>
+      <a href="#brand-story" onclick="closeMobileMenu()" class="hover:text-forest py-1">Brand Story</a>
+      <button onclick="closeMobileMenu(); openTrackOrderModal()" class="text-left uppercase hover:text-forest py-1">Track Order</button>
+      <button onclick="closeMobileMenu(); openSupportModal()" class="text-left uppercase hover:text-forest py-1">Concierge Support</button>
+      <button onclick="closeMobileMenu(); openAdminModal()" class="text-left uppercase text-gold hover:text-forest py-1 flex items-center gap-2">
+        <i data-lucide="shield" class="w-4 h-4"></i> Admin Dashboard
+      </button>
+    </nav>
+    <div class="mt-auto pt-6 border-t border-beige/50 text-xs text-charcoal/60">
+      <p class="font-serif italic text-base text-forest mb-1">"The Art of Caring for Every Fabric."</p>
+      <p>LAVIQORA Maison</p>
+    </div>
+  </aside>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main id="top" class="pt-28">
+
+    <!-- 1. CINEMATIC HERO SECTION -->
+    <section class="relative min-h-[88vh] flex items-center overflow-hidden bg-midnight">
+      <!-- High-res Editorial Background -->
+      <img
+        src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=2000&q=85"
+        onerror="this.src='https://placehold.co/1920x1080/1B332A/EDE4D3?text=LAVIQORA+Luxury+Fabric+Care'"
+        alt="Luxury folded linen and minimalist botanical interior"
+        class="absolute inset-0 w-full h-full object-cover object-center opacity-55 scale-105 transition-transform duration-1000"
+      />
+      <!-- Editorial Gradient Overlay -->
+      <div class="absolute inset-0 bg-gradient-to-r from-midnight/85 via-forest/60 to-midnight/40"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-24 w-full">
+        <div class="max-w-2xl animate-fade-up">
+          <div class="inline-flex items-center gap-3 mb-6">
+            <span class="w-10 h-[1px] bg-gold"></span>
+            <span class="text-[11px] uppercase tracking-[0.3em] text-champagne font-medium">LAVIQORA · Complete Fabric Care</span>
+          </div>
+
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-light text-ivory leading-[1.08] tracking-tight mb-6">
+            Elevate the Art <br class="hidden sm:block" />
+            <span class="italic text-champagne">of Laundry.</span>
+          </h1>
+
+          <p class="text-ivory/85 text-base sm:text-lg font-light leading-relaxed max-w-xl mb-10">
+            Discover a new expression of fabric care, where freshness, fragrance and innovation come together.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a href="#collection" class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-ivory text-forest text-xs uppercase tracking-editorial font-semibold hover:bg-champagne transition-all shadow-lg">
+              EXPLORE COLLECTION
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#brand-story" class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full border border-champagne/60 text-ivory text-xs uppercase tracking-editorial font-medium hover:bg-ivory/10 transition-all backdrop-blur-sm">
+              DISCOVER LAVIQORA
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Bottom Scroll Indicator -->
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-2 text-champagne/70">
+        <span class="text-[10px] uppercase tracking-[0.25em]">Scroll</span>
+        <div class="w-[1px] h-8 bg-gradient-to-b from-gold to-transparent"></div>
+      </div>
+    </section>
+
+    <!-- Editorial Pillar Bar -->
+    <section class="bg-champagne/45 border-y border-beige/50 py-6">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <div class="flex flex-col items-center gap-1">
+          <span class="text-[10px] uppercase tracking-[0.22em] text-gold font-semibold">01 · Craft</span>
+          <span class="font-serif text-lg text-forest">Fine Fabric Architecture</span>
+        </div>
+        <div class="flex flex-col items-center gap-1">
+          <span class="text-[10px] uppercase tracking-[0.22em] text-gold font-semibold">02 · Scent</span>
+          <span class="font-serif text-lg text-forest">Haute Home Aroma</span>
+        </div>
+        <div class="flex flex-col items-center gap-1">
+          <span class="text-[10px] uppercase tracking-[0.22em] text-gold font-semibold">03 · Form</span>
+          <span class="font-serif text-lg text-forest">Modern Vessel Design</span>
+        </div>
+        <div class="flex flex-col items-center gap-1">
+          <span class="text-[10px] uppercase tracking-[0.22em] text-gold font-semibold">04 · Service</span>
+          <span class="font-serif text-lg text-forest">Complimentary Concierge</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SEVEN OFFICIAL PRODUCT CATEGORIES -->
+    <section id="collection" class="py-24 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.28em] text-gold font-medium block mb-3">The Official Collection</span>
+          <h2 class="font-serif text-4xl sm:text-5xl text-forest font-light">Seven Expressions of Care</h2>
+        </div>
+        <p class="text-sm text-charcoal/70 max-w-md leading-relaxed">
+          Thoughtfully curated essentials designed to preserve texture, elevate daily rituals, and leave every garment with a refined, lingering presence.
+        </p>
+      </div>
+
+      <!-- Filter & Sort Bar -->
+      <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 pb-8 mb-10 border-b border-beige/60">
+        <!-- Category Pills -->
+        <div id="category-filters" class="flex items-center gap-2 overflow-x-auto pb-2 lg:pb-0">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Aroma & Sort Dropdowns -->
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-3">
+          <select id="aroma-filter" onchange="setAromaFilter(this.value)" class="px-4 py-2.5 rounded-full bg-ivory border border-beige text-xs uppercase tracking-wider text-charcoal focus:outline-none focus:border-forest cursor-pointer">
+            <option value="ALL">All Fragrance Profiles</option>
+            <option value="Fresh Linen">Fresh Linen</option>
+            <option value="Floral Notes">Floral Notes</option>
+            <option value="Soft Woods">Soft Woods</option>
+            <option value="Clean Musk">Clean Musk</option>
+            <option value="Unscented / Pure">Unscented / Pure</option>
+          </select>
+
+          <select id="sort-filter" onchange="setSortFilter(this.value)" class="px-4 py-2.5 rounded-full bg-ivory border border-beige text-xs uppercase tracking-wider text-charcoal focus:outline-none focus:border-forest cursor-pointer">
+            <option value="featured">Featured Order</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Active Filter Indicator -->
+      <div id="active-filter-bar" class="hidden mb-8 flex items-center justify-between bg-champagne/40 px-5 py-3 rounded-2xl border border-beige/60">
+        <span id="active-filter-text" class="text-xs text-forest font-medium"></span>
+        <button onclick="resetFilters()" class="text-xs uppercase tracking-wider text-gold hover:text-forest font-medium">Clear Filters</button>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+        <!-- Rendered via JS -->
+      </div>
+    </section>
+
+    <!-- 3. LUXURY AROMA EXPERIENCE SECTION -->
+    <section id="aroma-experience" class="py-24 sm:py-28 bg-midnight text-ivory relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#B89B5E 1px, transparent 1px); background-size: 32px 32px;"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <span class="text-[11px] uppercase tracking-[0.3em] text-gold font-medium block mb-3">Home Aroma & Olfactory Art</span>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-ivory mb-5">An Experience Beyond Clean.</h2>
+          <p class="text-sm sm:text-base text-ivory/75 font-light leading-relaxed">
+            Inspired by fine perfumery, each LAVIQORA aroma profile is composed to transform laundry into a quiet sensory ritual. Select a note below to explore matching creations.
+          </p>
+        </div>
+
+        <!-- 4 Fragrance Profile Cards -->
+        <div id="aroma-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BRAND STORY SECTION ("About LAVIQORA") -->
+    <section id="brand-story" class="py-24 sm:py-32 bg-champagne/35 border-y border-beige/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <!-- Editorial Image Stack -->
+          <div class="lg:col-span-6 relative">
+            <div class="rounded-3xl overflow-hidden shadow-2xl border border-beige/60 aspect-[4/5] bg-champagne">
+              <img
+                src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=1200&q=85"
+                onerror="this.src='https://placehold.co/800x1000/EDE4D3/1B332A?text=LAVIQORA+Maison'"
+                alt="LAVIQORA ceramic vessels and woven linen"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="hidden sm:block absolute -bottom-8 -right-6 bg-forest text-ivory p-7 rounded-2xl shadow-xl max-w-xs border border-gold/30">
+              <p class="font-serif italic text-xl leading-snug text-champagne mb-2">"The Art of Caring for Every Fabric."</p>
+              <span class="text-[10px] uppercase tracking-[0.25em] text-gold">LAVIQORA Philosophy</span>
+            </div>
+          </div>
+
+          <!-- Editorial Story Copy -->
+          <div class="lg:col-span-6 lg:pl-6">
+            <span class="text-[11px] uppercase tracking-[0.28em] text-gold font-medium block mb-4">About LAVIQORA</span>
+            <h2 class="font-serif text-4xl sm:text-5xl text-forest font-light leading-tight mb-6">
+              Redefining the Everyday Ritual of Fabric Care.
+            </h2>
+            <div class="space-y-5 text-sm sm:text-base text-charcoal/80 font-light leading-relaxed">
+              <p>
+                Born from a conviction that the garments we wear and the linens that dress our homes deserve the same reverence as fine skincare and perfumery, <strong class="font-medium text-forest">LAVIQORA</strong> unites modern laundry innovation with timeless aesthetic restraint.
+              </p>
+              <p>
+                Every vessel, formulation format, and aroma profile is conceived as part of a cohesive home sanctuary—moving far beyond conventional detergents into an elevated, intentional daily ritual.
+              </p>
+              <p>
+                Whether caring for everyday cottons, structured tailoring, or heirloom delicates, LAVIQORA brings together thoughtful product design, sensory elegance, and effortless performance.
+              </p>
+            </div>
+
+            <div class="mt-10 pt-8 border-t border-beige grid grid-cols-3 gap-6">
+              <div>
+                <span class="font-serif text-3xl text-forest block">07</span>
+                <span class="text-[11px] uppercase tracking-wider text-charcoal/60">Signature Categories</span>
+              </div>
+              <div>
+                <span class="font-serif text-3xl text-forest block">04</span>
+                <span class="text-[11px] uppercase tracking-wider text-charcoal/60">Aroma Profiles</span>
+              </div>
+              <div>
+                <span class="font-serif text-3xl text-forest block">100%</span>
+                <span class="text-[11px] uppercase tracking-wider text-charcoal/60">Design-Led Ritual</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. NEWSLETTER & CONCIERGE BANNER -->
+    <section class="py-20 bg-ivory">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+        <span class="text-[11px] uppercase tracking-[0.28em] text-gold font-medium block mb-3">The LAVIQORA Private List</span>
+        <h2 class="font-serif text-3xl sm:text-4xl text-forest font-light mb-4">Receive Editorial Notes & Private Releases</h2>
+        <p class="text-sm text-charcoal/70 mb-8 max-w-lg mx-auto">
+          Join our circle for garment care guides, new aroma launches, and exclusive invitations. Use code <span class="font-semibold text-forest">WELCOME15</span> on your first order.
+        </p>
+        <form onsubmit="handleNewsletterSubmit(event)" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+          <input id="newsletter-email" type="email" required placeholder="Enter your email address" class="flex-1 px-5 py-3.5 rounded-full bg-champagne/40 border border-beige text-sm focus:outline-none focus:border-forest" />
+          <button type="submit" class="px-8 py-3.5 rounded-full bg-forest text-ivory text-xs uppercase tracking-editorial font-medium hover:bg-midnight transition-colors">
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </section>
+
   </main>
 
-  <script>
-    // ====== 1. LOGIN GATE ======
-    const AUTH_USER = 'adv@himanshu9810';
-    const AUTH_PASS = 'adv@himanshu14791';
-    const AUTH_KEY = 'areadata_v11_auth';
+  <!-- ==================== FOOTER & FOUNDER SIGNATURE ==================== -->
+  <footer class="bg-forest text-ivory/85 pt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pb-16 border-b border-ivory/15">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        <!-- Brand Column -->
+        <div class="space-y-4">
+          <span class="font-serif text-3xl tracking-luxury text-ivory block">LAVIQORA</span>
+          <p class="text-xs leading-relaxed text-ivory/70 max-w-xs">
+            Luxury Fabric Care, Laundry Innovation & Home Aroma Experience. Crafted to elevate the everyday ritual of caring for every fabric.
+          </p>
+          <div class="flex items-center gap-3 pt-2">
+            <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" class="w-9 h-9 rounded-full border border-ivory/25 flex items-center justify-center hover:border-gold hover:text-gold transition-colors">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" class="w-9 h-9 rounded-full border border-ivory/25 flex items-center justify-center hover:border-gold hover:text-gold transition-colors">
+              <i data-lucide="facebook" class="w-4 h-4"></i>
+            </a>
+            <a href="https://wa.me/919450903018?text=Hello%20LAVIQORA%20Concierge%2C%20I%20would%20like%20assistance%20with%20my%20order." target="_blank" rel="noopener" aria-label="WhatsApp Concierge" class="w-9 h-9 rounded-full border border-ivory/25 flex items-center justify-center hover:border-gold hover:text-gold transition-colors">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
 
-    function checkAuth() {
-      const ok = sessionStorage.getItem(AUTH_KEY) === '1';
-      document.getElementById('loginGate').classList.toggle('hidden', ok);
-    }
-    function handleLogin(e) {
-      e.preventDefault();
-      const u = document.getElementById('loginUserId').value.trim();
-      const p = document.getElementById('loginPassword').value;
-      if (u === AUTH_USER && p === AUTH_PASS) {
-        sessionStorage.setItem(AUTH_KEY, '1');
-        document.getElementById('loginError').classList.add('hidden');
-        document.getElementById('loginGate').classList.add('hidden');
-      } else {
-        document.getElementById('loginError').classList.remove('hidden');
+        <!-- Maison Links -->
+        <div>
+          <h4 class="text-[11px] uppercase tracking-[0.25em] text-gold font-semibold mb-5">Maison</h4>
+          <ul class="space-y-3 text-xs text-ivory/75">
+            <li><a href="#brand-story" class="hover:text-gold transition-colors">About LAVIQORA</a></li>
+            <li><a href="#collection" class="hover:text-gold transition-colors">Shop All Products</a></li>
+            <li><a href="#aroma-experience" class="hover:text-gold transition-colors">Luxury Aroma Experience</a></li>
+            <li><button onclick="openTrackOrderModal()" class="hover:text-gold transition-colors">Track Your Order</button></li>
+            <li><button onclick="openAdminModal()" class="hover:text-gold transition-colors">Admin Portal</button></li>
+          </ul>
+        </div>
+
+        <!-- Client Care & Policies -->
+        <div>
+          <h4 class="text-[11px] uppercase tracking-[0.25em] text-gold font-semibold mb-5">Client Care</h4>
+          <ul class="space-y-3 text-xs text-ivory/75">
+            <li><button onclick="openSupportModal()" class="hover:text-gold transition-colors">Contact Us</button></li>
+            <li><button onclick="openPolicyModal('shipping')" class="hover:text-gold transition-colors">Shipping Policy</button></li>
+            <li><button onclick="openPolicyModal('returns')" class="hover:text-gold transition-colors">Return & Refund Policy</button></li>
+            <li><button onclick="openPolicyModal('privacy')" class="hover:text-gold transition-colors">Privacy Policy</button></li>
+            <li><button onclick="openPolicyModal('terms')" class="hover:text-gold transition-colors">Terms & Conditions</button></li>
+          </ul>
+        </div>
+
+        <!-- Concierge Info -->
+        <div>
+          <h4 class="text-[11px] uppercase tracking-[0.25em] text-gold font-semibold mb-5">Concierge</h4>
+          <p class="text-xs text-ivory/75 leading-relaxed mb-4">
+            Our fabric care specialists are available Monday through Saturday, 10:00 AM – 7:00 PM IST.<br />
+            <span class="text-champagne font-medium mt-1 inline-block">WhatsApp / Call: +91 9450903018</span>
+          </p>
+          <a href="https://wa.me/919450903018?text=Hello%20LAVIQORA%20Concierge" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gold/60 text-champagne text-xs uppercase tracking-wider hover:bg-gold hover:text-midnight transition-colors">
+            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp Concierge
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-14 pt-8 border-t border-ivory/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-ivory/55">
+        <p>© 2026 LAVIQORA. All Rights Reserved.</p>
+        <p class="tracking-widest uppercase">Luxury · Freshness · Elegance · Innovation</p>
+      </div>
+    </div>
+
+    <!-- FOUNDER SIGNATURE BLOCK (VERY BOTTOM OF WEBSITE) -->
+    <div class="bg-midnight py-16 px-4 text-center border-t border-gold/25">
+      <div class="max-w-2xl mx-auto flex flex-col items-center">
+        <div class="w-12 h-[1px] bg-gold mb-6"></div>
+        <h3 class="font-serif text-2xl sm:text-3xl tracking-[0.28em] text-ivory font-normal uppercase">
+          HIMANSHU YADAV
+        </h3>
+        <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.32em] text-gold mt-2 font-medium">
+          FOUNDER &amp; BRAND CREATOR
+        </p>
+        <p class="font-serif text-sm tracking-[0.35em] text-champagne/80 mt-1 uppercase">
+          LAVIQORA
+        </p>
+        <p class="font-serif italic text-lg sm:text-xl text-ivory/80 mt-5">
+          "Founded with a vision to redefine fabric care."
+        </p>
+        <div class="w-12 h-[1px] bg-gold/50 mt-6"></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Concierge Button -->
+  <a href="https://wa.me/919450903018?text=Hello%20LAVIQORA%20Concierge%2C%20I%20need%20assistance." target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fixed bottom-6 right-6 z-40 w-13 h-13 p-3.5 rounded-full bg-forest text-ivory shadow-xl border border-gold/40 hover:bg-midnight hover:scale-105 transition-all flex items-center justify-center group">
+    <i data-lucide="message-circle" class="w-5 h-5 text-champagne group-hover:text-gold"></i>
+  </a>
+
+  <!-- ==================== SLIDE-OVER CART DRAWER ==================== -->
+  <div id="cart-overlay" class="fixed inset-0 z-50 bg-midnight/45 backdrop-blur-sm hidden" onclick="toggleCartDrawer(false)"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-ivory z-50 shadow-2xl transform translate-x-full drawer-panel flex flex-col">
+    <div class="px-6 py-5 border-b border-beige/60 flex items-center justify-between">
+      <div>
+        <h3 class="font-serif text-2xl text-forest">Your Shopping Bag</h3>
+        <p id="cart-count-subtitle" class="text-xs text-charcoal/60">0 items</p>
+      </div>
+      <button onclick="toggleCartDrawer(false)" class="p-2 rounded-full hover:bg-champagne/60 text-charcoal"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-5">
+      <!-- Rendered via JS -->
+    </div>
+
+    <div id="cart-footer" class="p-6 border-t border-beige/60 bg-champagne/25 space-y-4">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-charcoal/70">Subtotal</span>
+        <span id="cart-subtotal" class="font-serif text-xl text-forest font-medium">₹0</span>
+      </div>
+      <p class="text-[11px] text-charcoal/55">Complimentary shipping on orders above ₹2,500. Promo codes applied at checkout.</p>
+      <button onclick="openCheckoutModal()" class="w-full py-4 rounded-full bg-forest text-ivory text-xs uppercase tracking-editorial font-semibold hover:bg-midnight transition-colors">
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== SLIDE-OVER WISHLIST DRAWER ==================== -->
+  <div id="wishlist-overlay" class="fixed inset-0 z-50 bg-midnight/45 backdrop-blur-sm hidden" onclick="toggleWishlistDrawer(false)"></div>
+  <aside id="wishlist-drawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-ivory z-50 shadow-2xl transform translate-x-full drawer-panel flex flex-col">
+    <div class="px-6 py-5 border-b border-beige/60 flex items-center justify-between">
+      <div>
+        <h3 class="font-serif text-2xl text-forest">Saved Creations</h3>
+        <p class="text-xs text-charcoal/60">Your personal LAVIQORA curation</p>
+      </div>
+      <button onclick="toggleWishlistDrawer(false)" class="p-2 rounded-full hover:bg-champagne/60 text-charcoal"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <div id="wishlist-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- Rendered via JS -->
+    </div>
+  </aside>
+
+  <!-- ==================== PRODUCT DETAIL MODAL ==================== -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-midnight/60 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-ivory rounded-3xl max-w-5xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-beige/60 relative my-auto">
+      <button onclick="closeProductModal()" aria-label="Close" class="sticky top-4 float-right mr-4 mt-4 z-20 p-2.5 rounded-full bg-ivory/90 backdrop-blur border border-beige text-charcoal hover:text-forest shadow-sm">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="product-modal-content" class="p-6 sm:p-10">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CHECKOUT MODAL ==================== -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-midnight/60 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-ivory rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-beige/60 p-6 sm:p-10 relative my-auto">
+      <div class="flex items-center justify-between pb-5 border-b border-beige/60 mb-6">
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.28em] text-gold font-semibold">LAVIQORA Checkout</span>
+          <h3 class="font-serif text-3xl text-forest">Complete Your Order</h3>
+        </div>
+        <button onclick="closeCheckoutModal()" class="p-2 rounded-full hover:bg-champagne/60"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Shipping & Payment Form -->
+        <form id="checkout-form" onsubmit="handlePlaceOrder(event)" class="lg:col-span-7 space-y-5">
+          <div>
+            <h4 class="text-xs uppercase tracking-editorial font-semibold text-forest mb-3">1. Delivery Details</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input id="chk-name" type="text" required placeholder="Full Name" class="px-4 py-3 rounded-xl bg-champagne/30 border border-beige text-sm focus:outline-none focus:border-forest" />
+              <input id="chk-phone" type="tel" required placeholder="Phone Number" class="px-4 py-3 rounded-xl bg-champagne/30 border border-beige text-sm focus:outline-none focus:border-forest" />
+            </div>
+            <input id="chk-email" type="email" required placeholder="Email Address" class="mt-3 w-full px-4 py-3 rounded-xl bg-champagne/30 border border-beige text-sm focus:outline-none focus:border-forest" />
+            <input id="chk-address" type="text" required placeholder="Street Address, Apartment / Suite" class="mt-3 w-full px-4 py-3 rounded-xl bg-champagne/30 border border-beige text-sm focus:outline-none focus:border-forest" />
+            <div class="grid grid-cols-2 gap-3 mt-3">
+              <input id="chk-city" type="text" required placeholder="City" class="px-4 py-3 rounded-xl bg-champagne/30 border border-beige text-sm focus:outline-none focus:border-forest" />
+              <input id="chk-pin" type="text" required placeholder="Postal / PIN Code" class="px-4 py-3 rounded-xl bg-champagne/30 border border-beige text-sm focus:outline-none focus:border-forest" />
+            </div>
+          </div>
+
+          <!-- Payment Method -->
+          <div class="pt-2">
+            <h4 class="text-xs uppercase tracking-editorial font-semibold text-forest mb-3">2. Payment Method</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex items-center gap-3 p-4 rounded-2xl border border-beige bg-ivory cursor-pointer has-[:checked]:border-forest has-[:checked]:bg-champagne/35">
+                <input type="radio" name="paymentMethod" value="Online Payment (Card / UPI)" checked onchange="toggleOnlinePaymentFields(true)" class="accent-forest" />
+                <div>
+                  <span class="text-sm font-medium text-forest block">Secure Online Payment</span>
+                  <span class="text-[11px] text-charcoal/60">Card, UPI, NetBanking</span>
+                </div>
+              </label>
+              <label class="flex items-center gap-3 p-4 rounded-2xl border border-beige bg-ivory cursor-pointer has-[:checked]:border-forest has-[:checked]:bg-champagne/35">
+                <input type="radio" name="paymentMethod" value="Cash on Delivery (COD)" onchange="toggleOnlinePaymentFields(false)" class="accent-forest" />
+                <div>
+                  <span class="text-sm font-medium text-forest block">Cash on Delivery</span>
+                  <span class="text-[11px] text-charcoal/60">Pay upon arrival</span>
+                </div>
+              </label>
+            </div>
+
+            <!-- Simulated Secure Online Payment Box -->
+            <div id="online-payment-box" class="mt-3 p-4 rounded-2xl bg-champagne/25 border border-beige/70 space-y-3">
+              <div class="flex items-center justify-between text-xs text-forest">
+                <span class="font-medium flex items-center gap-1.5"><i data-lucide="lock" class="w-3.5 h-3.5 text-gold"></i> 256-Bit Encrypted Gateway</span>
+                <span class="text-[10px] uppercase tracking-wider text-charcoal/60">Demo Mode</span>
+              </div>
+              <input id="chk-upi-card" type="text" placeholder="UPI ID (e.g. name@upi) or Card Last 4 Digits" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-beige text-sm focus:outline-none focus:border-forest" />
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-4 rounded-full bg-forest text-ivory text-xs uppercase tracking-editorial font-semibold hover:bg-midnight transition-colors shadow-lg">
+            Confirm &amp; Place Order
+          </button>
+        </form>
+
+        <!-- Order Summary & Coupon -->
+        <div class="lg:col-span-5 bg-champagne/30 rounded-2xl p-6 border border-beige/60 flex flex-col justify-between">
+          <div>
+            <h4 class="font-serif text-2xl text-forest mb-4">Order Summary</h4>
+            <div id="checkout-summary-items" class="space-y-3 max-h-56 overflow-y-auto pr-1 mb-5"></div>
+
+            <!-- Coupon Code -->
+            <div class="pt-4 border-t border-beige/60 mb-5">
+              <label class="text-[11px] uppercase tracking-wider text-charcoal/70 block mb-2">Promotional Code</label>
+              <div class="flex gap-2">
+                <input id="coupon-input" type="text" placeholder="LAVIQORA10 or WELCOME15" class="flex-1 px-3.5 py-2.5 rounded-xl bg-ivory border border-beige text-xs uppercase focus:outline-none focus:border-forest" />
+                <button type="button" onclick="applyCoupon()" class="px-4 py-2.5 rounded-xl bg-midnight text-ivory text-xs uppercase tracking-wider hover:bg-forest transition-colors">Apply</button>
+              </div>
+              <p id="coupon-feedback" class="text-[11px] mt-1.5 hidden"></p>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-4 border-t border-beige/60 text-sm">
+            <div class="flex justify-between text-charcoal/75">
+              <span>Subtotal</span>
+              <span id="chk-subtotal">₹0</span>
+            </div>
+            <div id="chk-discount-row" class="hidden justify-between text-forest font-medium">
+              <span>Promo Discount</span>
+              <span id="chk-discount">-₹0</span>
+            </div>
+            <div class="flex justify-between text-charcoal/75">
+              <span>Shipping</span>
+              <span id="chk-shipping">Complimentary</span>
+            </div>
+            <div class="flex justify-between font-serif text-2xl text-forest pt-3 border-t border-beige/60">
+              <span>Total</span>
+              <span id="chk-total">₹0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ACCOUNT MODAL ==================== -->
+  <div id="account-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-midnight/60 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-ivory rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-beige/60 relative my-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-beige/60 mb-6">
+        <h3 class="font-serif text-2xl text-forest">LAVIQORA Client Account</h3>
+        <button onclick="closeAccountModal()" class="p-2 rounded-full hover:bg-champagne/60"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="account-modal-body">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ORDER TRACKING MODAL ==================== -->
+  <div id="track-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-midnight/60 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-ivory rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-beige/60 relative my-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-beige/60 mb-6">
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.28em] text-gold font-semibold">Live Dispatch Status</span>
+          <h3 class="font-serif text-3xl text-forest">Track Your Order</h3>
+        </div>
+        <button onclick="closeTrackOrderModal()" class="p-2 rounded-full hover:bg-champagne/60"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <form onsubmit="handleTrackOrder(event)" class="flex flex-col sm:flex-row gap-3 mb-6">
+        <input id="track-order-input" type="text" required placeholder="Enter Order ID (e.g. LVQ-2026-1001)" class="flex-1 px-4 py-3 rounded-full bg-champagne/30 border border-beige text-sm uppercase focus:outline-none focus:border-forest" />
+        <button type="submit" class="px-7 py-3 rounded-full bg-forest text-ivory text-xs uppercase tracking-editorial font-medium hover:bg-midnight transition-colors">
+          Track
+        </button>
+      </form>
+
+      <div id="track-order-result" class="min-h-[120px]">
+        <p class="text-xs text-charcoal/60 text-center py-6">Enter your LAVIQORA Order ID above to view real-time preparation and delivery milestones.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN DASHBOARD MODAL ==================== -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-midnight/70 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-ivory rounded-3xl max-w-6xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-gold/40 p-6 sm:p-8 relative my-auto">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-beige/60 mb-6">
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.28em] text-gold font-semibold">LAVIQORA Maison Management</span>
+          <h3 class="font-serif text-3xl text-forest">Admin Dashboard</h3>
+        </div>
+        <div class="flex items-center gap-3">
+          <button onclick="switchAdminTab('products')" id="admin-tab-products" class="px-4 py-2 rounded-full text-xs uppercase tracking-wider bg-forest text-ivory font-medium">Products (7)</button>
+          <button onclick="switchAdminTab('orders')" id="admin-tab-orders" class="px-4 py-2 rounded-full text-xs uppercase tracking-wider bg-champagne/60 text-charcoal hover:bg-champagne font-medium">Orders</button>
+          <button onclick="closeAdminModal()" class="p-2 rounded-full hover:bg-champagne/60"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+      </div>
+
+      <div id="admin-content">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SUPPORT & POLICY MODAL ==================== -->
+  <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-midnight/60 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-ivory rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-beige/60 relative my-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-beige/60 mb-5">
+        <h3 id="info-modal-title" class="font-serif text-2xl text-forest">Information</h3>
+        <button onclick="closeInfoModal()" class="p-2 rounded-full hover:bg-champagne/60"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="info-modal-body" class="text-sm text-charcoal/80 leading-relaxed space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION LOGIC & FIREBASE ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ==================== INITIAL DATA (EXACT 7 OFFICIAL PRODUCTS) ====================
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'prod-1',
+        category: 'Premium Detergent Powder',
+        name: 'LAVIQORA Premium Detergent Powder',
+        subtitle: 'Refined crystalline wash for everyday luxury textiles',
+        price: 1290,
+        stock: 42,
+        image: 'https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=900&q=85',
+        description: 'A finely milled luxury detergent powder crafted to elevate everyday laundry. Designed for effortless dissolution and a crisp, composed finish across cottons, linens, and daily wardrobe staples.',
+        sizes: ['1 kg Vessel', '2 kg Refill Pouch'],
+        fragrances: ['Fresh Linen', 'Floral Notes', 'Soft Woods'],
+        ingredientsNote: 'Complete ingredient disclosures and official formulation details are printed on the physical LAVIQORA packaging. (Editable via Admin Dashboard).',
+        usageNote: 'Measure according to load size and water hardness using the dosing guide printed on the official LAVIQORA packaging. Suitable for both front-load and top-load machines.'
+      },
+      {
+        id: 'prod-2',
+        category: 'Luxury Liquid Detergent',
+        name: 'LAVIQORA Luxury Liquid Detergent',
+        subtitle: 'Silky concentrated liquid for luminous fabric care',
+        price: 1590,
+        stock: 36,
+        image: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=900&q=85',
+        description: 'Housed in an architectural vessel, our Luxury Liquid Detergent glides effortlessly through fibers to refresh garments while leaving behind a subtle, perfumery-inspired presence.',
+        sizes: ['1 L Bottle', '2 L Atelier Refill'],
+        fragrances: ['Fresh Linen', 'Clean Musk', 'Soft Woods'],
+        ingredientsNote: 'Complete ingredient disclosures and official formulation details are printed on the physical LAVIQORA packaging. (Editable via Admin Dashboard).',
+        usageNote: 'Pour the recommended cap measure into your machine dispenser drawer as indicated on the official LAVIQORA label. Ideal for cold and warm cycles.'
+      },
+      {
+        id: 'prod-3',
+        category: 'Innovative Laundry Sheets',
+        name: 'LAVIQORA Innovative Laundry Sheets',
+        subtitle: 'Ultra-light, pre-measured dissolvable fabric care',
+        price: 1150,
+        stock: 54,
+        image: 'https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=900&q=85',
+        description: 'A modern leap in laundry minimalism. Pre-measured, featherlight sheets that dissolve cleanly in water—eliminating spills, clutter, and guesswork at home or while travelling.',
+        sizes: ['32 Sheets Box', '64 Sheets Atelier Box'],
+        fragrances: ['Fresh Linen', 'Floral Notes', 'Clean Musk'],
+        ingredientsNote: 'Complete ingredient disclosures and official formulation details are printed on the physical LAVIQORA packaging. (Editable via Admin Dashboard).',
+        usageNote: 'Place the sheet directly into the washing drum before adding garments. Refer to the official LAVIQORA box for exact sheet count per load size.'
+      },
+      {
+        id: 'prod-4',
+        category: 'Fabric Softener',
+        name: 'LAVIQORA Fabric Softener',
+        subtitle: 'Velvet-touch conditioning & lingering home aroma',
+        price: 1350,
+        stock: 29,
+        image: 'https://images.unsplash.com/photo-1615397349754-cfa2066a298e?auto=format&fit=crop&w=900&q=85',
+        description: 'Designed to cocoon towels, bed linens, and everyday garments in a supple, cashmere-soft drape while imparting LAVIQORA’s signature fine-fragrance veil.',
+        sizes: ['1 L Vessel', '2 L Refill'],
+        fragrances: ['Floral Notes', 'Soft Woods', 'Clean Musk', 'Fresh Linen'],
+        ingredientsNote: 'Complete ingredient disclosures and official formulation details are printed on the physical LAVIQORA packaging. (Editable via Admin Dashboard).',
+        usageNote: 'Add to the dedicated fabric softener compartment of your washing machine. Follow exact dosing guidance on the official LAVIQORA packaging.'
+      },
+      {
+        id: 'prod-5',
+        category: 'Advanced Stain Remover',
+        name: 'LAVIQORA Advanced Stain Remover',
+        subtitle: 'Precision pre-treatment for wardrobe preservation',
+        price: 980,
+        stock: 48,
+        image: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=85',
+        description: 'A targeted pre-wash ritual crafted to address everyday spills and collar marks with care, helping preserve the polished appearance of your favourite pieces.',
+        sizes: ['500 ml Applicator', '1 L Refill'],
+        fragrances: ['Unscented / Pure'],
+        ingredientsNote: 'Complete ingredient disclosures and official formulation details are printed on the physical LAVIQORA packaging. (Editable via Admin Dashboard).',
+        usageNote: 'Apply directly to the affected area prior to washing and allow brief contact time as directed on the official LAVIQORA label. Always test on an inconspicuous seam first.'
+      },
+      {
+        id: 'prod-6',
+        category: 'Washing Machine Cleaner',
+        name: 'LAVIQORA Washing Machine Cleaner',
+        subtitle: 'Purifying maintenance ritual for your appliance',
+        price: 890,
+        stock: 60,
+        image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=85',
+        description: 'True fabric luxury begins with a pristine drum. Our Washing Machine Cleaner is formulated for periodic appliance maintenance, keeping your machine fresh and ready for every wash.',
+        sizes: ['Single Treatment Pack (250 g)', '3-Month Ritual Set'],
+        fragrances: ['Fresh Linen', 'Unscented / Pure'],
+        ingredientsNote: 'Complete ingredient disclosures and official formulation details are printed on the physical LAVIQORA packaging. (Editable via Admin Dashboard).',
+        usageNote: 'Run an empty maintenance cycle following the step-by-step instructions printed on the official LAVIQORA packaging.'
+      },
+      {
+        id: 'prod-7',
+        category: 'Delicate Fabric Wash',
+        name: 'LAVIQORA Delicate Fabric Wash',
+        subtitle: 'Gentle care for silk, cashmere, wool & fine knits',
+        price: 1690,
+        stock: 25,
+        image: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=85',
+        description: 'Created specifically for heirloom garments, fine silks, cashmere, lace, and tailored knits. Supports both hand-washing and delicate machine cycles with understated elegance.',
+        sizes: ['500 ml Glass-Inspired Vessel', '1 L Refill'],
+        fragrances: ['Clean Musk', 'Floral Notes', 'Soft Woods'],
+        ingredientsNote: 'Complete ingredient disclosures and official formulation details are printed on the physical LAVIQORA packaging. (Editable via Admin Dashboard).',
+        usageNote: 'Dilute in cool water for hand-washing or add to the delicate cycle dispenser as detailed on the official LAVIQORA packaging. Reshape and dry flat for knits.'
       }
-    }
-    function logoutDashboard() {
-      sessionStorage.removeItem(AUTH_KEY);
-      document.getElementById('loginUserId').value = '';
-      document.getElementById('loginPassword').value = '';
-      document.getElementById('loginGate').classList.remove('hidden');
-    }
-    checkAuth();
-
-    // ====== 2. PDF.JS WORKER ======
-    if (window.pdfjsLib) {
-      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-    }
-
-    // ====== 3. GLOBAL STATE ======
-    let rawData = [];
-    let headers = [];
-    let filteredData = [];
-    let areaGroups = [];
-    let casteGroups = [];
-    let activeGroupTab = 'area';
-    let activeArea = '';
-    let activeCaste = '';
-    let viewMode = 'cards';
-    let currentPage = 1;
-    let currentModalRow = null;
-    let searchTimer = null;
-    const PAGE_SIZE = 60;
-
-    function setProgress(text, pct) {
-      document.getElementById('statusText').innerText = text;
-      document.getElementById('progressPct').innerText = pct + '%';
-      document.getElementById('progressBar').style.width = pct + '%';
-    }
-
-    // ====== 4. SURNAME & AREA DICTIONARIES (ZERO POLLUTION) ======
-    const SURNAME_LIST = [
-      'Yadav','Tiwari','Sharma','Verma','Singh','Mishra','Gupta','Shukla','Dubey','Pandey','Tripathi','Chauhan',
-      'Srivastava','Saxena','Jain','Agarwal','Agrawal','Maurya','Kushwaha','Patel','Saini','Pal','Sahu','Dwivedi',
-      'Bajpai','Dixit','Awasthi','Katiyar','Nigam','Tandon','Mehrotra','Kapoor','Khanna','Chaudhary','Rajput',
-      'Thakur','Bhadauria','Bhadouriya','Sengar','Tomar','Rathore','Gaur','Pathak','Chaturvedi','Upadhyay','Trivedi',
-      'Sethi','Arora','Malhotra','Bhatia','Grover','Luthra','Oberoi','Bajaj','Ahuja','Khurana','Sachdeva','Batra',
-      'Khan','Ansari','Siddiqui','Qureshi','Ali','Husain','Hussain','Ahmed','Ahmad','Sheikh','Rizvi','Zaidi','Hashmi',
-      'Bano','Begum','Khatoon','Farooqui','Usmani','Mansoori','Abbasi','Gautam','Kori','Valmiki','Sonkar','Nishad',
-      'Bind','Prajapati','Chaurasia','Jaiswal','Seth','Rastogi','Bharti','Paswan','Ahirwar','Kamble','Sankhwar',
-      'Dohare','Rawat','Bisht','Joshi','Pant','Bhatt','Pande','Kulkarni','Deshmukh','Shinde','Pawar','Jadhav',
-      'Srivastav','Kashyap','Vishwakarma','Lohar','Soni','Swarnkar','Kesarwani','Barnwal','Omar','Agrahari','Modi',
-      'Goyal','Bansal','Mittal','Singhal','Garg','Goel','Khandelwal','Maheshwari','Porwal','Chandel','Parihar',
-      'Dikshit','Agnihotri','Vajpayee','Shastri','Goswami','Giri','Puri','Bhardwaj','Kaushik','Tyagi','Rana',
-      'Solanki','Sisodia','Parmar','Panwar','Chahar','Dagar','Malik','Hooda','Gill','Sandhu','Dhillon','Sodhi',
-      'Bedi','Suri','Nanda','Kohli','Chopra','Mehta','Bhatnagar','Mathur','Johari','Kulshrestha','Asthana','Khare'
     ];
 
-    // Words that must NEVER be classified as a Caste/Surname
-    const NON_CASTE_WORDS = new Set([
-      'purwa','nawabganj','dehat','kanpur','nagar','block','colony','road','ward','mohalla','tehsil','district',
-      'uttar','pradesh','india','pin','code','advocate','adv','shri','smt','km','kumari','late','mr','mrs','ms',
-      'dr','ramesh','suresh','rajesh','mukesh','dinesh','mahesh','naresh','umesh','ganesh','rakesh','lokesh',
-      'hitesh','yogesh','nitin','amit','sumit','rohit','mohit','ankit','arun','varun','tarun','vijay','ajay',
-      'sanjay','manoj','vinod','pramod','ashok','alok','deepak','pankaj','neeraj','dheeraj','suraj','ravi',
-      'kavi','anil','sunil','kapil','nikhil','rahul','vipul','atul','kunal','vishal','vikas','prakash','akash',
-      'subhash','santosh','ashish','manish','harish','girish','satish','nitish','abhishek','himanshu','anshu',
-      'priya','pooja','neha','sneha','rekha','seema','reema','meena','geeta','sita','rita','anita','sunita',
-      'kavita','savita','babita','mamta','shweta','divya','kiran','suman','kusum','lata','asha','usha','nisha',
-      'kidwai','yashoda','govind','swaroop','kakadeo','barra','kalyanpur','civil','lines','shyam','lal','bangla',
-      'awas','vikas','sector','phase','enclave','vihar','puram','bagh','kunj','ganj','chowk','market','lane',
-      'house','plot','flat','floor','near','opp','behind','front','chauraha','crossing','station','gate','court',
-      'bar','association','member','serial','page','mobile','phone','contact','address','name','father','husband',
-      'son','daughter','wife','enrollment','registration','date','birth','year','chamber','office','residence'
-    ]);
-
-    const KNOWN_LOCALITIES = [
-      'Kidwai Nagar','Yashoda Nagar','Govind Nagar','Swaroop Nagar','Civil Lines','Shyam Nagar','Kakadeo',
-      'Kalyanpur','Barra','Nawabganj','Lal Bangla','Awas Vikas','Tilak Nagar','Arya Nagar','Ashok Nagar',
-      'Kaushalpuri','Gumti','Darshan Purwa','Jajmau','Panki','Ratan Lal Nagar','Gujaini','Naubasta','Keshav Nagar',
-      'Saket Nagar','Juhi','Babupurwa','Chakeri','Rawatpur','Sharda Nagar','Geeta Nagar','Vikas Nagar','Indira Nagar',
-      'Azad Nagar','Vishnupuri','Harsh Nagar','Gandhi Nagar','Nehru Nagar','Shastri Nagar','Pandu Nagar','Sarvodaya Nagar',
-      'Lajpat Nagar','Model Town','Mall Road','Birhana Road','General Ganj','Collectorganj','Gwaltoli','Colonelganj',
-      'Chaman Ganj','Becon Ganj','Moolganj','Nayaganj','Halsey Road','Bithoor','Mandhana','Sachendi','Ghatampur',
-      'Bilhaur','Unnao','Shuklaganj','Kanpur Dehat','Rania','Akbarpur','KDA Colony','Defence Colony','Cantt'
+    const AROMA_PROFILES = [
+      {
+        name: 'Fresh Linen',
+        notes: 'Crisp Cotton · Sunlit Air · White Tea',
+        description: 'The timeless serenity of freshly pressed sheets dried in a quiet morning breeze.',
+        image: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        name: 'Floral Notes',
+        notes: 'White Peony · Neroli Petal · Soft Iris',
+        description: 'A luminous botanical veil—delicate, modern, and never overpowering.',
+        image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        name: 'Soft Woods',
+        notes: 'Cedarwood · Cashmere Bark · Warm Amber',
+        description: 'Grounded architectural warmth that lingers gently on tailored garments and throws.',
+        image: 'https://images.unsplash.com/photo-1615873968403-89e068629265?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        name: 'Clean Musk',
+        notes: 'Skin Musk · Powdery Cotton · Sheer Bergamot',
+        description: 'An intimate, second-skin softness evoking pure calm and understated luxury.',
+        image: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80'
+      }
     ];
 
-    function toTitleCase(str) {
-      return String(str || '').toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
-    }
+    const DEFAULT_REVIEWS = [
+      { id: 'rev-1', productId: 'prod-2', author: 'Ananya M.', rating: 5, text: 'The vessel looks like a luxury skincare bottle in my utility room, and the Fresh Linen scent is remarkably refined.', date: '2026-11-14' },
+      { id: 'rev-2', productId: 'prod-3', author: 'Rohan K.', rating: 5, text: 'Innovative Laundry Sheets have completely replaced bulky jugs for us. Effortless and mess-free.', date: '2026-12-02' },
+      { id: 'rev-3', productId: 'prod-7', author: 'Meera S.', rating: 5, text: 'Used the Delicate Fabric Wash on my silk scarves and cashmere. Leaves everything feeling supple and softly scented.', date: '2026-12-18' }
+    ];
 
-    function getInitials(name) {
-      const parts = String(name || '').replace(/[^A-Za-z\s]/g, '').trim().split(/\s+/).filter(Boolean);
-      if (parts.length === 0) return 'ID';
-      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-    }
+    // ==================== APPLICATION STATE ====================
+    const STORAGE_KEY_PRODUCTS = 'laviqora_products_v2';
+    const STORAGE_KEY_ORDERS = 'laviqora_orders_v2';
 
-    // ====== 5. FILE UPLOAD ROUTER ======
-    async function handleFileUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const t0 = performance.now();
-      setProgress('Reading ' + file.name + '...', 8);
-      rawData = [];
-      headers = [];
-      activeArea = '';
-      activeCaste = '';
-
+    function loadLocalProducts() {
       try {
-        const ext = file.name.split('.').pop().toLowerCase();
-        if (ext === 'pdf') {
-          await parsePDFSpatial(file);
-        } else {
-          await parseSpreadsheet(file);
-        }
-
-        if (rawData.length === 0) {
-          setProgress('File mein koi valid record nahi mila.', 0);
-          return;
-        }
-
-        populateColumnSelectors();
-        rebuildGroups();
-        applyFilters();
-
-        const photoCount = rawData.filter(r => !!r._photo).length;
-        document.getElementById('statPhotos').innerText = photoCount.toLocaleString();
-        document.getElementById('btnPdf').disabled = false;
-        document.getElementById('btnGroupPdf').disabled = false;
-
-        const secs = ((performance.now() - t0) / 1000).toFixed(2);
-        setProgress(`Loaded ${rawData.length.toLocaleString()} records (${photoCount} photos) in ${secs}s`, 100);
-      } catch (err) {
-        console.error(err);
-        setProgress('Error: ' + err.message, 0);
-      }
+        const saved = localStorage.getItem(STORAGE_KEY_PRODUCTS);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
     }
 
-    // ====== 6. EXCEL / CSV PARSER ======
-    function parseSpreadsheet(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = (evt) => {
-          setProgress('Parsing Excel/CSV rows...', 50);
-          setTimeout(() => {
-            try {
-              const data = new Uint8Array(evt.target.result);
-              const wb = XLSX.read(data, { type: 'array', dense: true });
-              const ws = wb.Sheets[wb.SheetNames[0]];
-              const json = XLSX.utils.sheet_to_json(ws, { defval: '' });
-              rawData = json.map(row => {
-                const cleanRow = {};
-                for (const k of Object.keys(row)) {
-                  cleanRow[k.trim()] = row[k];
-                }
-                return cleanRow;
-              });
-              headers = rawData.length > 0 ? Object.keys(rawData[0]) : [];
-              resolve();
-            } catch (err) { reject(err); }
-          }, 20);
-        };
-        reader.onerror = reject;
-        reader.readAsArrayBuffer(file);
-      });
-    }
-
-    // ====== 7. SPATIAL PDF PARSER (TEXT + COORDINATE-PAIRED PHOTOS) ======
-    function multiplyMatrix(m1, m2) {
+    function loadLocalOrders() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_ORDERS);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
       return [
-        m1[0]*m2[0] + m1[2]*m2[1],
-        m1[1]*m2[0] + m1[3]*m2[1],
-        m1[0]*m2[2] + m1[2]*m2[3],
-        m1[1]*m2[2] + m1[3]*m2[3],
-        m1[0]*m2[4] + m1[2]*m2[5] + m1[4],
-        m1[1]*m2[4] + m1[3]*m2[5] + m1[5]
+        {
+          id: 'LVQ-2026-1001',
+          customerName: 'Aarav Kapoor',
+          email: 'aarav@example.com',
+          phone: '+91 98765 43210',
+          address: '42 Golf Links, New Delhi - 110003',
+          paymentMethod: 'Online Payment (Card / UPI)',
+          items: [{ name: 'LAVIQORA Luxury Liquid Detergent', size: '1 L Bottle', fragrance: 'Fresh Linen', qty: 1, price: 1590 }],
+          subtotal: 1590,
+          discount: 159,
+          total: 1431,
+          status: 'Dispatched',
+          createdAt: '2026-12-28'
+        }
       ];
     }
 
-    function parseFieldsFromText(fullText) {
-      const mobileMatch = fullText.match(/(?:\+91[\s-]?)?[6-9]\d{9}/);
-      const mobile = mobileMatch ? mobileMatch[0].replace(/\D/g, '').slice(-10) : '';
+    let state = {
+      products: loadLocalProducts(),
+      cart: [],
+      wishlist: [],
+      orders: loadLocalOrders(),
+      reviews: JSON.parse(JSON.stringify(DEFAULT_REVIEWS)),
+      userProfile: null,
+      filters: { category: 'ALL', aroma: 'ALL', search: '', sort: 'featured' },
+      appliedCoupon: null,
+      activeAdminTab: 'products'
+    };
 
-      const idMatch = fullText.match(/\b(?:UP|COP|EN|REG|ID)[\s\/-]*\d{2,6}(?:[\s\/-]\d{2,4})?\b/i);
-      const enrollId = idMatch ? idMatch[0] : '';
-
-      const segments = fullText.split(/\s*\|\s*/).map(s => s.trim()).filter(Boolean);
-      let name = '';
-      let addrParts = [];
-
-      for (let i = 0; i < segments.length; i++) {
-        const seg = segments[i];
-        const cleaned = seg.replace(/^(?:Name|Naam|Adv\.?|Advocate|S\.?\s*No\.?|Sr\.?\s*No\.?)\s*[:.-]?\s*/i, '').trim();
-        if (!name && cleaned.length >= 3 && /[A-Za-z]{3,}/.test(cleaned) && !/^\d+$/.test(cleaned) && !/^(?:Address|Mob|Phone|Tel|Res|Off)/i.test(seg)) {
-          // Strip trailing mobile or address label from name
-          name = cleaned.replace(/(?:\+91[\s-]?)?[6-9]\d{9}.*$/, '').replace(/\b(?:S\/o|D\/o|W\/o|R\/o|Add|Address)\b.*$/i, '').trim();
-          if (name.length > 55) name = name.slice(0, 55).trim();
-        } else {
-          addrParts.push(seg);
-        }
+    function saveLocalProducts() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(state.products));
+      } catch (e) {
+        showToast('Storage full: please upload smaller image files.', 'error');
       }
-
-      if (!name && segments.length > 0) name = segments[0].slice(0, 55);
-      const address = addrParts.length > 0 ? addrParts.join(', ') : fullText;
-
-      return { name, mobile, enrollId, address };
     }
 
-    async function parsePDFSpatial(file) {
-      const arrayBuffer = await file.arrayBuffer();
-      const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-      const numPages = pdf.numPages;
-      const records = [];
+    function saveLocalOrders() {
+      try {
+        localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(state.orders));
+      } catch (e) {}
+    }
+      ],
+      reviews: JSON.parse(JSON.stringify(DEFAULT_REVIEWS)),
+      userProfile: null,
+      filters: { category: 'ALL', aroma: 'ALL', search: '', sort: 'featured' },
+      appliedCoupon: null,
+      activeAdminTab: 'products'
+    };
 
-      for (let p = 1; p <= numPages; p++) {
-        setProgress(`Extracting PDF page ${p}/${numPages} (text + photos)...`, Math.round((p / numPages) * 88));
-        const page = await pdf.getPage(p);
+    // ==================== FIREBASE SETUP (WITH GRACEFUL FALLBACK) ====================
+    let db = null;
+    let auth = null;
+    let firebaseUser = null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'laviqora-maison';
 
-        // A. Extract text lines with X, Y coordinates
-        const textContent = await page.getTextContent();
-        const rowsMap = new Map();
-        for (const item of textContent.items) {
-          const str = (item.str || '').trim();
-          if (!str) continue;
-          const x = item.transform[4];
-          const y = Math.round(item.transform[5] / 5) * 5;
-          if (!rowsMap.has(y)) rowsMap.set(y, []);
-          rowsMap.get(y).push({ x, y: item.transform[5], str });
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          return; // Run smoothly in-memory if no Firebase config is injected
         }
-        const sortedYs = Array.from(rowsMap.keys()).sort((a, b) => b - a);
-        const lineObjs = sortedYs.map(y => {
-          const items = rowsMap.get(y).sort((a, b) => a.x - b.x);
-          return {
-            x: items[0].x,
-            y: y,
-            text: items.map(i => i.str).join(' ').trim()
-          };
-        }).filter(l => l.text.length > 1);
+        const firebaseConfig = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
 
-        // B. Extract embedded images WITH their page (x, y) coordinates
-        const pagePhotos = [];
-        try {
-          const ops = await page.getOperatorList();
-          const OPS = pdfjsLib.OPS;
-          let ctm = [1, 0, 0, 1, 0, 0];
-          const stack = [];
+        // RULE 3: Auth Before Queries
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          firebaseUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          firebaseUser = cred.user;
+        }
 
-          for (let i = 0; i < ops.fnArray.length; i++) {
-            const fn = ops.fnArray[i];
-            const args = ops.argsArray[i];
-            if (fn === OPS.save) {
-              stack.push(ctm.slice());
-            } else if (fn === OPS.restore) {
-              if (stack.length) ctm = stack.pop();
-            } else if (fn === OPS.transform) {
-              ctm = multiplyMatrix(ctm, args);
-            } else if (fn === OPS.paintImageXObject || fn === OPS.paintInlineImageXObject) {
-              const objName = args[0];
-              const imgX = ctm[4];
-              const imgY = ctm[5];
-              try {
-                const imgObj = await new Promise((res) => {
-                  if (page.objs.has(objName)) return res(page.objs.get(objName));
-                  page.objs.get(objName, (obj) => res(obj));
-                  setTimeout(() => res(null), 120);
-                });
-                if (imgObj && imgObj.width >= 30 && imgObj.height >= 30 && imgObj.data) {
-                  const c = document.createElement('canvas');
-                  c.width = imgObj.width;
-                  c.height = imgObj.height;
-                  const ctx = c.getContext('2d');
-                  const id = ctx.createImageData(imgObj.width, imgObj.height);
-                  const src = imgObj.data;
-                  const dst = id.data;
-                  if (src.length === imgObj.width * imgObj.height * 4) {
-                    dst.set(src);
-                  } else if (src.length === imgObj.width * imgObj.height * 3) {
-                    for (let j = 0, k = 0; j < src.length; j += 3, k += 4) {
-                      dst[k] = src[j]; dst[k + 1] = src[j + 1]; dst[k + 2] = src[j + 2]; dst[k + 3] = 255;
-                    }
-                  } else {
-                    continue;
-                  }
-                  ctx.putImageData(id, 0, 0);
-                  pagePhotos.push({ x: imgX, y: imgY, dataUrl: c.toDataURL('image/jpeg', 0.82) });
-                }
-              } catch (_) {}
-            }
-          }
-        } catch (_) {}
+        if (!firebaseUser) return;
 
-        if (lineObjs.length === 0) continue;
-
-        // C. Pair text lines with nearest photo by spatial distance (when directory PDF has photos)
-        if (pagePhotos.length >= 2 && pagePhotos.length <= lineObjs.length) {
-          const buckets = pagePhotos.map(() => []);
-          for (const line of lineObjs) {
-            let bestIdx = 0;
-            let bestDist = Infinity;
-            for (let pi = 0; pi < pagePhotos.length; pi++) {
-              const dy = (line.y - pagePhotos[pi].y) * 1.6;
-              const dx = (line.x - pagePhotos[pi].x) * 0.4;
-              const d = dx * dx + dy * dy;
-              if (d < bestDist) { bestDist = d; bestIdx = pi; }
-            }
-            buckets[bestIdx].push(line.text);
-          }
-
-          for (let pi = 0; pi < pagePhotos.length; pi++) {
-            const joined = buckets[pi].join(' | ');
-            if (!joined) continue;
-            const parsed = parseFieldsFromText(joined);
-            records.push({
-              Page: p,
-              Name: parsed.name || `Member ${records.length + 1}`,
-              Mobile: parsed.mobile,
-              ID: parsed.enrollId,
-              Address: parsed.address,
-              Full_Details: joined,
-              _photo: pagePhotos[pi].dataUrl
+        // Listen to public products (RULE 1 & RULE 2)
+        const prodCol = collection(db, 'artifacts', appId, 'public', 'data', 'products');
+        onSnapshot(prodCol, (snap) => {
+          if (!snap.empty) {
+            const loaded = [];
+            snap.forEach(d => loaded.push({ id: d.id, ...d.data() }));
+            loaded.sort((a, b) => a.id.localeCompare(b.id));
+            state.products = loaded;
+            renderAll();
+          } else {
+            // Seed initial 7 products
+            DEFAULT_PRODUCTS.forEach(p => {
+              setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', p.id), p).catch(() => {});
             });
           }
-        } else {
-          // Standard row-based PDF
-          const singlePhoto = pagePhotos.length === 1 ? pagePhotos[0].dataUrl : '';
-          for (const line of lineObjs) {
-            const parsed = parseFieldsFromText(line.text);
-            records.push({
-              Page: p,
-              Name: parsed.name,
-              Mobile: parsed.mobile,
-              ID: parsed.enrollId,
-              Address: parsed.address,
-              Full_Details: line.text,
-              _photo: singlePhoto
-            });
+        }, (err) => console.warn('Products sync fallback:', err));
+
+        // Listen to public orders
+        const ordCol = collection(db, 'artifacts', appId, 'public', 'data', 'orders');
+        onSnapshot(ordCol, (snap) => {
+          if (!snap.empty) {
+            const loaded = [];
+            snap.forEach(d => loaded.push({ id: d.id, ...d.data() }));
+            loaded.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+            state.orders = loaded;
+            if (!document.getElementById('admin-modal').classList.contains('hidden')) {
+              renderAdminContent();
+            }
           }
-        }
-      }
+        }, (err) => console.warn('Orders sync fallback:', err));
 
-      rawData = records;
-      headers = ['Page', 'Name', 'Mobile', 'ID', 'Address', 'Full_Details'];
+        // Listen to public reviews
+        const revCol = collection(db, 'artifacts', appId, 'public', 'data', 'reviews');
+        onSnapshot(revCol, (snap) => {
+          if (!snap.empty) {
+            const loaded = [];
+            snap.forEach(d => loaded.push({ id: d.id, ...d.data() }));
+            state.reviews = loaded;
+          }
+        }, (err) => console.warn('Reviews sync fallback:', err));
+
+      } catch (err) {
+        console.warn('Running in local session mode:', err.message);
+      }
     }
 
-    // ====== 8. AUTO COLUMN DETECTION (NEVER STUCK ON BLANK) ======
-    function populateColumnSelectors() {
-      const colName = document.getElementById('colName');
-      const colAddr = document.getElementById('colAddr');
-      const colMobile = document.getElementById('colMobile');
-      const colCaste = document.getElementById('colCaste');
-
-      const baseOpts = '<option value="">-- Auto Detect --</option>' +
-        headers.map(h => `<option value="${escapeHtml(h)}">${escapeHtml(h)}</option>`).join('');
-
-      colName.innerHTML = baseOpts;
-      colAddr.innerHTML = baseOpts;
-      colMobile.innerHTML = baseOpts;
-      colCaste.innerHTML = baseOpts;
-
-      const findCol = (re) => headers.find(h => re.test(h)) || '';
-
-      colName.value = findCol(/^(name|naam|member|advocate|candidate|full.?name)/i) || findCol(/name|naam|member/i) || headers[0] || '';
-      colAddr.value = findCol(/^(address|addr|pata|residence|locality|area)/i) || findCol(/address|addr|locality|area|nagar|block|colony|ward|details/i) || headers[headers.length - 1] || '';
-      colMobile.value = findCol(/mobile|phone|contact|mob|tel|whatsapp|cell/i) || '';
-      colCaste.value = findCol(/caste|jati|category|surname|community|samaj/i) || '';
+    async function persistProduct(product) {
+      if (!db || !firebaseUser) return;
+      try {
+        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', product.id), product);
+      } catch (e) { console.warn(e); }
     }
 
-    // ====== 9. CLEAN AREA & CASTE EXTRACTORS ======
-    function extractAreaToken(addrStr) {
-      if (!addrStr) return 'Unknown / Blank';
-      const clean = String(addrStr).replace(/\s+/g, ' ').trim();
-      if (!clean) return 'Unknown / Blank';
-
-      // 1. Check known localities first (high precision)
-      const lower = clean.toLowerCase();
-      for (const loc of KNOWN_LOCALITIES) {
-        if (lower.includes(loc.toLowerCase())) return loc;
-      }
-
-      // 2. Match Indian locality patterns (e.g. "M Block", "Sector 12", "Saket Nagar")
-      const pattern = /([A-Za-z0-9\-]+(?:\s+[A-Za-z]+)?\s+(?:Nagar|Colony|Vihar|Puram|Enclave|Lines|Market|Bagh|Kunj|Ganj|Puri|Road|Chowk|Phase|Sector|Ward)|[A-Z0-9]{1,3}\s+Block|Block\s+[A-Z0-9]{1,3})/i;
-      const m = clean.match(pattern);
-      if (m && m[1]) {
-        const token = m[1].trim();
-        if (token.length >= 4 && token.length <= 32) return toTitleCase(token);
-      }
-
-      // 3. Fallback: meaningful comma-separated locality chunk (skip pure numbers / pin codes)
-      const parts = clean.split(/[,|;]+/).map(s => s.trim()).filter(s => s.length >= 3 && !/^\d+$/.test(s) && !/^[6-9]\d{9}$/.test(s));
-      if (parts.length >= 2) {
-        const cand = parts[parts.length - 2].replace(/^(?:Near|Opp|Behind|R\/o|Add|Address)\s*[:.-]?\s*/i, '').trim();
-        if (cand.length >= 3) return toTitleCase(cand.slice(0, 30));
-      }
-      return 'Other / Unclassified';
+    async function persistOrder(order) {
+      if (!db || !firebaseUser) return;
+      try {
+        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'orders', order.id), order);
+      } catch (e) { console.warn(e); }
     }
 
-    function extractCasteClean(row, casteCol, nameCol) {
-      // 1. Explicit Caste column if present
-      if (casteCol && row[casteCol]) {
-        const val = String(row[casteCol]).trim();
-        if (val && !NON_CASTE_WORDS.has(val.toLowerCase())) return toTitleCase(val);
-      }
-
-      // 2. Strict dictionary match ONLY on Name field (not on Address!)
-      const nameStr = String((nameCol ? row[nameCol] : '') || row.Name || '').trim();
-      if (!nameStr) return 'Unspecified';
-
-      for (const sn of SURNAME_LIST) {
-        if (new RegExp('\\b' + sn + '\\b', 'i').test(nameStr)) {
-          return sn;
-        }
-      }
-
-      // 3. Safe last-word surname fallback (strictly blocking place names & common first names)
-      const cleanName = nameStr.replace(/\b(?:Adv\.?|Advocate|Shri|Smt\.?|Km\.?|Dr\.?|Mr\.?|Mrs\.?|Late)\b/gi, '').trim();
-      const words = cleanName.split(/[\s.,|:-]+/).map(w => w.trim()).filter(w => /^[A-Za-z]{3,16}$/.test(w));
-      if (words.length >= 2) {
-        const last = words[words.length - 1];
-        if (!NON_CASTE_WORDS.has(last.toLowerCase())) {
-          return toTitleCase(last);
-        }
-      }
-      return 'Unspecified';
+    async function persistReview(review) {
+      if (!db || !firebaseUser) return;
+      try {
+        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'reviews', review.id), review);
+      } catch (e) { console.warn(e); }
     }
 
-    function rebuildGroups() {
-      const colName = document.getElementById('colName').value;
-      const colAddr = document.getElementById('colAddr').value;
-      const colCaste = document.getElementById('colCaste').value;
-
-      const aMap = new Map();
-      const cMap = new Map();
-
-      for (let i = 0; i < rawData.length; i++) {
-        const row = rawData[i];
-        const addrVal = colAddr ? row[colAddr] : (row.Address || row.Full_Details || '');
-        const aKey = extractAreaToken(addrVal);
-        const cKey = extractCasteClean(row, colCaste, colName);
-
-        row._area = aKey;
-        row._caste = cKey;
-        row._searchAll = headers.map(h => String(row[h] ?? '')).join(' ').toLowerCase();
-
-        if (!aMap.has(aKey)) aMap.set(aKey, []);
-        aMap.get(aKey).push(i);
-
-        if (!cMap.has(cKey)) cMap.set(cKey, []);
-        cMap.get(cKey).push(i);
-      }
-
-      areaGroups = Array.from(aMap.entries()).map(([key, indices]) => ({ key, count: indices.length, indices })).sort((a, b) => b.count - a.count);
-      casteGroups = Array.from(cMap.entries()).map(([key, indices]) => ({ key, count: indices.length, indices })).sort((a, b) => b.count - a.count);
-
-      document.getElementById('statTotal').innerText = rawData.length.toLocaleString();
-      document.getElementById('statAreas').innerText = areaGroups.length.toLocaleString();
-      document.getElementById('statCastes').innerText = casteGroups.length.toLocaleString();
-      renderGroupList();
+    // ==================== UTILITIES ====================
+    function formatPrice(num) {
+      return '₹' + Number(num).toLocaleString('en-IN');
     }
 
-    // ====== 10. SIDEBAR ANALYTICS ======
-    function switchGroupTab(tab) {
-      activeGroupTab = tab;
-      document.getElementById('tabArea').className = 'px-3 py-1.5 rounded-md text-xs font-semibold transition ' + (tab === 'area' ? 'tab-active' : 'text-slate-300 hover:text-white');
-      document.getElementById('tabCaste').className = 'px-3 py-1.5 rounded-md text-xs font-semibold transition ' + (tab === 'caste' ? 'tab-active' : 'text-slate-300 hover:text-white');
-      renderGroupList();
+    function showToast(message, type = 'default') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const bg = type === 'error' ? 'bg-red-900 text-ivory' : 'bg-forest text-ivory border border-gold/40';
+      el.className = `pointer-events-auto px-5 py-3 rounded-full shadow-xl text-xs tracking-wide flex items-center gap-2.5 animate-fade-up ${bg}`;
+      el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-gold"></span><span>${message}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
     }
 
-    function renderGroupList() {
-      const list = activeGroupTab === 'area' ? areaGroups : casteGroups;
-      const activeKey = activeGroupTab === 'area' ? activeArea : activeCaste;
-      const q = document.getElementById('groupSearch').value.trim().toLowerCase();
-      const filtered = q ? list.filter(item => item.key.toLowerCase().includes(q)) : list;
-      const container = document.getElementById('groupListContainer');
-
-      if (filtered.length === 0) {
-        container.innerHTML = '<div class="text-xs text-slate-500 text-center py-10">Koi group match nahi hua.</div>';
-        return;
-      }
-
-      const maxCount = list[0] ? list[0].count : 1;
-      container.innerHTML = filtered.map(item => {
-        const isActive = item.key === activeKey;
-        const pct = ((item.count / Math.max(1, rawData.length)) * 100).toFixed(1);
-        const barW = Math.max(4, Math.round((item.count / maxCount) * 100));
-        const barColor = activeGroupTab === 'area' ? 'bg-sky-500' : 'bg-amber-500';
-        const activeCls = isActive ? 'bg-sky-500/20 border-sky-400' : 'bg-slate-900/60 border-slate-700/70';
+    // ==================== RENDER FUNCTIONS ====================
+    function renderCategoryFilters() {
+      const container = document.getElementById('category-filters');
+      const cats = ['ALL', ...state.products.map(p => p.category)];
+      container.innerHTML = cats.map(cat => {
+        const active = state.filters.category === cat;
         return `
-          <button onclick="selectGroup('${escapeJs(item.key)}')" class="w-full text-left p-2.5 rounded-xl border card-hover ${activeCls}">
-            <div class="flex justify-between items-center text-xs font-semibold">
-              <span class="text-white truncate pr-2">${escapeHtml(item.key)}</span>
-              <span class="${activeGroupTab === 'area' ? 'text-sky-400' : 'text-amber-400'} whitespace-nowrap">${item.count.toLocaleString()} <span class="text-slate-400 font-normal">(${pct}%)</span></span>
-            </div>
-            <div class="w-full bg-slate-800 h-1.5 rounded-full mt-1.5 overflow-hidden">
-              <div class="${barColor} h-1.5 rounded-full" style="width:${barW}%"></div>
-            </div>
+          <button onclick="setCategoryFilter('${cat.replace(/'/g, "\\'")}')"
+            class="whitespace-nowrap px-4 py-2 rounded-full text-xs tracking-wider transition-all border ${
+              active
+                ? 'bg-forest text-ivory border-forest font-medium'
+                : 'bg-ivory text-charcoal/75 border-beige hover:border-forest hover:text-forest'
+            }">
+            ${cat === 'ALL' ? 'All 7 Categories' : cat}
           </button>
         `;
       }).join('');
     }
 
-    function selectGroup(key) {
-      if (activeGroupTab === 'area') {
-        activeArea = activeArea === key ? '' : key;
+    function getFilteredProducts() {
+      let list = [...state.products];
+      if (state.filters.category !== 'ALL') {
+        list = list.filter(p => p.category === state.filters.category);
+      }
+      if (state.filters.aroma !== 'ALL') {
+        list = list.filter(p => (p.fragrances || []).includes(state.filters.aroma));
+      }
+      if (state.filters.search.trim()) {
+        const q = state.filters.search.toLowerCase();
+        list = list.filter(p =>
+          p.name.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q) ||
+          (p.fragrances || []).some(f => f.toLowerCase().includes(q))
+        );
+      }
+      if (state.filters.sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      if (state.filters.sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+      return list;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const filtered = getFilteredProducts();
+
+      // Active filter bar
+      const filterBar = document.getElementById('active-filter-bar');
+      const hasFilters = state.filters.category !== 'ALL' || state.filters.aroma !== 'ALL' || state.filters.search.trim() !== '';
+      if (hasFilters) {
+        filterBar.classList.remove('hidden');
+        document.getElementById('active-filter-text').textContent =
+          `Showing ${filtered.length} of ${state.products.length} creations` +
+          (state.filters.aroma !== 'ALL' ? ` · Aroma: ${state.filters.aroma}` : '') +
+          (state.filters.search ? ` · Search: "${state.filters.search}"` : '');
       } else {
-        activeCaste = activeCaste === key ? '' : key;
+        filterBar.classList.add('hidden');
       }
-      renderGroupList();
-      applyFilters();
-    }
 
-    function clearSidebarFilters() {
-      activeArea = '';
-      activeCaste = '';
-      renderGroupList();
-      applyFilters();
-    }
-
-    // ====== 11. SMART NON-CLASHING SEARCH + FILTER CHIPS ======
-    function onSearchInput(sourceField) {
-      // Prevent old sidebar clicks from silently hiding results when user types a new search
-      if (sourceField === 'address' && activeArea) {
-        activeArea = '';
-        renderGroupList();
-      }
-      if (sourceField === 'caste' && activeCaste) {
-        activeCaste = '';
-        renderGroupList();
-      }
-      clearTimeout(searchTimer);
-      searchTimer = setTimeout(applyFilters, 120);
-    }
-
-    function removeChip(type) {
-      if (type === 'area') { activeArea = ''; renderGroupList(); }
-      else if (type === 'caste') { activeCaste = ''; renderGroupList(); }
-      else if (type === 'qName') document.getElementById('qName').value = '';
-      else if (type === 'qCaste') document.getElementById('qCaste').value = '';
-      else if (type === 'qAddress') document.getElementById('qAddress').value = '';
-      else if (type === 'qContact') document.getElementById('qContact').value = '';
-      else if (type === 'qAny') document.getElementById('qAny').value = '';
-      applyFilters();
-    }
-
-    function renderActiveChips(chips) {
-      const bar = document.getElementById('activeChipsBar');
-      const wrap = document.getElementById('activeChipsWrap');
-      if (chips.length === 0) {
-        bar.classList.add('hidden');
-        bar.classList.remove('flex');
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-16 bg-champagne/25 rounded-3xl border border-beige/50">
+            <p class="font-serif text-2xl text-forest mb-2">No creations match your current selection.</p>
+            <button onclick="resetFilters()" class="mt-3 px-6 py-2.5 rounded-full bg-forest text-ivory text-xs uppercase tracking-editorial">View All 7 Categories</button>
+          </div>
+        `;
         return;
       }
-      bar.classList.remove('hidden');
-      bar.classList.add('flex');
-      wrap.innerHTML = chips.map(c => `
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/40">
-          ${escapeHtml(c.label)}
-          <button onclick="removeChip('${c.type}')" class="hover:text-white font-bold ml-0.5" title="Remove filter">✕</button>
-        </span>
-      `).join('');
-    }
 
-    function applyFilters() {
-      const qName = document.getElementById('qName').value.trim().toLowerCase();
-      const qCaste = document.getElementById('qCaste').value.trim().toLowerCase();
-      const qAddr = document.getElementById('qAddress').value.trim().toLowerCase();
-      const qContact = document.getElementById('qContact').value.trim().toLowerCase();
-      const qAny = document.getElementById('qAny').value.trim().toLowerCase();
-
-      const colName = document.getElementById('colName').value;
-      const colAddr = document.getElementById('colAddr').value;
-      const colMobile = document.getElementById('colMobile').value;
-      const colCaste = document.getElementById('colCaste').value;
-
-      filteredData = rawData.filter(row => {
-        if (activeArea && row._area !== activeArea) return false;
-        if (activeCaste && row._caste !== activeCaste) return false;
-
-        const allText = row._searchAll || '';
-        const nameText = (colName ? String(row[colName] ?? '') : allText).toLowerCase();
-        const addrText = ((colAddr ? String(row[colAddr] ?? '') : '') + ' ' + (row._area || '')).toLowerCase();
-        const mobText = (colMobile ? String(row[colMobile] ?? '') : allText).toLowerCase();
-        const casteText = ((colCaste ? String(row[colCaste] ?? '') : '') + ' ' + (row._caste || '') + ' ' + nameText).toLowerCase();
-
-        if (qName && !nameText.includes(qName) && !allText.includes(qName)) return false;
-        if (qCaste && !casteText.includes(qCaste)) return false;
-        if (qAddr && !addrText.includes(qAddr) && !allText.includes(qAddr)) return false;
-        if (qContact && !mobText.includes(qContact) && !allText.includes(qContact)) return false;
-        if (qAny && !allText.includes(qAny)) return false;
-        return true;
-      });
-
-      const chips = [];
-      if (activeArea) chips.push({ type: 'area', label: 'Area: ' + activeArea });
-      if (activeCaste) chips.push({ type: 'caste', label: 'Caste: ' + activeCaste });
-      if (qName) chips.push({ type: 'qName', label: 'Name: ' + qName });
-      if (qCaste) chips.push({ type: 'qCaste', label: 'Caste: ' + qCaste });
-      if (qAddr) chips.push({ type: 'qAddress', label: 'Address: ' + qAddr });
-      if (qContact) chips.push({ type: 'qContact', label: 'Mobile/ID: ' + qContact });
-      if (qAny) chips.push({ type: 'qAny', label: 'Search: ' + qAny });
-      renderActiveChips(chips);
-
-      currentPage = 1;
-      document.getElementById('statShown').innerText = filteredData.length.toLocaleString();
-      document.getElementById('resultsTitle').innerText = chips.length ? chips.map(c => c.label).join(' • ') : 'All Records';
-      document.getElementById('resultsSub').innerText = `Showing ${filteredData.length.toLocaleString()} matching records`;
-
-      renderResults();
-    }
-
-    function resetAllFilters() {
-      ['qName', 'qCaste', 'qAddress', 'qContact', 'qAny', 'groupSearch'].forEach(id => document.getElementById(id).value = '');
-      activeArea = '';
-      activeCaste = '';
-      renderGroupList();
-      applyFilters();
-    }
-
-    // ====== 12. RENDER CARDS & TABLE ======
-    function setViewMode(mode) {
-      viewMode = mode;
-      document.getElementById('cardsContainer').classList.toggle('hidden', mode !== 'cards');
-      document.getElementById('tableContainer').classList.toggle('hidden', mode !== 'table');
-      document.getElementById('btnViewCards').className = 'px-2.5 py-1 rounded-md text-xs font-semibold border ' + (mode === 'cards' ? 'border-sky-400 bg-sky-600 text-white' : 'border-slate-600 bg-slate-800 text-slate-300');
-      document.getElementById('btnViewTable').className = 'px-2.5 py-1 rounded-md text-xs font-semibold border ' + (mode === 'table' ? 'border-sky-400 bg-sky-600 text-white' : 'border-slate-600 bg-slate-800 text-slate-300');
-      renderResults();
-    }
-
-    function renderResults() {
-      const totalPages = Math.max(1, Math.ceil(filteredData.length / PAGE_SIZE));
-      document.getElementById('pageInfo').innerText = `Page ${currentPage} / ${totalPages}`;
-      const start = (currentPage - 1) * PAGE_SIZE;
-      const slice = filteredData.slice(start, start + PAGE_SIZE);
-
-      if (viewMode === 'cards') {
-        const container = document.getElementById('cardsContainer');
-        if (slice.length === 0) {
-          container.innerHTML = '<div class="col-span-full text-center text-slate-500 text-xs py-16">Koi matching record nahi mila. Upar active filter chips check karein ya Reset All dabayein.</div>';
-          return;
-        }
-        const colName = document.getElementById('colName').value;
-        const colAddr = document.getElementById('colAddr').value;
-        const colMob = document.getElementById('colMobile').value;
-
-        container.innerHTML = slice.map((row, idx) => {
-          const title = String((colName && row[colName]) ? row[colName] : (row.Name || `Record #${start + idx + 1}`));
-          const addr = String((colAddr && row[colAddr]) ? row[colAddr] : (row._area || ''));
-          const mob = String((colMob && row[colMob]) ? row[colMob] : (row.Mobile || ''));
-          const avatarHtml = row._photo
-            ? `<img src="${row._photo}" alt="photo" class="w-16 h-16 rounded-xl object-cover border border-slate-600 shrink-0 shadow" />`
-            : `<div class="w-16 h-16 rounded-xl bg-gradient-to-br from-sky-600/30 to-indigo-600/30 border border-sky-500/30 flex items-center justify-center text-lg font-extrabold text-sky-300 shrink-0">${escapeHtml(getInitials(title))}</div>`;
-          const globalIdx = start + idx;
-          return `
-            <div onclick="openModal(${globalIdx})" class="cursor-pointer bg-slate-900/75 border border-slate-700/70 rounded-xl p-3 flex gap-3 card-hover">
-              ${avatarHtml}
-              <div class="min-w-0 flex-1">
-                <div class="font-bold text-sm text-white truncate">${escapeHtml(title)}</div>
-                <div class="flex flex-wrap gap-1 mt-1">
-                  <span class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">${escapeHtml(row._caste || 'Unspecified')}</span>
-                  <span class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">${escapeHtml(row._area || 'Unknown')}</span>
-                  ${mob ? `<span class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">📞 ${escapeHtml(mob)}</span>` : ''}
-                </div>
-                <p class="text-[11px] text-slate-400 mt-1.5 line-clamp-2">${escapeHtml(addr)}</p>
+      grid.innerHTML = filtered.map(p => {
+        const isWishlisted = state.wishlist.includes(p.id);
+        return `
+          <article class="group bg-ivory rounded-3xl border border-beige/60 overflow-hidden hover:shadow-xl transition-all duration-500 flex flex-col">
+            <div class="relative aspect-[4/5] bg-champagne/40 overflow-hidden cursor-pointer" onclick="openProductModal('${p.id}')">
+              <img
+                src="${p.image}"
+                onerror="this.src='https://placehold.co/800x1000/EDE4D3/1B332A?text=${encodeURIComponent(p.category)}'"
+                alt="${p.name}"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+              <div class="absolute top-4 left-4">
+                <span class="px-3 py-1 rounded-full bg-ivory/90 backdrop-blur text-[10px] uppercase tracking-wider text-forest font-medium border border-beige/50">
+                  ${p.category}
+                </span>
               </div>
+              <button
+                onclick="event.stopPropagation(); toggleWishlist('${p.id}')"
+                aria-label="Save to Wishlist"
+                class="absolute top-4 right-4 w-9 h-9 rounded-full bg-ivory/90 backdrop-blur flex items-center justify-center border border-beige/50 hover:scale-105 transition-transform"
+              >
+                <i data-lucide="heart" class="w-4 h-4 ${isWishlisted ? 'fill-gold text-gold' : 'text-charcoal/70'}"></i>
+              </button>
+              ${p.stock <= 5 ? `<span class="absolute bottom-4 left-4 px-3 py-1 rounded-full bg-midnight/85 text-champagne text-[10px] uppercase tracking-wider">Limited Stock</span>` : ''}
             </div>
-          `;
-        }).join('');
-      } else {
-        const thead = document.getElementById('tableHead');
-        const tbody = document.getElementById('tableBody');
-        thead.innerHTML = '<tr><th class="p-2 border-b border-slate-700">#</th><th class="p-2 border-b border-slate-700">Photo</th>' +
-          headers.map(h => `<th class="p-2 border-b border-slate-700 whitespace-nowrap">${escapeHtml(h)}</th>`).join('') + '</tr>';
-        if (slice.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="${headers.length + 2}" class="p-8 text-center text-slate-500">Koi matching record nahi mila.</td></tr>`;
-          return;
-        }
-        tbody.innerHTML = slice.map((row, idx) => {
-          const pCell = row._photo ? `<img src="${row._photo}" class="w-9 h-9 rounded object-cover" />` : '—';
-          return `<tr onclick="openModal(${start + idx})" class="cursor-pointer hover:bg-slate-800/70 transition"><td class="p-2 text-slate-500">${start + idx + 1}</td><td class="p-2">${pCell}</td>` +
-            headers.map(h => `<td class="p-2 max-w-xs truncate" title="${escapeHtml(String(row[h] ?? ''))}">${escapeHtml(String(row[h] ?? ''))}</td>`).join('') + '</tr>';
-        }).join('');
-      }
-    }
 
-    // ====== 13. FULL DETAIL MODAL ======
-    function openModal(filteredIdx) {
-      const row = filteredData[filteredIdx];
-      if (!row) return;
-      currentModalRow = row;
-      const colName = document.getElementById('colName').value;
-      const title = String((colName && row[colName]) ? row[colName] : (row.Name || 'Member Details'));
-      document.getElementById('modalTitle').innerText = title;
-      document.getElementById('modalSub').innerText = `Area: ${row._area || 'Unknown'}  •  Caste/Surname: ${row._caste || 'Unspecified'}`;
-      document.getElementById('modalPhotoWrap').innerHTML = row._photo
-        ? `<img src="${row._photo}" class="w-full h-full object-cover" />`
-        : `<span class="text-3xl font-extrabold text-sky-300">${escapeHtml(getInitials(title))}</span>`;
+            <div class="p-6 flex-1 flex flex-col">
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <h3 onclick="openProductModal('${p.id}')" class="font-serif text-2xl text-forest leading-snug cursor-pointer group-hover:text-gold transition-colors">
+                  ${p.name}
+                </h3>
+              </div>
+              <p class="text-xs text-charcoal/65 line-clamp-2 mb-4 leading-relaxed">${p.subtitle}</p>
 
-      document.getElementById('modalBody').innerHTML = headers.map(h => `
-        <div class="bg-slate-900/80 border border-slate-700/70 rounded-lg p-2.5">
-          <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">${escapeHtml(h)}</div>
-          <div class="text-xs text-white mt-0.5 break-words">${escapeHtml(String(row[h] ?? '—'))}</div>
-        </div>
-      `).join('');
-
-      document.getElementById('detailModal').classList.remove('hidden');
-      document.getElementById('detailModal').classList.add('flex');
-    }
-
-    function closeModal() {
-      document.getElementById('detailModal').classList.add('hidden');
-      document.getElementById('detailModal').classList.remove('flex');
-    }
-
-    function copyModalDetails() {
-      if (!currentModalRow) return;
-      const text = headers.map(h => `${h}: ${currentModalRow[h] ?? ''}`).join('\n');
-      navigator.clipboard.writeText(text).then(() => alert('Details copied to clipboard!'));
-    }
-
-    function downloadSingleCardPDF() {
-      if (!currentModalRow) return;
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF();
-      const colName = document.getElementById('colName').value;
-      const title = String((colName && currentModalRow[colName]) ? currentModalRow[colName] : (currentModalRow.Name || 'Member Profile'));
-      doc.setFontSize(16);
-      doc.text(title, 14, 18);
-      doc.setFontSize(10);
-      doc.text(`Area: ${currentModalRow._area || 'Unknown'} | Caste/Surname: ${currentModalRow._caste || 'Unspecified'}`, 14, 25);
-
-      let startY = 32;
-      if (currentModalRow._photo) {
-        try {
-          doc.addImage(currentModalRow._photo, 'JPEG', 155, 12, 38, 38);
-          startY = 55;
-        } catch (_) {}
-      }
-
-      const body = headers.map(h => [h, String(currentModalRow[h] ?? '—')]);
-      doc.autoTable({
-        head: [['Field', 'Details']],
-        body,
-        startY,
-        styles: { fontSize: 9, cellPadding: 3 },
-        headStyles: { fillColor: [15, 23, 42] }
-      });
-      doc.save(title.replace(/[^A-Za-z0-9]+/g, '_').slice(0, 30) + '_Card.pdf');
-    }
-
-    function prevPage() { if (currentPage > 1) { currentPage--; renderResults(); } }
-    function nextPage() {
-      const totalPages = Math.max(1, Math.ceil(filteredData.length / PAGE_SIZE));
-      if (currentPage < totalPages) { currentPage++; renderResults(); }
-    }
-
-    // ====== 14. PDF EXPORTS ======
-    function downloadFilteredPDF() {
-      if (filteredData.length === 0) return;
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF({ orientation: headers.length > 3 ? 'landscape' : 'portrait' });
-      doc.setFontSize(14);
-      doc.text(document.getElementById('resultsTitle').innerText.slice(0, 95), 14, 15);
-      doc.setFontSize(9);
-      doc.text(`Total Records: ${filteredData.length} | Generated: ${new Date().toLocaleString()}`, 14, 21);
-
-      const exportCols = headers.filter(h => h !== 'Full_Details');
-      const finalCols = exportCols.length > 0 ? exportCols : headers;
-      const body = filteredData.map((row, i) => [i + 1, ...finalCols.map(h => String(row[h] ?? ''))]);
-
-      doc.autoTable({
-        head: [['#', ...finalCols]],
-        body,
-        startY: 26,
-        styles: { fontSize: 7.5, cellPadding: 2 },
-        headStyles: { fillColor: [15, 23, 42] }
-      });
-      doc.save('Filtered_Records_v11.pdf');
-    }
-
-    function downloadGroupSummaryPDF() {
-      const list = activeGroupTab === 'area' ? areaGroups : casteGroups;
-      if (list.length === 0) return;
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF();
-      const label = activeGroupTab === 'area' ? 'Area-Wise' : 'Caste_Surname-Wise';
-      doc.setFontSize(15);
-      doc.text(`${label.replace('_', '/')} Summary Report`, 14, 16);
-      doc.setFontSize(9);
-      doc.text(`Total Records: ${rawData.length} | Total Groups: ${list.length} | Generated: ${new Date().toLocaleString()}`, 14, 22);
-
-      const body = list.map((item, i) => [i + 1, item.key, item.count, ((item.count / Math.max(1, rawData.length)) * 100).toFixed(1) + '%']);
-      doc.autoTable({
-        head: [['#', label.replace('_', '/') + ' Name', 'Total Count', 'Percentage']],
-        body,
-        startY: 28,
-        styles: { fontSize: 9, cellPadding: 3 },
-        headStyles: { fillColor: [2, 132, 199] }
-      });
-      doc.save(`${label}_Summary_v11.pdf`);
-    }
-
-    // ====== 15. SAFE ESCAPERS ======
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
-    }
-    function escapeJs(str) {
-      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-    }
-  </script>
-</body>
-</html>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                ${(p.fragrances || []).slice(0, 3).map(f => `<span class="
