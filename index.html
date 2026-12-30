@@ -1,307 +1,580 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ADV. HIMANSHU YADAV | BROADCAST COMMAND v9.0</title>
-    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
-    <style>
-        :root { --bg:#030712; --card:#0b1329; --blue:#38bdf8; --green:#10b981; --wa:#22c55e; --amber:#f59e0b; --text:#f3f4f6; --muted:#94a3b8; --border:#1e293b; }
-        *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif;}
-        body{background:var(--bg);color:var(--text);padding:14px;min-height:100vh;}
-        #login-screen{max-width:440px;margin:90px auto;background:var(--card);padding:34px 28px;border-radius:18px;border:1px solid #1e3a8a;text-align:center;}
-        #login-screen h2{color:var(--blue);font-size:22px;font-weight:800;margin-bottom:6px;}
-        .field{width:100%;padding:10px 12px;background:var(--bg);border:1px solid var(--border);border-radius:9px;color:#fff;font-size:13px;outline:none;}
-        .field:focus{border-color:var(--blue);}
-        .btn{background:#1e293b;color:#fff;border:none;padding:9px 13px;border-radius:8px;cursor:pointer;font-weight:700;font-size:12px;}
-        .btn.blue{background:#0284c7;} .btn.green{background:#16a34a;} .btn.amber{background:#d97706;} .btn.red{background:#dc2626;}
-        #main-panel{display:none;max-width:1820px;margin:0 auto;}
-        .header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:14px;}
-        .header h1{color:var(--blue);font-size:20px;font-weight:800;}
-        .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px;}
-        .kpi{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;}
-        .kpi small{color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:700;}
-        .kpi strong{display:block;font-size:22px;margin-top:4px;font-family:monospace;}
-        .grid{display:grid;grid-template-columns:1fr 410px;gap:16px;align-items:start;}
-        @media(max-width:1200px){.grid{grid-template-columns:1fr;}}
-        .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:14px;}
-        .upload{border:2px dashed #3b82f6;text-align:center;padding:18px;}
-        .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;}
-        .area-strip{display:flex;flex-wrap:wrap;gap:7px;max-height:135px;overflow-y:auto;margin-top:10px;}
-        .area-chip{background:#060b19;border:1px solid var(--border);color:#e2e8f0;padding:6px 10px;border-radius:999px;font-size:12px;cursor:pointer;display:flex;gap:6px;align-items:center;}
-        .area-chip.active{border-color:var(--blue);background:rgba(56,189,248,.16);color:#fff;}
-        .area-chip b{color:var(--blue);font-family:monospace;}
-        .tbl-wrap{max-height:520px;overflow:auto;border:1px solid var(--border);border-radius:10px;}
-        table{width:100%;border-collapse:collapse;}
-        th,td{padding:9px 11px;border-bottom:1px solid var(--border);font-size:13px;text-align:left;vertical-align:top;}
-        th{position:sticky;top:0;background:#060b19;color:var(--blue);font-size:11px;text-transform:uppercase;}
-        .badge{padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;}
-        .b-pend{background:rgba(245,158,11,.16);color:#fbbf24;} .b-sent{background:rgba(16,185,129,.18);color:#34d399;}
-        .side{background:#070f21;border:2px solid var(--wa);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;height:780px;position:sticky;top:14px;}
-        .side-h{background:#15803d;padding:13px;color:#fff;}
-        .pool{flex:1;overflow-y:auto;padding:9px;display:flex;flex-direction:column;gap:6px;background:#040814;}
-        .c-card{background:var(--card);border:1px solid var(--border);padding:9px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;}
-        .side-f{padding:12px;background:var(--card);border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px;}
-        textarea{width:100%;height:78px;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:#fff;padding:8px;resize:none;font-size:12px;}
-        .progress{height:6px;background:#060b19;border-radius:999px;overflow:hidden;margin-top:8px;}
-        .progress>div{height:100%;width:0;background:var(--green);transition:width .2s;}
-        #toast{position:fixed;top:18px;right:18px;padding:11px 18px;background:var(--green);color:#fff;font-weight:700;border-radius:10px;display:none;z-index:9999;}
-        @media print{body{background:#fff;color:#000;} .side,.upload,.header button,.filters,.area-strip,.tbl-controls{display:none!important;} .card,.tbl-wrap{border:none;max-height:none;overflow:visible;} th{background:#eee;color:#000;position:static;}}
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AreaData Pro v9.0 — Ultra-Fast Smart Data & Area Extractor</title>
+  <!-- Tailwind CSS for modern UI -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- SheetJS for Excel/CSV -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <!-- PDF.js for PDF text extraction -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <!-- jsPDF & AutoTable for PDF Download -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #0f172a; color: #f8fafc; }
+    .glass { background: rgba(30, 41, 59, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(148, 163, 184, 0.15); }
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
+    .area-badge:hover { transform: translateY(-1px); border-color: #38bdf8; }
+  </style>
 </head>
-<body>
-<div id="toast">Ready</div>
+<body class="min-h-screen p-4 md:p-6">
 
-<div id="login-screen">
-    <h2>Secure Broadcast Portal</h2>
-    <p style="color:var(--muted);font-size:12px;margin-bottom:20px;">ADV. HIMANSHU YADAV | v9.0 AREA INTELLIGENCE</p>
-    <div style="margin-bottom:14px;text-align:left;">
-        <label style="font-size:11px;color:var(--blue);font-weight:700;">Username</label>
-        <input id="username" class="field" placeholder="Enter Username">
-    </div>
-    <div style="margin-bottom:18px;text-align:left;">
-        <label style="font-size:11px;color:var(--blue);font-weight:700;">Password</label>
-        <input id="password" type="password" class="field" placeholder="Enter Password">
-    </div>
-    <button class="btn blue" style="width:100%;padding:12px;" onclick="validateLogin()">Authorize System Access</button>
-    <div id="login-error" style="color:#f43f5e;font-size:12px;margin-top:10px;display:none;">Access Denied.</div>
-</div>
+  <!-- Login Gate Overlay -->
+  <div id="loginGate" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/95 backdrop-blur-md p-4">
+    <div class="w-full max-w-md glass rounded-2xl p-6 md:p-8 shadow-2xl border border-slate-700/80">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="px-2.5 py-1 text-xs font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 rounded-full">SECURE ACCESS</span>
+        <span class="text-xs text-slate-400">Himanshu Yadav</span>
+      </div>
+      <h2 class="text-2xl font-bold text-white">Dashboard Login</h2>
+      <p class="text-xs text-slate-400 mt-1">Aage badhne ke liye apni User ID aur Password dalein.</p>
 
-<div id="main-panel">
-    <div class="header">
-        <h1>ADV. HIMANSHU YADAV | Broadcast Command v9.0</h1>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn blue" onclick="window.print()">Print / Hindi PDF</button>
-            <button class="btn red" onclick="downloadASCIIPDF()">PDF Report</button>
-            <button class="btn" onclick="clearDB()">Reset DB</button>
-            <button class="btn red" onclick="logout()">Disconnect</button>
-        </div>
-    </div>
-
-    <div class="kpis">
-        <div class="kpi"><small>Total Records</small><strong id="k-total" style="color:var(--blue)">0</strong></div>
-        <div class="kpi"><small>Detected Areas</small><strong id="k-areas" style="color:var(--amber)">0</strong></div>
-        <div class="kpi"><small>Sent / Tracked</small><strong id="k-sent" style="color:var(--green)">0</strong></div>
-        <div class="kpi"><small>Pending</small><strong id="k-pend">0</strong></div>
-    </div>
-
-    <div class="grid">
+      <form onsubmit="handleLogin(event)" class="mt-6 space-y-4">
         <div>
-            <div class="card upload">
-                <h3 style="color:var(--blue);margin-bottom:4px;">Upload Data (.csv streaming / .xlsx / .pdf)</h3>
-                <p style="color:var(--muted);font-size:12px;margin-bottom:10px;">CSV chunked IndexedDB में सेव होता है; Area/Block अपने-आप गिने जाते हैं।</p>
-                <input type="file" id="file-input" accept=".csv,.xlsx,.xls,.pdf" onchange="handleFile(event)">
-                <div class="progress"><div id="prog"></div></div>
-                <div id="status-txt" style="margin-top:8px;font-size:12px;color:var(--green);font-weight:700;"></div>
-            </div>
-
-            <div class="card">
-                <div class="filters">
-                    <div><small style="color:var(--muted)">Any Detail Search</small><input id="q-any" class="field" placeholder="Name, Father, Mobile, Area" oninput="runQuery()"></div>
-                    <div><small style="color:var(--muted)">Address / Block</small><input id="q-addr" class="field" placeholder="Kidwai, Yashoda, M-Block" oninput="runQuery()"></div>
-                    <div><small style="color:var(--muted)">Status</small>
-                        <select id="q-status" class="field" onchange="runQuery()">
-                            <option value="ALL">All</option><option value="PENDING">Pending</option><option value="SENT">Sent</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="area-strip" id="area-strip"></div>
-            </div>
-
-            <div class="card">
-                <div class="tbl-controls" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
-                    <span id="tbl-meta" style="font-size:12px;color:var(--muted);font-weight:700;">0 records</span>
-                    <div style="display:flex;gap:6px;align-items:center;">
-                        <button class="btn" onclick="page(-1)">◀</button>
-                        <span id="pg-lbl" style="font-size:12px;color:var(--blue);font-weight:700;">1 / 1</span>
-                        <button class="btn" onclick="page(1)">▶</button>
-                        <button class="btn amber" onclick="exportFilteredCSV()">Export CSV</button>
-                        <button class="btn blue" onclick="exportVCF()">Export VCF</button>
-                    </div>
-                </div>
-                <div class="tbl-wrap">
-                    <table>
-                        <thead><tr><th>Name</th><th>Father/Spouse</th><th>Age</th><th>Area</th><th>Address</th><th>Mobile</th><th>Status</th></tr></thead>
-                        <tbody id="tbody"></tbody>
-                    </table>
-                </div>
-            </div>
+          <label class="block text-xs text-slate-300 mb-1.5">User ID</label>
+          <input type="text" id="loginUserId" required autocomplete="username" placeholder="User ID dalein"
+            class="w-full px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-700 focus:border-sky-400 focus:outline-none text-sm text-white" />
         </div>
-
-        <div class="side">
-            <div class="side-h">
-                <strong style="font-size:13px;">Pending-First Dispatcher</strong>
-                <div id="next-lbl" style="font-size:11px;margin-top:3px;">Next: None</div>
-            </div>
-            <div class="pool" id="pool"></div>
-            <div class="side-f">
-                <textarea id="msg">नमस्ते [Name] जी, क्षेत्र [Area] से जुड़े रहने के लिए धन्यवाद। - हिमांशु यादव</textarea>
-                <button class="btn green" onclick="openNextWA()">▶ Next Pending WhatsApp</button>
-            </div>
+        <div>
+          <label class="block text-xs text-slate-300 mb-1.5">Password</label>
+          <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Password dalein"
+            class="w-full px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-700 focus:border-sky-400 focus:outline-none text-sm text-white" />
         </div>
+        <p id="loginError" class="text-xs text-rose-400 hidden">Galat User ID ya Password! Kripya sahi details dalein.</p>
+        <button type="submit"
+          class="w-full py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold transition">
+          Login Karein
+        </button>
+      </form>
     </div>
-</div>
+  </div>
 
-<script>
-if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.worker.min.js';
 
-const DB_NAME = 'BroadcastV9DB', STORE = 'records', LOG_KEY = 'BV9_LOG';
-let db, ALL = [], VIEW = [], AREA_COUNTS = new Map(), SELECTED_AREA = '', PAGE = 1, PER_PAGE = 50;
-const KNOWN_AREAS = ['Kidwai Nagar','Yashoda Nagar','Gumti','Govind Nagar','Kakadeo','Barra','Swaroop Nagar','Arya Nagar','Shastri Nagar','Saket Nagar','Civil Lines','Jajmau','Kalyanpur','Panki','Ratan Lal Nagar','Birhana Road','M-Block','Block'];
+  <!-- Header -->
+  <header class="max-w-7xl mx-auto mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <div>
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 text-xs font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 rounded-full">v9.0 PRO</span>
+        <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-white">AreaData Command</h1>
+      </div>
+      <p class="text-sm text-slate-400 mt-1">Auto Area-Wise Analytics • Deep Universal Search • Instant PDF Export (100% Local & Private)</p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <button onclick="downloadFilteredPDF()" id="btnPdf" disabled class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-semibold transition flex items-center gap-2">
+        <span>📄</span> Download Filtered PDF
+      </button>
+      <button onclick="logoutDashboard()" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-sm font-medium transition">
+        Logout
+      </button>
+      <button onclick="downloadAreaSummaryPDF()" id="btnAreaPdf" disabled class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-semibold transition flex items-center gap-2">
+        <span>📊</span> Download Area Summary PDF
+      </button>
+    </div>
+  </header>
 
-function toast(msg, err=false){ const t=document.getElementById('toast'); t.textContent=msg; t.style.background=err?'#e11d48':'#10b981'; t.style.display='block'; setTimeout(()=>t.style.display='none',3000); }
-function validateLogin(){
-    const u=document.getElementById('username').value.trim(), p=document.getElementById('password').value.trim();
-    if(u==='adv@himanshu9810' && p==='adv@himanshu14791'){
-        document.getElementById('login-screen').style.display='none';
-        document.getElementById('main-panel').style.display='block';
-        toast('Login Successful');
-    } else document.getElementById('login-error').style.display='block';
-}
-function logout(){ document.getElementById('main-panel').style.display='none'; document.getElementById('login-screen').style.display='block'; }
+  <main class="max-w-7xl mx-auto space-y-6">
 
-function openDB(){
-    return new Promise((res,rej)=>{
-        const req = indexedDB.open(DB_NAME, 1);
-        req.onupgradeneeded = e => e.target.result.createObjectStore(STORE, { keyPath:'id', autoIncrement:true });
-        req.onsuccess = e => { db = e.target.result; res(db); };
-        req.onerror = rej;
-    });
-}
-function loadLog(){ try{return JSON.parse(localStorage.getItem(LOG_KEY)||'{}');}catch{return {};} }
-function saveLog(l){ localStorage.setItem(LOG_KEY, JSON.stringify(l)); }
-function cleanMob(r){ let d=String(r||'').replace(/\D/g,''); if(d.length>10&&(d.startsWith('91')||d.startsWith('0'))) d=d.slice(-10); return (d.length===10&&/^[6-9]/.test(d))?d:''; }
-function detectArea(addr){
-    const s=String(addr||'').trim(); if(!s) return 'Unknown';
-    const low=s.toLowerCase();
-    for(const k of KNOWN_AREAS){ if(low.includes(k.toLowerCase())) return k; }
-    return s.split(/[,|-]/).map(x=>x.trim()).filter(Boolean).slice(-1)[0].slice(0,28) || 'General';
-}
-function setProg(p){ document.getElementById('prog').style.width = Math.min(100,Math.max(0,p))+'%'; }
+    <!-- Upload & Status Bar -->
+    <section class="glass rounded-2xl p-5 shadow-xl">
+      <div class="flex flex-col lg:flex-row gap-4 items-center justify-between">
+        <label for="fileInput" class="w-full lg:w-auto flex-1 cursor-pointer border-2 border-dashed border-slate-600 hover:border-sky-400 rounded-xl p-5 transition flex items-center justify-center gap-4 bg-slate-900/50">
+          <div class="text-3xl">⚡</div>
+          <div>
+            <p class="font-semibold text-white">Excel (.xlsx, .xls, .csv) ya PDF File Upload Karein</p>
+            <p class="text-xs text-slate-400 mt-0.5">Browser mein direct fast processing • Upload hote hi auto area-wise list ban jayegi</p>
+          </div>
+          <input type="file" id="fileInput" accept=".xlsx,.xls,.csv,.pdf" class="hidden" onchange="handleFileUpload(event)" />
+        </label>
 
-async function handleFile(e){
-    const f=e.target.files[0]; if(!f) return;
-    setProg(5); document.getElementById('status-txt').textContent=`Processing ${f.name}...`;
-    if(f.name.toLowerCase().endsWith('.csv') && f.size > 15*1024*1024) await streamLargeCSV(f);
-    else if(f.name.toLowerCase().endsWith('.pdf')) await parsePDF(f);
-    else {
-        const buf=await f.arrayBuffer(), wb=XLSX.read(new Uint8Array(buf),{type:'array'}), rows=[];
-        wb.SheetNames.forEach(sn=>XLSX.utils.sheet_to_json(wb.Sheets[sn],{defval:''}).forEach(r=>rows.push(normalizeRow(r))));
-        await storeRows(rows);
+        <div class="w-full lg:w-80 space-y-2">
+          <div class="flex justify-between text-xs text-slate-400">
+            <span id="statusText">Ready for file upload...</span>
+            <span id="progressPct">0%</span>
+          </div>
+          <div class="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
+            <div id="progressBar" class="bg-sky-500 h-2.5 transition-all duration-200" style="width: 0%"></div>
+          </div>
+          <div class="flex justify-between text-xs text-slate-300 pt-1">
+            <span>Total Records: <strong id="statTotal" class="text-sky-400">0</strong></span>
+            <span>Showing: <strong id="statShown" class="text-emerald-400">0</strong></span>
+            <span>Areas: <strong id="statAreas" class="text-amber-400">0</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filter Controls -->
+    <section class="glass rounded-2xl p-5 shadow-xl space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+        <div class="md:col-span-5">
+          <label class="block text-xs text-slate-400 mb-1">Universal Deep Search (Name, Address, Contact ya koi bhi detail)</label>
+          <input type="text" id="searchInput" oninput="applyFilters()" placeholder="Jaise: Rahul, Kidwai Nagar, 987654..." class="w-full px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-700 focus:border-sky-400 focus:outline-none text-sm text-white" />
+        </div>
+        <div class="md:col-span-3">
+          <label class="block text-xs text-slate-400 mb-1">Search Field Mode</label>
+          <select id="searchField" onchange="applyFilters()" class="w-full px-3 py-2.5 rounded-lg bg-slate-900 border border-slate-700 focus:border-sky-400 focus:outline-none text-sm text-white">
+            <option value="__ALL__">All Columns (Poora Data)</option>
+          </select>
+        </div>
+        <div class="md:col-span-3">
+          <label class="block text-xs text-slate-400 mb-1">Select Detected Address Column</label>
+          <select id="addressColSelect" onchange="buildAreaSummary()" class="w-full px-3 py-2.5 rounded-lg bg-slate-900 border border-slate-700 focus:border-sky-400 focus:outline-none text-sm text-white">
+            <option value="">-- Upload file first --</option>
+          </select>
+        </div>
+        <div class="md:col-span-1 flex items-end">
+          <button onclick="resetFilters()" class="w-full py-2.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-semibold text-white transition">Reset</button>
+        </div>
+      </div>
+
+      <!-- Custom Area Keyword Extractor -->
+      <div class="flex flex-col sm:flex-row gap-2 items-start sm:items-center pt-2 border-t border-slate-700/60">
+        <span class="text-xs text-slate-400 whitespace-nowrap">Custom Area Filter (Comma se alag likhein):</span>
+        <input type="text" id="customAreasInput" placeholder="e.g. Kidwai Nagar, Yashoda Nagar, M Block, Govind Nagar" class="flex-1 w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:border-sky-400 focus:outline-none" />
+        <button onclick="buildAreaSummary()" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-xs font-semibold text-white transition whitespace-nowrap">Re-Scan Areas</button>
+      </div>
+    </section>
+
+    <!-- Main Split Layout: Area Summary Panel + Data Table -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- Left: Auto Area-Wise List -->
+      <aside class="lg:col-span-4 glass rounded-2xl p-5 shadow-xl flex flex-col max-h-[680px]">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-base font-bold text-white flex items-center gap-2">
+            <span>📍</span> Area-Wise Suchi
+          </h2>
+          <button onclick="selectArea('')" class="text-xs text-sky-400 hover:underline">Show All</button>
+        </div>
+        <input type="text" id="areaSearchInput" oninput="renderAreaList()" placeholder="Area search karein..." class="w-full px-3 py-2 mb-3 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:border-sky-400 focus:outline-none" />
+        <div id="areaListContainer" class="flex-1 overflow-y-auto scrollbar-thin space-y-2 pr-1">
+          <div class="text-xs text-slate-500 text-center py-12">File upload karne ke baad saare areas aur unke logon ki ginti yahan automatically dikhegi.</div>
+        </div>
+      </aside>
+
+      <!-- Right: Full Data Table -->
+      <section class="lg:col-span-8 glass rounded-2xl p-5 shadow-xl flex flex-col max-h-[680px]">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-base font-bold text-white" id="tableTitle">All Records</h2>
+            <p class="text-xs text-slate-400" id="activeFilterLabel">Showing complete dataset</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <button onclick="prevPage()" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600">Prev</button>
+            <span id="pageInfo" class="text-slate-300 px-1">Page 1 / 1</span>
+            <button onclick="nextPage()" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600">Next</button>
+          </div>
+        </div>
+
+        <div class="flex-1 overflow-auto scrollbar-thin border border-slate-700/60 rounded-xl bg-slate-900/40">
+          <table class="w-full text-left text-xs border-collapse" id="dataTable">
+            <thead class="bg-slate-800 text-slate-200 sticky top-0 z-10" id="tableHead"></thead>
+            <tbody class="divide-y divide-slate-800 text-slate-300" id="tableBody">
+              <tr><td class="p-10 text-center text-slate-500">Koi data load nahi hua hai.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+
+    // Login Gate Config
+    const AUTH_USER = 'adv@himanshu9810';
+    const AUTH_PASS = 'adv@himanshu14791';
+    const AUTH_SESSION_KEY = 'areadata_v9_auth_ok';
+
+    function checkAuthState() {
+      const gate = document.getElementById('loginGate');
+      const ok = sessionStorage.getItem(AUTH_SESSION_KEY) === '1';
+      if (gate) gate.classList.toggle('hidden', ok);
     }
-    setProg(100); await reloadFromDB();
-    document.getElementById('status-txt').textContent=`✓ Ready: ${ALL.length} records, ${AREA_COUNTS.size} areas.`;
-}
-function normalizeRow(r){
-    const pick=ks=>{for(const k in r){if(ks.some(w=>k.toLowerCase().includes(w))) return r[k];} return '';};
-    const name=String(pick(['name','नाम','voter','member'])||'Member').trim();
-    const father=String(pick(['father','husband','पिता','पति','spouse'])||'—').trim();
-    const age=String(pick(['age','उम्र','आयु'])||'—').trim();
-    const addr=String(pick(['address','addr','पता','ward','area','mohalla'])||'').trim();
-    const mobile=cleanMob(pick(['mobile','phone','contact','mob','number','tel']));
-    return {name,father,age,addr,area:detectArea(addr),mobile};
-}
-async function streamLargeCSV(file){
-    const reader=file.stream().getReader(), dec=new TextDecoder();
-    let carry='', headers=null, batch=[], read=0;
-    while(true){
-        const {done,value}=await reader.read(); if(done) break;
-        read+=value.length; carry+=dec.decode(value,{stream:true});
-        const lines=carry.split(/\r?\n/); carry=lines.pop();
-        for(const line of lines){
-            if(!line.trim()) continue;
-            const cols=line.split(',').map(c=>c.replace(/^"|"$/g,'').trim());
-            if(!headers){headers=cols;continue;}
-            const obj={}; headers.forEach((h,i)=>obj[h]=cols[i]||'');
-            batch.push(normalizeRow(obj));
-            if(batch.length>=2000){await storeRows(batch);batch=[];setProg((read/file.size)*95);}
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const uid = document.getElementById('loginUserId').value.trim();
+      const pwd = document.getElementById('loginPassword').value;
+      const err = document.getElementById('loginError');
+
+      if (uid === AUTH_USER && pwd === AUTH_PASS) {
+        sessionStorage.setItem(AUTH_SESSION_KEY, '1');
+        err.classList.add('hidden');
+        document.getElementById('loginGate').classList.add('hidden');
+      } else {
+        err.classList.remove('hidden');
+      }
+    }
+
+    function logoutDashboard() {
+      sessionStorage.removeItem(AUTH_SESSION_KEY);
+      document.getElementById('loginUserId').value = '';
+      document.getElementById('loginPassword').value = '';
+      document.getElementById('loginError').classList.add('hidden');
+      document.getElementById('loginGate').classList.remove('hidden');
+    }
+
+    checkAuthState();
+
+    // Configure PDF.js worker
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    let rawData = [];
+    let headers = [];
+    let filteredData = [];
+    let areaCounts = []; // [{ area, count, indices }]
+    let activeArea = '';
+    let currentPage = 1;
+    const PAGE_SIZE = 100;
+
+    function setProgress(text, pct) {
+      document.getElementById('statusText').innerText = text;
+      document.getElementById('progressPct').innerText = pct + '%';
+      document.getElementById('progressBar').style.width = pct + '%';
+    }
+
+    async function handleFileUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const startTime = performance.now();
+      setProgress('Reading ' + file.name + '...', 15);
+      rawData = [];
+      headers = [];
+      activeArea = '';
+
+      try {
+        const ext = file.name.split('.').pop().toLowerCase();
+        if (ext === 'pdf') {
+          await parsePDF(file);
+        } else {
+          await parseSpreadsheet(file);
         }
+
+        if (rawData.length === 0) {
+          setProgress('No valid rows found in file.', 0);
+          return;
+        }
+
+        populateColumnSelectors();
+        buildAreaSummary();
+        applyFilters();
+
+        document.getElementById('btnPdf').disabled = false;
+        document.getElementById('btnAreaPdf').disabled = false;
+
+        const secs = ((performance.now() - startTime) / 1000).toFixed(2);
+        setProgress(`Loaded ${rawData.length.toLocaleString()} records in ${secs}s`, 100);
+      } catch (err) {
+        console.error(err);
+        setProgress('Error reading file: ' + err.message, 0);
+      }
     }
-    if(batch.length) await storeRows(batch);
-}
-async function parsePDF(file){
-    const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise, rows=[];
-    for(let p=1;p<=pdf.numPages;p++){
-        const txt=(await (await pdf.getPage(p)).getTextContent()).items.map(i=>i.str).join(' ');
-        const mobs=[...new Set(txt.match(/(?:\+91[\s-]?)?[6-9]\d{9}/g)||[])];
-        mobs.forEach((m,idx)=>rows.push({name:`Record P${p}-${idx+1}`,father:'—',age:'—',addr:'PDF Import',area:'PDF Import',mobile:cleanMob(m)}));
-        setProg((p/pdf.numPages)*90);
-    }
-    await storeRows(rows);
-}
-function storeRows(rows){
-    return new Promise((res,rej)=>{
-        const tx=db.transaction(STORE,'readwrite'), st=tx.objectStore(STORE);
-        rows.forEach(r=>st.add(r)); tx.oncomplete=res; tx.onerror=rej;
-    });
-}
-function reloadFromDB(){
-    return new Promise(res=>{
-        const req=db.transaction(STORE,'readonly').objectStore(STORE).getAll();
-        req.onsuccess=()=>{
-            ALL=req.result||[]; AREA_COUNTS.clear();
-            ALL.forEach(r=>AREA_COUNTS.set(r.area,(AREA_COUNTS.get(r.area)||0)+1));
-            renderAreas(); runQuery(); res();
+
+    function parseSpreadsheet(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onprogress = (evt) => {
+          if (evt.lengthComputable) {
+            setProgress('Loading file...', Math.round((evt.loaded / evt.total) * 50));
+          }
         };
-    });
-}
-function renderAreas(){
-    const el=document.getElementById('area-strip'), sorted=[...AREA_COUNTS.entries()].sort((a,b)=>b[1]-a[1]);
-    el.innerHTML=`<div class="area-chip ${!SELECTED_AREA?'active':''}" onclick="selectArea('')">All Areas <b>${ALL.length}</b></div>`+
-        sorted.map(([k,v])=>`<div class="area-chip ${SELECTED_AREA===k?'active':''}" onclick="selectArea('${k.replace(/'/g,"\\'")}')">${k} <b>${v}</b></div>`).join('');
-}
-function selectArea(a){SELECTED_AREA=a;PAGE=1;renderAreas();runQuery();}
+        reader.onload = (evt) => {
+          setProgress('Parsing Excel/CSV rows...', 65);
+          setTimeout(() => {
+            try {
+              const data = new Uint8Array(evt.target.result);
+              const wb = XLSX.read(data, { type: 'array', dense: true });
+              const firstSheet = wb.SheetNames[0];
+              const ws = wb.Sheets[firstSheet];
+              const json = XLSX.utils.sheet_to_json(ws, { defval: '' });
+              rawData = json;
+              headers = json.length > 0 ? Object.keys(json[0]) : [];
+              resolve();
+            } catch (err) {
+              reject(err);
+            }
+          }, 20);
+        };
+        reader.onerror = reject;
+        reader.readAsArrayBuffer(file);
+      });
+    }
 
-function runQuery(){
-    const qAny=document.getElementById('q-any').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const qAddr=document.getElementById('q-addr').value.trim().toLowerCase();
-    const st=document.getElementById('q-status').value, log=loadLog();
-    VIEW=ALL.filter(r=>{
-        if(SELECTED_AREA && r.area!==SELECTED_AREA) return false;
-        if(qAddr && !`${r.addr} ${r.area}`.toLowerCase().includes(qAddr)) return false;
-        const sent=!!(r.mobile&&log[r.mobile]);
-        if(st==='PENDING'&&sent) return false; if(st==='SENT'&&!sent) return false;
-        if(qAny.length){ const hay=`${r.name} ${r.father} ${r.age} ${r.addr} ${r.area} ${r.mobile}`.toLowerCase(); if(!qAny.every(t=>hay.includes(t))) return false; }
-        return true;
-    });
-    const valid=ALL.filter(r=>r.mobile), sentCnt=valid.filter(r=>!!log[r.mobile]).length;
-    document.getElementById('k-total').textContent=ALL.length;
-    document.getElementById('k-areas').textContent=AREA_COUNTS.size;
-    document.getElementById('k-sent').textContent=sentCnt;
-    document.getElementById('k-pend').textContent=Math.max(0,valid.length-sentCnt);
-    renderTable(); renderPool(log);
-}
-function renderTable(){
-    const log=loadLog(), maxP=Math.max(1,Math.ceil(VIEW.length/PER_PAGE));
-    PAGE=Math.min(PAGE,maxP); const s=(PAGE-1)*PER_PAGE, e=Math.min(s+PER_PAGE,VIEW.length);
-    document.getElementById('tbody').innerHTML=VIEW.slice(s,e).map(r=>{
-        const sent=!!(r.mobile&&log[r.mobile]);
-        return `<tr><td><b>${r.name}</b></td><td>${r.father}</td><td>${r.age}</td><td>${r.area}</td><td>${r.addr}</td><td style="font-family:monospace;color:var(--blue)">${r.mobile||'—'}</td><td><span class="badge ${sent?'b-sent':'b-pend'}">${sent?'SENT':'PENDING'}</span></td></tr>`;
-    }).join('')||`<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--muted)">No matching records</td></tr>`;
-    document.getElementById('tbl-meta').textContent=`${VIEW.length} matching records`;
-    document.getElementById('pg-lbl').textContent=`${PAGE} / ${maxP}`;
-}
-function page(d){PAGE=Math.max(1,PAGE+d);renderTable();}
-function renderPool(log){
-    const targets=VIEW.filter(r=>r.mobile), next=targets.find(r=>!log[r.mobile]);
-    document.getElementById('next-lbl').textContent=next?`Next: ${next.name} (${next.mobile})`:'All Done';
-    document.getElementById('pool').innerHTML=targets.slice(0,150).map(r=>{
-        const sent=!!log[r.mobile];
-        return `<div class="c-card"><div><div style="font-size:12px;font-weight:700">${r.name}</div><div style="font-size:11px;color:var(--muted)">${r.mobile} • ${r.area}</div></div><button class="btn green" onclick="sendWA('${r.mobile}','${encodeURIComponent(buildMsg(r))}')">${sent?'Sent':'WA'}</button></div>`;
-    }).join('');
-}
-function buildMsg(r){return document.getElementById('msg').value.replace(/\[Name\]/g,r.name).replace(/\[Area\]/g,r.area).replace(/\[Address\]/g,r.addr);}
-function sendWA(m,enc){window.open(`https://wa.me/91${m}?text=${enc}`,'_blank');const l=loadLog();l[m]={at:Date.now()};saveLog(l);runQuery();}
-function openNextWA(){const l=loadLog(),n=VIEW.find(r=>r.mobile&&!l[r.mobile]);if(n) sendWA(n.mobile,encodeURIComponent(buildMsg(n)));}
-function exportFilteredCSV(){const ws=XLSX.utils.json_to_sheet(VIEW),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Filtered');XLSX.writeFile(wb,`Filtered_${VIEW.length}.csv`);}
-function exportVCF(){let v='';VIEW.filter(r=>r.mobile).forEach(r=>v+=`BEGIN:VCARD\nVERSION:3.0\nFN:${r.name}\nTEL;TYPE=CELL:+91${r.mobile}\nNOTE:${r.area} - ${r.addr}\nEND:VCARD\n`);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));a.download=`Contacts_${VIEW.length}.vcf`;a.click();}
-function downloadASCIIPDF(){const {jsPDF}=window.jspdf,doc=new jsPDF('l','pt','a4');doc.text(`HIMANSHU YADAV | Area: ${SELECTED_AREA||'ALL'} | Count: ${VIEW.length}`,30,30);doc.autoTable({startY:45,head:[['Name','Father','Age','Area','Mobile']],body:VIEW.slice(0,2000).map(r=>[r.name,r.father,r.age,r.area,r.mobile||'—']),styles:{fontSize:7}});doc.save(`Report_${Date.now()}.pdf`);}
-async function clearDB(){if(!confirm('Clear IndexedDB?'))return;const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).clear();tx.oncomplete=()=>{localStorage.removeItem(LOG_KEY);reloadFromDB();};}
+    async function parsePDF(file) {
+      const arrayBuffer = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      const numPages = pdf.numPages;
+      const extracted = [];
 
-openDB().then(reloadFromDB);
-</script>
+      for (let p = 1; p <= numPages; p++) {
+        setProgress(`Extracting PDF page ${p}/${numPages}...`, Math.round((p / numPages) * 85));
+        const page = await pdf.getPage(p);
+        const content = await page.getTextContent();
+        // Group text items by Y-coordinate (row)
+        const rowsMap = new Map();
+        for (const item of content.items) {
+          const y = Math.round(item.transform[5] / 4) * 4;
+          if (!rowsMap.has(y)) rowsMap.set(y, []);
+          rowsMap.get(y).push({ x: item.transform[4], str: item.str.trim() });
+        }
+        const sortedYs = Array.from(rowsMap.keys()).sort((a, b) => b - a);
+        for (const y of sortedYs) {
+          const items = rowsMap.get(y).sort((a, b) => a.x - b.x).map(i => i.str).filter(Boolean);
+          const line = items.join(' | ');
+          if (line.length > 2) {
+            extracted.push({ 'Page': p, 'Record_Details': line });
+          }
+        }
+      }
+      rawData = extracted;
+      headers = ['Page', 'Record_Details'];
+    }
+
+    function populateColumnSelectors() {
+      const searchField = document.getElementById('searchField');
+      const addrSel = document.getElementById('addressColSelect');
+      searchField.innerHTML = '<option value="__ALL__">All Columns (Poora Data)</option>';
+      addrSel.innerHTML = '';
+
+      let bestAddrCol = headers[0] || '';
+      const addrRegex = /address|addr|locality|area|nagar|block|colony|ward|pata|location|record_details/i;
+
+      headers.forEach(h => {
+        searchField.innerHTML += `<option value="${escapeHtml(h)}">${escapeHtml(h)}</option>`;
+        addrSel.innerHTML += `<option value="${escapeHtml(h)}">${escapeHtml(h)}</option>`;
+        if (addrRegex.test(h)) bestAddrCol = h;
+      });
+      addrSel.value = bestAddrCol;
+    }
+
+    // Smart Area Extractor: groups addresses by common Nagar / Block / Sector / Colony / Locality keywords
+    function extractAreaToken(addrStr, customKeywords) {
+      if (!addrStr) return 'Unknown / Blank';
+      const clean = String(addrStr).replace(/\s+/g, ' ').trim();
+      if (!clean) return 'Unknown / Blank';
+
+      // 1. Check user-specified custom keywords first
+      if (customKeywords.length > 0) {
+        const lower = clean.toLowerCase();
+        for (const kw of customKeywords) {
+          if (lower.includes(kw.toLowerCase())) return kw;
+        }
+      }
+
+      // 2. Match Indian address patterns like "Kidwai Nagar", "Yashoda Nagar", "M Block", "Sector 12", "Civil Lines", "Govind Nagar"
+      const pattern = /([A-Za-z0-9\-]+(?:\s+[A-Za-z]+)?\s+(?:Nagar|Colony|Vihar|Puram|Enclave|Lines|Market|Bagh|Kunj|Ganj|Puri|Road|Chowk|Phase|Sector|Ward)|[A-Z0-9\-]+\s+Block|Block\s+[A-Z0-9\-]+)/i;
+      const m = clean.match(pattern);
+      if (m && m[1]) {
+        return toTitleCase(m[1].trim());
+      }
+
+      // 3. Fallback: take the last meaningful comma-separated chunk (usually locality/city)
+      const parts = clean.split(/[,|;]+/).map(s => s.trim()).filter(s => s.length > 2 && !/^\d{5,6}$/.test(s));
+      if (parts.length > 0) {
+        const candidate = parts.length >= 2 ? parts[parts.length - 2] : parts[0];
+        return toTitleCase(candidate.slice(0, 35));
+      }
+      return 'Other / Unclassified';
+    }
+
+    function toTitleCase(str) {
+      return str.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+    }
+
+    function buildAreaSummary() {
+      const addrCol = document.getElementById('addressColSelect').value;
+      const customRaw = document.getElementById('customAreasInput').value.trim();
+      const customKeywords = customRaw ? customRaw.split(',').map(s => s.trim()).filter(Boolean) : [];
+
+      const map = new Map();
+      for (let i = 0; i < rawData.length; i++) {
+        const val = addrCol ? rawData[i][addrCol] : '';
+        const area = extractAreaToken(val, customKeywords);
+        if (!map.has(area)) map.set(area, []);
+        map.get(area).push(i);
+      }
+
+      areaCounts = Array.from(map.entries())
+        .map(([area, indices]) => ({ area, count: indices.length, indices }))
+        .sort((a, b) => b.count - a.count);
+
+      document.getElementById('statTotal').innerText = rawData.length.toLocaleString();
+      document.getElementById('statAreas').innerText = areaCounts.length.toLocaleString();
+      renderAreaList();
+    }
+
+    function renderAreaList() {
+      const q = document.getElementById('areaSearchInput').value.trim().toLowerCase();
+      const container = document.getElementById('areaListContainer');
+      const filteredAreas = q ? areaCounts.filter(a => a.area.toLowerCase().includes(q)) : areaCounts;
+
+      if (filteredAreas.length === 0) {
+        container.innerHTML = '<div class="text-xs text-slate-500 text-center py-8">Koi area match nahi hua.</div>';
+        return;
+      }
+
+      const maxCount = areaCounts[0] ? areaCounts[0].count : 1;
+      container.innerHTML = filteredAreas.map(item => {
+        const isActive = activeArea === item.area;
+        const pct = ((item.count / Math.max(1, rawData.length)) * 100).toFixed(1);
+        const barW = Math.max(4, Math.round((item.count / maxCount) * 100));
+        return `
+          <button onclick="selectArea('${escapeJs(item.area)}')" class="area-badge w-full text-left p-2.5 rounded-xl border transition ${isActive ? 'bg-sky-500/20 border-sky-400' : 'bg-slate-900/60 border-slate-700/70'}">
+            <div class="flex justify-between items-center text-xs font-semibold">
+              <span class="text-white truncate pr-2">${escapeHtml(item.area)}</span>
+              <span class="text-sky-400 whitespace-nowrap">${item.count.toLocaleString()} <span class="text-slate-400 font-normal">(${pct}%)</span></span>
+            </div>
+            <div class="w-full bg-slate-800 h-1.5 rounded-full mt-1.5 overflow-hidden">
+              <div class="bg-sky-500 h-1.5 rounded-full" style="width: ${barW}%"></div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectArea(area) {
+      activeArea = area;
+      renderAreaList();
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const field = document.getElementById('searchField').value;
+
+      let pool = rawData;
+      if (activeArea) {
+        const found = areaCounts.find(a => a.area === activeArea);
+        pool = found ? found.indices.map(idx => rawData[idx]) : [];
+      }
+
+      if (q) {
+        filteredData = pool.filter(row => {
+          if (field === '__ALL__') {
+            return headers.some(h => String(row[h] ?? '').toLowerCase().includes(q));
+          }
+          return String(row[field] ?? '').toLowerCase().includes(q);
+        });
+      } else {
+        filteredData = pool;
+      }
+
+      currentPage = 1;
+      document.getElementById('statShown').innerText = filteredData.length.toLocaleString();
+      document.getElementById('tableTitle').innerText = activeArea ? `Area: ${activeArea}` : 'All Records';
+      document.getElementById('activeFilterLabel').innerText =
+        (activeArea ? `Filtered by Area "${activeArea}"` : 'All Areas') +
+        (q ? ` • Search: "${q}"` : '') +
+        ` (${filteredData.length.toLocaleString()} rows)`;
+
+      renderTable();
+    }
+
+    function resetFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('searchField').value = '__ALL__';
+      document.getElementById('areaSearchInput').value = '';
+      activeArea = '';
+      renderAreaList();
+      applyFilters();
+    }
+
+    function renderTable() {
+      const thead = document.getElementById('tableHead');
+      const tbody = document.getElementById('tableBody');
+
+      thead.innerHTML = '<tr><th class="p-2.5 border-b border-slate-700">#</th>' +
+        headers.map(h => `<th class="p-2.5 border-b border-slate-700 whitespace-nowrap">${escapeHtml(h)}</th>`).join('') +
+        '</tr>';
+
+      const totalPages = Math.max(1, Math.ceil(filteredData.length / PAGE_SIZE));
+      document.getElementById('pageInfo').innerText = `Page ${currentPage} / ${totalPages}`;
+
+      if (filteredData.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="${headers.length + 1}" class="p-8 text-center text-slate-500">Koi matching record nahi mila.</td></tr>`;
+        return;
+      }
+
+      const start = (currentPage - 1) * PAGE_SIZE;
+      const slice = filteredData.slice(start, start + PAGE_SIZE);
+      tbody.innerHTML = slice.map((row, idx) => {
+        return `<tr class="hover:bg-slate-800/60 transition"><td class="p-2.5 text-slate-500">${start + idx + 1}</td>` +
+          headers.map(h => `<td class="p-2.5 max-w-xs truncate" title="${escapeHtml(String(row[h] ?? ''))}">${escapeHtml(String(row[h] ?? ''))}</td>`).join('') +
+          '</tr>';
+      }).join('');
+    }
+
+    function prevPage() {
+      if (currentPage > 1) { currentPage--; renderTable(); }
+    }
+    function nextPage() {
+      const totalPages = Math.max(1, Math.ceil(filteredData.length / PAGE_SIZE));
+      if (currentPage < totalPages) { currentPage++; renderTable(); }
+    }
+
+    function downloadFilteredPDF() {
+      if (filteredData.length === 0) return;
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: headers.length > 4 ? 'landscape' : 'portrait' });
+      const title = activeArea ? `Area Report: ${activeArea}` : 'Filtered Data Report';
+      doc.setFontSize(14);
+      doc.text(title, 14, 15);
+      doc.setFontSize(9);
+      doc.text(`Total Records: ${filteredData.length} | Generated: ${new Date().toLocaleString()}`, 14, 21);
+
+      const body = filteredData.map((row, i) => [i + 1, ...headers.map(h => String(row[h] ?? ''))]);
+      doc.autoTable({
+        head: [['#', ...headers]],
+        body,
+        startY: 26,
+        styles: { fontSize: 7, cellPadding: 2 },
+        headStyles: { fillColor: [15, 23, 42] }
+      });
+
+      const fname = (activeArea ? activeArea.replace(/\s+/g, '_') : 'Filtered_Data') + '.pdf';
+      doc.save(fname);
+    }
+
+    function downloadAreaSummaryPDF() {
+      if (areaCounts.length === 0) return;
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      doc.setFontSize(15);
+      doc.text('Area-Wise Data Summary Report', 14, 16);
+      doc.setFontSize(9);
+      doc.text(`Total Records: ${rawData.length} | Total Areas Found: ${areaCounts.length} | Generated: ${new Date().toLocaleString()}`, 14, 22);
+
+      const body = areaCounts.map((item, i) => [
+        i + 1,
+        item.area,
+        item.count,
+        ((item.count / Math.max(1, rawData.length)) * 100).toFixed(1) + '%'
+      ]);
+      doc.autoTable({
+        head: [['#', 'Area / Locality Name', 'Total Log (Count)', 'Percentage']],
+        body,
+        startY: 28,
+        styles: { fontSize: 9, cellPadding: 3 },
+        headStyles: { fillColor: [2, 132, 199] }
+      });
+
+      doc.save('Area_Wise_Summary.pdf');
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+    function escapeJs(str) {
+      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+  </script>
 </body>
 </html>
