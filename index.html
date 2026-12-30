@@ -1,1150 +1,895 @@
 ```html
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LAVIQORA – Complete Fabric Care | Luxury Aroma &amp; Laundry House</title>
+  <title>LAVIQORA – Complete Fabric Care | The Art of Caring for Every Fabric</title>
+  <meta name="description" content="LAVIQORA – Luxury Fabric Care, Laundry Innovation & Home Aroma Experience. Founded by Himanshu Yadav." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0F0F10',
+            ivory: '#FAF8F5',
+            champagne: '#C5A46D',
+            beige: '#EDE4D3',
+            forest: '#1B332A'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    :root {
-      --bg-ivory: #FAF8F5;
-      --bg-champagne: #EDE4D3;
-      --bg-obsidian: #0F0F10;
-      --bg-forest: #1B332A;
-      --accent-gold: #C5A46D;
-      --text-ink: #171718;
-      --text-muted: #5C5A55;
-      --border-subtle: #E2D9C8;
-      --radius-lg: 20px;
-      --radius-md: 12px;
-      --radius-pill: 999px;
-      --shadow-soft: 0 12px 32px rgba(15, 15, 16, 0.08);
-      --shadow-card: 0 6px 20px rgba(15, 15, 16, 0.05);
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
     body {
-      margin: 0;
-      background: var(--bg-ivory);
-      color: var(--text-ink);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
+      background-color: #FAF8F5;
+      color: #0F0F10;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow-x: hidden;
     }
-
-    h1, h2, h3, h4, .font-serif {
-      font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-      letter-spacing: 0.01em;
+    .font-serif-lux {
+      font-family: 'Cormorant Garamond', Georgia, serif;
     }
-
-    a { color: inherit; text-decoration: none; }
-    button, input, select, textarea { font-family: inherit; }
-    button { cursor: pointer; }
-    img { display: block; max-width: 100%; }
-
-    .container {
-      width: min(1280px, 100% - 32px);
-      margin: 0 auto;
+    .lux-shadow {
+      box-shadow: 0 14px 36px rgba(15, 15, 16, 0.08);
     }
-
-    /* Top Announcement Bar */
-    .topbar {
-      background: var(--bg-obsidian);
-      color: var(--bg-champagne);
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      padding: 9px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .topbar strong { color: var(--accent-gold); font-weight: 600; }
-    .topbar-link {
-      background: transparent;
-      border: 1px solid rgba(197, 164, 109, 0.45);
-      color: var(--bg-ivory);
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      font-size: 11px;
-    }
-    .topbar-link:hover { background: var(--accent-gold); color: var(--bg-obsidian); }
-
-    /* Sticky Header */
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(250, 248, 245, 0.95);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 14px 0;
-    }
-    .brand {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.05;
-    }
-    .brand-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      color: var(--bg-obsidian);
-    }
-    .brand-sub {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.22em;
-      color: var(--text-muted);
-    }
-    .nav-links {
+    .modal-backdrop {
       display: none;
-      gap: 20px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-ink);
     }
-    .nav-links a:hover { color: var(--bg-forest); }
-    @media (min-width: 960px) { .nav-links { display: flex; } }
-
-    .header-actions {
+    .modal-backdrop.is-open {
       display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
     }
-    .icon-btn {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 12px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border-subtle);
-      background: #fff;
-      color: var(--bg-obsidian);
-      font-size: 12px;
-      font-weight: 600;
-      transition: all 0.2s ease;
-    }
-    .icon-btn:hover { border-color: var(--accent-gold); background: var(--bg-champagne); }
-    .icon-btn.dark {
-      background: var(--bg-obsidian);
-      color: var(--accent-gold);
-      border-color: var(--bg-obsidian);
-    }
-    .badge {
-      background: var(--bg-forest);
-      color: #fff;
-      border-radius: 999px;
-      padding: 1px 6px;
-      font-size: 10px;
-      font-weight: 700;
-    }
-
-    /* Search & Filter Strip */
-    .search-bar-wrap {
-      background: var(--bg-champagne);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 12px 0;
-    }
-    .search-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      position: relative;
-    }
-    @media (min-width: 768px) {
-      .search-grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
-    }
-    .field {
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-subtle);
-      background: #fff;
-      color: var(--text-ink);
-      font-size: 13px;
-    }
-    .search-suggestions {
-      position: absolute;
-      top: calc(100% + 4px);
-      left: 0;
-      width: min(560px, 100%);
-      background: #fff;
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-soft);
-      z-index: 45;
-      display: none;
-      overflow: hidden;
-    }
-    .search-suggestions.open { display: block; }
-    .suggestion-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 14px;
-      font-size: 13px;
-      border-bottom: 1px solid #f2ece1;
-      cursor: pointer;
-    }
-    .suggestion-item:hover { background: var(--bg-ivory); }
-
-    /* Hero */
-    .hero {
-      background: linear-gradient(125deg, #0F0F10 0%, #1B332A 58%, #2E261A 100%);
-      color: var(--bg-ivory);
-      padding: 64px 0;
-      border-bottom: 1px solid rgba(197, 164, 109, 0.35);
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 32px;
-      align-items: center;
-    }
-    @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.2fr 0.8fr; } }
-    .eyebrow {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.25em;
-      color: var(--accent-gold);
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-    .hero h1 {
-      font-size: clamp(40px, 6vw, 68px);
-      line-height: 1.02;
-      margin: 0 0 16px;
-      font-weight: 600;
-    }
-    .hero p {
-      color: rgba(250, 248, 245, 0.86);
-      font-size: 16px;
-      max-width: 560px;
-      margin: 0 0 24px;
-    }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: var(--radius-pill);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      border: 1px solid transparent;
-      transition: all 0.2s ease;
-    }
-    .btn-gold { background: var(--accent-gold); color: var(--bg-obsidian); }
-    .btn-gold:hover { background: #d6ba88; }
-    .btn-outline-light { border-color: rgba(250,248,245,0.45); color: var(--bg-ivory); background: transparent; }
-    .btn-outline-light:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
-    .btn-dark { background: var(--bg-obsidian); color: var(--accent-gold); }
-    .btn-dark:hover { background: var(--bg-forest); color: #fff; }
-    .btn-outline { border-color: var(--border-subtle); background: #fff; color: var(--bg-obsidian); }
-    .btn-outline:hover { border-color: var(--bg-obsidian); }
-    .btn-sm { padding: 8px 14px; font-size: 11px; letter-spacing: 0.08em; }
-
-    .hero-card {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(197, 164, 109, 0.35);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-    }
-    .hero-card img {
-      width: 100%;
-      height: 290px;
-      object-fit: cover;
-      border-radius: var(--radius-md);
-      margin-bottom: 14px;
-    }
-
-    /* Sections */
-    .section { padding: 56px 0; }
-    .section-alt { background: var(--bg-champagne); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 16px;
-      margin-bottom: 28px;
-    }
-    .section-title { font-size: clamp(30px, 4vw, 44px); margin: 4px 0 0; line-height: 1.08; }
-    .section-sub { color: var(--text-muted); max-width: 580px; margin: 6px 0 0; font-size: 14px; }
-
-    /* Guided Fabric Selector */
-    .fabric-pills { display: flex; flex-wrap: wrap; gap: 10px; }
-    .pill-btn {
-      padding: 10px 16px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border-subtle);
-      background: #fff;
-      color: var(--bg-obsidian);
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .pill-btn.active, .pill-btn:hover {
-      background: var(--bg-forest);
-      color: #fff;
-      border-color: var(--bg-forest);
-    }
-
-    /* Aroma Cards */
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; }
-    .card {
-      background: #fff;
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-    }
-    .card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
-    .product-img-wrap {
-      position: relative;
-      height: 225px;
-      background: var(--bg-champagne);
-      overflow: hidden;
-    }
-    .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
-    .tag {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: var(--bg-obsidian);
-      color: var(--accent-gold);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-    }
-    .price-row { display: flex; align-items: baseline; gap: 8px; margin: 10px 0; }
-    .price-now { font-size: 19px; font-weight: 700; color: var(--bg-obsidian); }
-    .price-was { font-size: 13px; color: var(--text-muted); text-decoration: line-through; }
-    .card-actions { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 12px; }
-
-    /* Testimonials */
-    .quote-card {
-      background: #fff;
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-    }
-
-    /* Drawers & Modals */
-    .backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 15, 16, 0.65);
-      backdrop-filter: blur(4px);
-      z-index: 80;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .backdrop.open { display: flex; }
     .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 15, 16, 0.58);
-      z-index: 80;
       display: none;
-      justify-content: flex-end;
     }
-    .drawer-backdrop.open { display: flex; }
-    .drawer {
-      width: min(460px, 100%);
-      height: 100%;
-      background: var(--bg-ivory);
+    .drawer-backdrop.is-open {
       display: flex;
-      flex-direction: column;
-      box-shadow: -12px 0 36px rgba(0,0,0,0.2);
     }
-    .drawer-head, .modal-head {
-      padding: 18px 22px;
-      border-bottom: 1px solid var(--border-subtle);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #fff;
-    }
-    .drawer-body, .modal-body {
-      padding: 20px 22px;
-      overflow-y: auto;
-      flex: 1;
-    }
-    .drawer-foot {
-      padding: 16px 22px;
-      border-top: 1px solid var(--border-subtle);
-      background: #fff;
-    }
-    .modal {
-      width: min(920px, 100%);
-      max-height: 92vh;
-      background: var(--bg-ivory);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow-soft);
-    }
-    .modal-sm { width: min(520px, 100%); }
-
-    .progress-track {
-      height: 8px;
-      background: var(--bg-champagne);
-      border-radius: var(--radius-pill);
-      overflow: hidden;
-      margin: 8px 0 14px;
-    }
-    .progress-fill { height: 100%; background: var(--bg-forest); transition: width 0.25s ease; }
-
-    /* Admin Portal */
-    .admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-    .table-wrap { overflow-x: auto; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: #fff; }
-    table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    th, td { padding: 10px 12px; border-bottom: 1px solid #eee7da; text-align: left; vertical-align: top; }
-    th { background: var(--bg-obsidian); color: var(--accent-gold); text-transform: uppercase; font-size: 10px; letter-spacing: 0.08em; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 18px; }
-    .kpi { background: #fff; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 14px; }
-    .kpi strong { display: block; font-size: 24px; font-family: 'Cormorant Garamond', serif; }
-    .bar-chart { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; align-items: end; height: 140px; padding: 14px; background: #fff; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); }
-    .bar-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; }
-    .bar-fill { width: 100%; max-width: 46px; background: var(--accent-gold); border-radius: 6px 6px 0 0; min-height: 6px; }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(90px);
-      background: var(--bg-obsidian);
-      color: var(--bg-ivory);
-      border: 1px solid var(--accent-gold);
-      padding: 11px 20px;
-      border-radius: var(--radius-pill);
-      font-size: 13px;
-      z-index: 120;
+    .toast-banner {
+      transform: translate(-50%, 100px);
       opacity: 0;
+      pointer-events: none;
       transition: all 0.25s ease;
     }
-    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-
-    /* Footer */
-    footer { background: var(--bg-obsidian); color: var(--bg-ivory); padding: 56px 0 28px; }
-    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px; margin-bottom: 36px; }
-    .footer-links { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; font-size: 13px; color: rgba(250,248,245,0.78); }
-    .founder-box {
-      border: 1px solid rgba(197, 164, 109, 0.45);
-      background: rgba(255, 255, 255, 0.04);
-      border-radius: var(--radius-lg);
-      padding: 26px;
-      text-align: center;
-      margin-bottom: 24px;
+    .toast-banner.is-visible {
+      transform: translate(-50%, 0);
+      opacity: 1;
     }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #FAF8F5; }
+    ::-webkit-scrollbar-thumb { background: #C5A46D; border-radius: 999px; }
   </style>
 </head>
-<body>
+<body class="bg-ivory text-obsidian antialiased selection:bg-champagne/30">
+
   <!-- Top Announcement Strip -->
-  <div class="topbar">
-    <div>Complimentary Express Shipping on orders <strong>&#8377;999+</strong> &middot; Use codes <strong>LAVIQORA10</strong> or <strong>WELCOME15</strong></div>
-    <div style="display:flex;gap:8px;align-items:center;">
-      <span>Direct Concierge: <strong>+91 9450903018</strong></span>
-      <button type="button" class="topbar-link" data-action="concierge" data-message="Hello LAVIQORA Concierge, I need assistance with fabric care.">Contact</button>
+  <div class="bg-obsidian text-beige text-xs tracking-wider py-2.5 px-4 border-b border-champagne/30">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <p class="text-[11px] sm:text-xs">
+        Complimentary Express Shipping above <strong class="text-champagne">₹999</strong>
+        <span class="mx-1.5 opacity-40">|</span>
+        Codes: <strong class="text-champagne">LAVIQORA10</strong> &amp; <strong class="text-champagne">WELCOME15</strong>
+      </p>
+      <div class="flex items-center gap-3">
+        <span class="text-[11px] sm:text-xs">Concierge: <strong class="text-champagne">+91 9450903018</strong></span>
+        <button type="button" data-open-concierge="Hello LAVIQORA Concierge, I need assistance with your fabric care collection." class="px-3 py-1 rounded-full border border-champagne/60 text-ivory hover:bg-champagne hover:text-obsidian transition text-[10px] font-semibold uppercase tracking-widest">
+          Direct Order
+        </button>
+      </div>
     </div>
   </div>
 
-  <!-- Header -->
-  <header class="header">
-    <div class="container header-inner">
-      <a href="#top" class="brand">
-        <span class="brand-name">LAVIQORA</span>
-        <span class="brand-sub">Complete Fabric Care</span>
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-beige">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <a href="#top" class="flex flex-col leading-none">
+        <span class="font-serif-lux text-2xl sm:text-3xl font-bold tracking-[0.18em] text-obsidian">LAVIQORA</span>
+        <span class="text-[9px] uppercase tracking-[0.26em] text-forest font-semibold mt-0.5">Complete Fabric Care</span>
       </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#collection">Collection</a>
-        <a href="#aroma">Aroma</a>
-        <a href="#about">About Us</a>
-        <a href="#tracking">Track Order</a>
-      </nav>
-      <div class="header-actions">
-        <button type="button" class="icon-btn" data-action="open-wishlist">Wishlist <span class="badge" id="wishlist-count">0</span></button>
-        <button type="button" class="icon-btn" data-action="open-cart">Cart <span class="badge" id="cart-count">0</span></button>
-        <button type="button" class="icon-btn" data-action="open-account" id="account-btn">Account</button>
-        <button type="button" class="icon-btn dark" data-action="open-admin">Admin Portal</button>
+
+      <!-- Live Search (Desktop & Mobile) -->
+      <div class="relative flex-1 min-w-[210px] max-w-md order-3 lg:order-2 w-full lg:w-auto">
+        <input id="global-search" type="search" autocomplete="off" placeholder="Search 7 fabric care products, aromas..." class="w-full rounded-full border border-beige bg-white px-4 py-2 text-xs sm:text-sm focus:outline-none focus:border-champagne transition" />
+        <div id="search-dropdown" class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white border border-beige rounded-2xl lux-shadow z-50 overflow-hidden"></div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2 order-2 lg:order-3 flex-wrap">
+        <button type="button" id="btn-track-header" class="px-3 py-2 rounded-full border border-beige bg-white hover:border-champagne text-[11px] font-semibold transition">
+          Track
+        </button>
+        <button type="button" id="btn-wishlist-header" class="px-3 py-2 rounded-full border border-beige bg-white hover:border-champagne text-[11px] font-semibold transition flex items-center gap-1.5">
+          <span>Wishlist</span>
+          <span id="badge-wishlist" class="bg-forest text-ivory text-[10px] px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+        <button type="button" id="btn-cart-header" class="px-3 py-2 rounded-full border border-beige bg-white hover:border-champagne text-[11px] font-semibold transition flex items-center gap-1.5">
+          <span>Bag</span>
+          <span id="badge-cart" class="bg-obsidian text-champagne text-[10px] px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+        <button type="button" id="btn-account-header" class="px-3 py-2 rounded-full border border-beige bg-white hover:border-champagne text-[11px] font-semibold transition">
+          Account
+        </button>
+        <button type="button" id="btn-admin-header" class="px-3.5 py-2 rounded-full bg-obsidian text-champagne hover:bg-forest hover:text-ivory text-[11px] font-bold uppercase tracking-wider transition">
+          Admin
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- Search & Filter Bar -->
-  <div class="search-bar-wrap">
-    <div class="container search-grid">
-      <div style="position:relative;">
-        <input id="search-input" class="field" type="search" placeholder="Search 7 fabric-care categories, aromas, or needs..." autocomplete="off" />
-        <div id="search-suggestions" class="search-suggestions"></div>
-      </div>
-      <select id="category-filter" class="field" aria-label="Category Filter">
-        <option value="all">All 7 Categories</option>
-      </select>
-      <select id="price-filter" class="field" aria-label="Price Filter">
-        <option value="all">All Prices</option>
-        <option value="under-500">Under &#8377;500</option>
-        <option value="500-900">&#8377;500 – &#8377;900</option>
-        <option value="above-900">Above &#8377;900</option>
-      </select>
-      <select id="sort-filter" class="field" aria-label="Sort Products">
-        <option value="popular">Sort: Popularity</option>
-        <option value="price-asc">Price: Low to High</option>
-        <option value="price-desc">Price: High to Low</option>
-        <option value="newest">Newest Arrivals</option>
-      </select>
-    </div>
-  </div>
-
-  <!-- Hero -->
-  <section id="top" class="hero">
-    <div class="container hero-grid">
-      <div>
-        <div class="eyebrow">The Art of Caring for Every Fabric.</div>
-        <h1>Elevate the Art of Laundry.</h1>
-        <p>Discover a new expression of fabric care, where freshness, fragrance and innovation come together for modern wardrobes and fine linens.</p>
-        <div class="btn-row">
-          <a href="#collection" class="btn btn-gold">Explore Collection</a>
-          <a href="#about" class="btn btn-outline-light">Discover LAVIQORA</a>
-          <button type="button" class="btn btn-outline-light" data-action="concierge" data-message="Hello LAVIQORA, I would like to inquire about your collection.">WhatsApp / Call +91 9450903018</button>
+  <!-- Cinematic Hero Banner -->
+  <section id="top" class="bg-gradient-to-br from-obsidian via-forest to-[#261E14] text-ivory relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 py-14 sm:py-20 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <p class="text-[11px] uppercase tracking-[0.3em] text-champagne font-semibold">The Art of Caring for Every Fabric.</p>
+        <h1 class="font-serif-lux text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[1.03]">
+          Elevate the Art of Laundry.
+        </h1>
+        <p class="text-ivory/80 text-sm sm:text-base max-w-xl leading-relaxed">
+          Discover a new expression of fabric care, where freshness, fragrance and innovation come together for modern wardrobes, fine linens, and everyday rituals.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#collection" class="px-6 py-3.5 rounded-full bg-champagne text-obsidian hover:bg-[#d5b782] text-xs font-bold uppercase tracking-[0.16em] transition">
+            Explore Collection
+          </a>
+          <a href="#about" class="px-6 py-3.5 rounded-full border border-ivory/40 text-ivory hover:border-champagne hover:text-champagne text-xs font-bold uppercase tracking-[0.16em] transition">
+            Discover LAVIQORA
+          </a>
+        </div>
+        <div class="grid grid-cols-3 gap-4 pt-4 max-w-md border-t border-ivory/15 text-xs">
+          <div><strong class="block font-serif-lux text-2xl text-champagne">7</strong><span class="text-ivory/70">Official Formulas</span></div>
+          <div><strong class="block font-serif-lux text-2xl text-champagne">4</strong><span class="text-ivory/70">Aroma Profiles</span></div>
+          <div><strong class="block font-serif-lux text-2xl text-champagne">COD</strong><span class="text-ivory/70">&amp; Pan-India</span></div>
         </div>
       </div>
-      <div class="hero-card">
-        <img id="hero-featured-img" src="https://placehold.co/800x520/1B332A/EDE4D3?text=LAVIQORA+Atelier+Collection" alt="LAVIQORA Atelier Collection" />
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
-          <div>
-            <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.16em;color:var(--accent-gold);">Signature Edit</div>
-            <div class="font-serif" style="font-size:24px;">Luxury Liquid Detergent</div>
+      <div class="lg:col-span-5">
+        <div class="rounded-3xl bg-white/5 border border-champagne/35 p-5 backdrop-blur-sm">
+          <img id="hero-showcase-img" src="" alt="LAVIQORA Signature Collection" class="w-full h-72 sm:h-80 object-cover rounded-2xl bg-beige/10" />
+          <div class="mt-4 flex items-center justify-between gap-3">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.2em] text-champagne font-semibold">Atelier Highlight</p>
+              <h2 class="font-serif-lux text-2xl text-ivory">Luxury Liquid Detergent</h2>
+            </div>
+            <button type="button" data-quick-view="liq-det" class="px-4 py-2 rounded-full bg-champagne text-obsidian text-xs font-bold uppercase tracking-wider hover:bg-ivory transition">
+              View
+            </button>
           </div>
-          <button type="button" class="btn btn-gold btn-sm" data-action="quick-view" data-product-id="liq-det">View</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Guided Fabric Care Finder -->
-  <section class="section section-alt">
-    <div class="container">
-      <div class="section-head">
+  <!-- Interactive Guided Selector: Which Care Suits Your Fabric? -->
+  <section class="bg-beige/70 border-y border-beige py-10">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
         <div>
-          <div class="eyebrow">Guided Selection</div>
-          <h2 class="section-title">Which Care Suits Your Fabric?</h2>
+          <p class="text-[11px] uppercase tracking-[0.25em] text-forest font-bold">Guided Care Finder</p>
+          <h2 class="font-serif-lux text-3xl sm:text-4xl font-semibold text-obsidian mt-1">Which Care Suits Your Fabric?</h2>
         </div>
-        <div class="fabric-pills" id="fabric-pills">
-          <button type="button" class="pill-btn active" data-fabric="all">All Fabrics</button>
-          <button type="button" class="pill-btn" data-fabric="silk">Silk &amp; Delicates</button>
-          <button type="button" class="pill-btn" data-fabric="stains">Collar &amp; Oil Stains</button>
-          <button type="button" class="pill-btn" data-fabric="daily">Everyday Machine</button>
-          <button type="button" class="pill-btn" data-fabric="aroma">Softness &amp; Aroma</button>
-          <button type="button" class="pill-btn" data-fabric="machine">Drum Hygiene</button>
+        <div id="fabric-guide-pills" class="flex flex-wrap gap-2">
+          <button type="button" data-fabric-filter="all" class="fabric-pill px-4 py-2 rounded-full text-xs font-semibold bg-obsidian text-champagne border border-obsidian transition">All Fabrics</button>
+          <button type="button" data-fabric-filter="silk" class="fabric-pill px-4 py-2 rounded-full text-xs font-semibold bg-white text-obsidian border border-beige hover:border-forest transition">Silk &amp; Delicates</button>
+          <button type="button" data-fabric-filter="stains" class="fabric-pill px-4 py-2 rounded-full text-xs font-semibold bg-white text-obsidian border border-beige hover:border-forest transition">Tough Stains</button>
+          <button type="button" data-fabric-filter="daily" class="fabric-pill px-4 py-2 rounded-full text-xs font-semibold bg-white text-obsidian border border-beige hover:border-forest transition">Daily Machine Wash</button>
+          <button type="button" data-fabric-filter="machine" class="fabric-pill px-4 py-2 rounded-full text-xs font-semibold bg-white text-obsidian border border-beige hover:border-forest transition">Machine Maintenance</button>
+          <button type="button" data-fabric-filter="aroma" class="fabric-pill px-4 py-2 rounded-full text-xs font-semibold bg-white text-obsidian border border-beige hover:border-forest transition">Extra Softness &amp; Aroma</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- All 7 Official Product Categories & Merchandising -->
-  <section id="collection" class="section">
-    <div class="container">
-      <div class="section-head">
+  <!-- Official Collection Section -->
+  <section id="collection" class="py-14">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
         <div>
-          <div class="eyebrow">Official Catalog</div>
-          <h2 class="section-title">Complete Fabric Care Collection</h2>
-          <p class="section-sub">Seven dedicated formulations engineered for clarity, longevity, and refined fragrance.</p>
+          <p class="text-[11px] uppercase tracking-[0.25em] text-champagne font-bold">Official Catalog</p>
+          <h2 class="font-serif-lux text-4xl sm:text-5xl font-semibold text-obsidian mt-1">Complete Fabric Care</h2>
         </div>
-        <div class="fabric-pills" id="merch-tabs">
-          <button type="button" class="pill-btn active" data-merch="all">All Products</button>
-          <button type="button" class="pill-btn" data-merch="best">Best Sellers</button>
-          <button type="button" class="pill-btn" data-merch="new">New Arrivals</button>
-          <button type="button" class="pill-btn" data-merch="trending">Trending</button>
+
+        <!-- Filters & Sort -->
+        <div class="flex flex-wrap gap-2.5">
+          <select id="filter-category" class="rounded-full border border-beige bg-white px-4 py-2 text-xs font-medium focus:outline-none focus:border-champagne">
+            <option value="all">All 7 Categories</option>
+          </select>
+          <select id="filter-aroma" class="rounded-full border border-beige bg-white px-4 py-2 text-xs font-medium focus:outline-none focus:border-champagne">
+            <option value="all">All Aromas</option>
+            <option value="Fresh Linen">Fresh Linen</option>
+            <option value="Floral Notes">Floral Notes</option>
+            <option value="Soft Woods">Soft Woods</option>
+            <option value="Clean Musk">Clean Musk</option>
+          </select>
+          <select id="filter-sort" class="rounded-full border border-beige bg-white px-4 py-2 text-xs font-medium focus:outline-none focus:border-champagne">
+            <option value="popular">Sort: Popularity</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
         </div>
       </div>
-      <div id="products-grid" class="grid-3"></div>
+
+      <!-- Merchandising Tabs -->
+      <div id="merch-tabs" class="flex flex-wrap gap-2 mb-8">
+        <button type="button" data-merch-tab="all" class="merch-tab px-4 py-2 rounded-full text-xs font-semibold bg-forest text-ivory transition">All</button>
+        <button type="button" data-merch-tab="Featured" class="merch-tab px-4 py-2 rounded-full text-xs font-semibold bg-white border border-beige text-obsidian hover:border-forest transition">Featured</button>
+        <button type="button" data-merch-tab="Best Seller" class="merch-tab px-4 py-2 rounded-full text-xs font-semibold bg-white border border-beige text-obsidian hover:border-forest transition">Best Sellers</button>
+        <button type="button" data-merch-tab="New Arrival" class="merch-tab px-4 py-2 rounded-full text-xs font-semibold bg-white border border-beige text-obsidian hover:border-forest transition">New Arrivals</button>
+        <button type="button" data-merch-tab="Trending" class="merch-tab px-4 py-2 rounded-full text-xs font-semibold bg-white border border-beige text-obsidian hover:border-forest transition">Trending</button>
+        <button type="button" data-merch-tab="Exclusive" class="merch-tab px-4 py-2 rounded-full text-xs font-semibold bg-white border border-beige text-obsidian hover:border-forest transition">Exclusive</button>
+      </div>
+
+      <!-- Products Grid -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </div>
   </section>
 
   <!-- Luxury Aroma Experience -->
-  <section id="aroma" class="section section-alt">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">Botanical &amp; Fragrance Study</div>
-          <h2 class="section-title">An Experience Beyond Clean.</h2>
-          <p class="section-sub">Select an aroma profile to filter compatible LAVIQORA variants across the catalog.</p>
-        </div>
+  <section id="aroma" class="bg-beige/60 border-y border-beige py-14">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="mb-8">
+        <p class="text-[11px] uppercase tracking-[0.25em] text-forest font-bold">Fragrance &amp; Botanical Atelier</p>
+        <h2 class="font-serif-lux text-4xl sm:text-5xl font-semibold text-obsidian mt-1">An Experience Beyond Clean.</h2>
+        <p class="text-sm text-obsidian/70 mt-2 max-w-xl">Click any signature aroma profile below to filter matching LAVIQORA formulations.</p>
       </div>
-      <div class="grid-4" id="aroma-grid"></div>
+      <div id="aroma-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
     </div>
   </section>
 
-  <!-- About LAVIQORA -->
-  <section id="about" class="section">
-    <div class="container">
-      <div class="grid-3" style="align-items:center;">
-        <div style="grid-column: span 2;">
-          <div class="eyebrow">About LAVIQORA</div>
-          <h2 class="section-title">Redefining the Everyday Ritual of Fabric Care.</h2>
-          <p class="section-sub" style="max-width:720px;">
-            LAVIQORA unites thoughtful formulation design, modern laundry innovation, and an editorial home-aroma sensibility. Every bottle, sheet, and cleaner is built to respect fibers while making daily care effortless.
-          </p>
-          <div style="margin-top:18px;padding:16px 20px;border-left:3px solid var(--accent-gold);background:#fff;border-radius:0 var(--radius-md) var(--radius-md) 0;max-width:540px;">
-            <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.18em;color:var(--text-muted);">Founder &amp; Co-Founder – LAVIQORA</div>
-            <div class="font-serif" style="font-size:26px;font-weight:700;color:var(--bg-obsidian);">Himanshu Yadav</div>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-body">
-            <div class="eyebrow">Customer Voices</div>
-            <p style="font-size:14px;margin:0 0 12px;">"Linen sheets feel crisp yet soft, and the checkout + order tracking experience feels truly international."</p>
-            <strong style="font-size:12px;">Ananya Mehta &middot; Mumbai</strong>
-          </div>
+  <!-- About LAVIQORA & Founder Branding -->
+  <section id="about" class="py-16">
+    <div class="max-w-7xl mx-auto px-4 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <p class="text-[11px] uppercase tracking-[0.25em] text-champagne font-bold">About LAVIQORA</p>
+        <h2 class="font-serif-lux text-4xl sm:text-5xl font-semibold text-obsidian leading-tight">
+          Redefining the Everyday Ritual of Fabric Care.
+        </h2>
+        <p class="text-sm sm:text-base text-obsidian/75 leading-relaxed">
+          LAVIQORA brings together modern laundry innovation, thoughtful product design, and an elevated home-aroma experience. Every formulation is created to care gently for fabrics while transforming laundry into a calm, refined daily ritual.
+        </p>
+        <div class="p-6 rounded-2xl bg-white border border-beige border-l-4 border-l-champagne max-w-lg">
+          <p class="text-[10px] uppercase tracking-[0.24em] text-forest font-bold">Founder &amp; Co-Founder – LAVIQORA</p>
+          <p class="font-serif-lux text-3xl font-bold text-obsidian mt-1">Himanshu Yadav</p>
+          <p class="text-xs italic text-obsidian/70 mt-1">"Founded with a vision to redefine fabric care."</p>
         </div>
       </div>
-
-      <div class="grid-3" style="margin-top:26px;">
-        <div class="quote-card">
-          <p style="margin:0 0 10px;font-size:14px;">"The Laundry Sheets make travel effortless and dissolve cleanly in cold water."</p>
-          <strong style="font-size:12px;">Rohan Kulkarni &middot; Bengaluru</strong>
+      <div class="lg:col-span-5 grid gap-4">
+        <div class="p-6 rounded-2xl bg-white border border-beige lux-shadow">
+          <p class="text-xs uppercase tracking-widest text-champagne font-bold mb-2">Client Impressions</p>
+          <p class="text-sm text-obsidian/80 italic">"The Sovereign Liquid Detergent leaves our linens crisp, soft, and subtly scented without feeling heavy."</p>
+          <p class="text-xs font-semibold text-forest mt-3">— Ananya M., Mumbai</p>
         </div>
-        <div class="quote-card">
-          <p style="margin:0 0 10px;font-size:14px;">"Delicate Fabric Wash keeps silk dupattas vibrant without stiffness."</p>
-          <strong style="font-size:12px;">Meera Kapoor &middot; New Delhi</strong>
-        </div>
-        <div class="quote-card">
-          <p style="margin:0 0 10px;font-size:14px;">"Direct concierge support on +91 9450903018 answered my dosing question immediately."</p>
-          <strong style="font-size:12px;">Siddharth Verma &middot; Kanpur</strong>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Order Tracking Section -->
-  <section id="tracking" class="section section-alt">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">Live Fulfillment</div>
-          <h2 class="section-title">Track Your Order</h2>
-          <p class="section-sub">Enter an Order ID (for example <strong>LVQ-1001</strong>) to inspect live status updates.</p>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <input id="track-input" class="field" style="width:230px;" placeholder="Enter Order ID (e.g. LVQ-1001)" />
-          <button type="button" class="btn btn-dark btn-sm" id="track-btn">Track</button>
+        <div class="p-6 rounded-2xl bg-obsidian text-ivory border border-champagne/30">
+          <p class="text-xs uppercase tracking-widest text-champagne font-bold mb-2">Direct Concierge</p>
+          <p class="text-sm text-ivory/80">Need help choosing the right formula or placing a bulk order? Reach us directly on <strong class="text-champagne">+91 9450903018</strong>.</p>
+          <button type="button" data-open-concierge="Hello LAVIQORA, I would like product guidance." class="mt-4 px-4 py-2 rounded-full bg-champagne text-obsidian text-xs font-bold uppercase tracking-wider hover:bg-ivory transition">
+            Connect Now
+          </button>
         </div>
       </div>
-      <div id="track-result" class="card"><div class="card-body">No tracking query yet. Place an order or search LVQ-1001.</div></div>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer>
-    <div class="container">
-      <div class="footer-grid">
+  <footer class="bg-obsidian text-ivory pt-16 pb-10 border-t border-champagne/30">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
         <div>
-          <div class="brand-name" style="color:var(--bg-ivory);">LAVIQORA</div>
-          <p style="font-size:13px;color:rgba(250,248,245,0.75);">The Art of Caring for Every Fabric. Direct Concierge: +91 9450903018.</p>
-          <form id="newsletter-form" style="display:flex;gap:8px;margin-top:12px;">
-            <input id="newsletter-email" type="email" required placeholder="Your email for private releases" class="field" style="padding:9px 12px;" />
-            <button type="submit" class="btn btn-gold btn-sm">Join</button>
+          <span class="font-serif-lux text-3xl font-bold tracking-[0.16em]">LAVIQORA</span>
+          <p class="text-xs text-ivory/70 mt-2 leading-relaxed">The Art of Caring for Every Fabric. Direct Concierge: +91 9450903018.</p>
+          <form id="newsletter-form" class="mt-4 flex gap-2">
+            <input id="newsletter-email" type="email" required placeholder="Email for private releases" class="flex-1 rounded-full bg-white/10 border border-ivory/20 px-3.5 py-2 text-xs text-ivory placeholder:text-ivory/50 focus:outline-none focus:border-champagne" />
+            <button type="submit" class="px-4 py-2 rounded-full bg-champagne text-obsidian text-xs font-bold uppercase">Join</button>
           </form>
         </div>
         <div>
-          <strong style="font-size:12px;text-transform:uppercase;letter-spacing:0.15em;color:var(--accent-gold);">Storefront</strong>
-          <ul class="footer-links">
-            <li><a href="#about">About LAVIQORA</a></li>
-            <li><a href="#collection">Shop All Products</a></li>
-            <li><button type="button" class="topbar-link" data-action="concierge" data-message="Hello LAVIQORA, I would like to contact support.">Contact Us</button></li>
-            <li><a href="#tracking">Order Tracking</a></li>
+          <h3 class="text-xs uppercase tracking-[0.2em] text-champagne font-bold mb-3">Explore</h3>
+          <ul class="space-y-2 text-xs text-ivory/75">
+            <li><a href="#about" class="hover:text-champagne">About LAVIQORA</a></li>
+            <li><a href="#collection" class="hover:text-champagne">Shop All Products</a></li>
+            <li><button type="button" id="footer-track-btn" class="hover:text-champagne">Order Tracking</button></li>
+            <li><button type="button" data-open-concierge="Hello LAVIQORA Support, I have a question." class="hover:text-champagne">Contact Us (+91 9450903018)</button></li>
           </ul>
         </div>
         <div>
-          <strong style="font-size:12px;text-transform:uppercase;letter-spacing:0.15em;color:var(--accent-gold);">Policies</strong>
-          <ul class="footer-links">
-            <li><a href="#" data-policy="shipping">Shipping Policy</a></li>
-            <li><a href="#" data-policy="returns">Return &amp; Refund Policy</a></li>
-            <li><a href="#" data-policy="privacy">Privacy Policy</a></li>
-            <li><a href="#" data-policy="terms">Terms &amp; Conditions</a></li>
+          <h3 class="text-xs uppercase tracking-[0.2em] text-champagne font-bold mb-3">Policies</h3>
+          <ul class="space-y-2 text-xs text-ivory/75">
+            <li><button type="button" data-policy="shipping" class="hover:text-champagne">Shipping Policy</button></li>
+            <li><button type="button" data-policy="returns" class="hover:text-champagne">Return &amp; Refund Policy</button></li>
+            <li><button type="button" data-policy="privacy" class="hover:text-champagne">Privacy Policy</button></li>
+            <li><button type="button" data-policy="terms" class="hover:text-champagne">Terms &amp; Conditions</button></li>
           </ul>
         </div>
         <div>
-          <strong style="font-size:12px;text-transform:uppercase;letter-spacing:0.15em;color:var(--accent-gold);">Social</strong>
-          <ul class="footer-links">
-            <li><a href="#top">Instagram (@laviqora)</a></li>
-            <li><a href="#top">Pinterest Atelier</a></li>
-            <li><a href="#top">YouTube Journal</a></li>
+          <h3 class="text-xs uppercase tracking-[0.2em] text-champagne font-bold mb-3">Social &amp; Atelier</h3>
+          <ul class="space-y-2 text-xs text-ivory/75">
+            <li><a href="#top" class="hover:text-champagne">Instagram (@laviqora)</a></li>
+            <li><a href="#top" class="hover:text-champagne">Pinterest Editorial</a></li>
+            <li><a href="#top" class="hover:text-champagne">YouTube Journal</a></li>
           </ul>
         </div>
       </div>
 
-      <div class="founder-box">
-        <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.24em;color:var(--accent-gold);">Founder &amp; Co-Founder – LAVIQORA</div>
-        <div class="font-serif" style="font-size:34px;font-weight:700;margin:4px 0;">Himanshu Yadav</div>
-        <div style="font-size:13px;color:rgba(250,248,245,0.78);">"Founded with a vision to redefine fabric care."</div>
+      <!-- Founder Signature Block -->
+      <div class="rounded-3xl border border-champagne/40 bg-white/[0.03] p-8 text-center mb-8">
+        <p class="text-[11px] uppercase tracking-[0.28em] text-champagne font-semibold">Founder &amp; Co-Founder – LAVIQORA</p>
+        <p class="font-serif-lux text-3xl sm:text-4xl font-bold text-ivory mt-1.5 tracking-wide">Himanshu Yadav</p>
+        <p class="text-xs sm:text-sm italic text-ivory/75 mt-2">"Founded with a vision to redefine fabric care."</p>
       </div>
 
-      <div style="text-align:center;font-size:12px;color:rgba(250,248,245,0.65);">&copy; 2026 LAVIQORA. All Rights Reserved.</div>
+      <p class="text-center text-xs text-ivory/55">© 2026 LAVIQORA. All Rights Reserved.</p>
     </div>
   </footer>
 
+  <!-- ==================== MODALS & DRAWERS ==================== -->
+
   <!-- Product Detail Modal -->
-  <div id="product-modal" class="backdrop" aria-hidden="true">
-    <div class="modal">
-      <div class="modal-head">
-        <strong id="pm-title" class="font-serif" style="font-size:26px;">Product</strong>
-        <button type="button" class="icon-btn" data-close="product-modal">Close</button>
+  <div id="modal-product" class="modal-backdrop fixed inset-0 z-50 bg-obsidian/70 backdrop-blur-sm items-center justify-center p-3 sm:p-6">
+    <div class="bg-ivory w-full max-w-4xl max-h-[92vh] rounded-3xl overflow-hidden flex flex-col lux-shadow">
+      <div class="px-6 py-4 bg-white border-b border-beige flex items-center justify-between">
+        <h3 id="pm-heading" class="font-serif-lux text-2xl sm:text-3xl font-semibold">Product Details</h3>
+        <button type="button" data-close-modal="modal-product" class="px-3.5 py-1.5 rounded-full border border-beige text-xs font-semibold hover:bg-beige">Close</button>
       </div>
-      <div class="modal-body" id="pm-body"></div>
+      <div id="pm-content" class="p-5 sm:p-6 overflow-y-auto flex-1"></div>
     </div>
   </div>
 
-  <!-- Cart Drawer -->
-  <div id="cart-drawer" class="drawer-backdrop" aria-hidden="true">
-    <div class="drawer">
-      <div class="drawer-head">
-        <strong class="font-serif" style="font-size:26px;">Shopping Bag</strong>
-        <button type="button" class="icon-btn" data-close="cart-drawer">Close</button>
+  <!-- Slide-over Cart Drawer -->
+  <div id="drawer-cart" class="drawer-backdrop fixed inset-0 z-50 bg-obsidian/60 backdrop-blur-sm justify-end">
+    <div class="bg-ivory w-full max-w-md h-full flex flex-col lux-shadow">
+      <div class="px-5 py-4 bg-white border-b border-beige flex items-center justify-between">
+        <h3 class="font-serif-lux text-2xl font-semibold">Shopping Bag</h3>
+        <button type="button" data-close-modal="drawer-cart" class="px-3 py-1 rounded-full border border-beige text-xs font-semibold">Close</button>
       </div>
-      <div class="drawer-body">
-        <div id="shipping-msg" style="font-size:12px;font-weight:600;"></div>
-        <div class="progress-track"><div id="shipping-bar" class="progress-fill" style="width:0%;"></div></div>
-        <div id="cart-items"></div>
-        <div style="margin-top:14px;display:flex;gap:8px;">
-          <input id="coupon-input" class="field" placeholder="Coupon (LAVIQORA10 / WELCOME15)" />
-          <button type="button" class="btn btn-outline btn-sm" id="apply-coupon-btn">Apply</button>
+      <div class="p-5 overflow-y-auto flex-1">
+        <div class="mb-4">
+          <p id="cart-shipping-text" class="text-xs font-semibold text-forest"></p>
+          <div class="w-full h-2 bg-beige rounded-full overflow-hidden mt-1.5">
+            <div id="cart-shipping-bar" class="h-full bg-forest transition-all duration-300" style="width:0%"></div>
+          </div>
+        </div>
+        <div id="cart-items-list" class="space-y-3"></div>
+        <div class="mt-5 flex gap-2">
+          <input id="cart-coupon-input" type="text" placeholder="Promo code (LAVIQORA10 / WELCOME15)" class="flex-1 rounded-xl border border-beige bg-white px-3 py-2 text-xs uppercase" />
+          <button type="button" id="btn-apply-coupon" class="px-4 py-2 rounded-xl bg-obsidian text-champagne text-xs font-bold">Apply</button>
         </div>
       </div>
-      <div class="drawer-foot" id="cart-foot"></div>
+      <div id="cart-footer" class="p-5 bg-white border-t border-beige"></div>
     </div>
   </div>
 
-  <!-- Wishlist Drawer -->
-  <div id="wishlist-drawer" class="drawer-backdrop" aria-hidden="true">
-    <div class="drawer">
-      <div class="drawer-head">
-        <strong class="font-serif" style="font-size:26px;">Saved Wishlist</strong>
-        <button type="button" class="icon-btn" data-close="wishlist-drawer">Close</button>
+  <!-- Slide-over Wishlist Drawer -->
+  <div id="drawer-wishlist" class="drawer-backdrop fixed inset-0 z-50 bg-obsidian/60 backdrop-blur-sm justify-end">
+    <div class="bg-ivory w-full max-w-md h-full flex flex-col lux-shadow">
+      <div class="px-5 py-4 bg-white border-b border-beige flex items-center justify-between">
+        <h3 class="font-serif-lux text-2xl font-semibold">Saved Wishlist</h3>
+        <button type="button" data-close-modal="drawer-wishlist" class="px-3 py-1 rounded-full border border-beige text-xs font-semibold">Close</button>
       </div>
-      <div class="drawer-body" id="wishlist-items"></div>
+      <div id="wishlist-items-list" class="p-5 overflow-y-auto flex-1 space-y-3"></div>
     </div>
   </div>
 
   <!-- Checkout Modal -->
-  <div id="checkout-modal" class="backdrop" aria-hidden="true">
-    <div class="modal modal-sm">
-      <div class="modal-head">
-        <strong class="font-serif" style="font-size:26px;">Luxury Checkout</strong>
-        <button type="button" class="icon-btn" data-close="checkout-modal">Close</button>
+  <div id="modal-checkout" class="modal-backdrop fixed inset-0 z-50 bg-obsidian/70 backdrop-blur-sm items-center justify-center p-4">
+    <div class="bg-ivory w-full max-w-lg max-h-[92vh] rounded-3xl overflow-hidden flex flex-col lux-shadow">
+      <div class="px-6 py-4 bg-white border-b border-beige flex items-center justify-between">
+        <h3 class="font-serif-lux text-2xl font-semibold">Secure Checkout</h3>
+        <button type="button" data-close-modal="modal-checkout" class="px-3 py-1 rounded-full border border-beige text-xs font-semibold">Close</button>
       </div>
-      <form id="checkout-form" class="modal-body" style="display:grid;gap:12px;">
-        <input id="co-name" class="field" required placeholder="Full Name" />
-        <input id="co-phone" class="field" required pattern="[0-9]{10}" placeholder="10-digit Mobile Number" />
-        <input id="co-email" class="field" type="email" required placeholder="Email Address" />
-        <textarea id="co-address" class="field" rows="2" required placeholder="Complete Delivery Address"></textarea>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-          <input id="co-pincode" class="field" required pattern="[0-9]{6}" placeholder="6-digit Pincode" />
-          <select id="co-payment" class="field">
+      <form id="checkout-form" class="p-6 overflow-y-auto space-y-3.5">
+        <input id="co-name" required placeholder="Full Name" class="w-full rounded-xl border border-beige bg-white px-4 py-2.5 text-sm" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="co-phone" required pattern="[0-9]{10}" placeholder="10-digit Mobile Number" class="w-full rounded-xl border border-beige bg-white px-4 py-2.5 text-sm" />
+          <input id="co-email" type="email" required placeholder="Email Address" class="w-full rounded-xl border border-beige bg-white px-4 py-2.5 text-sm" />
+        </div>
+        <textarea id="co-address" rows="2" required placeholder="Complete Delivery Address" class="w-full rounded-xl border border-beige bg-white px-4 py-2.5 text-sm"></textarea>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="co-pincode" required pattern="[0-9]{6}" placeholder="6-digit Pincode" class="w-full rounded-xl border border-beige bg-white px-4 py-2.5 text-sm" />
+          <select id="co-payment" class="w-full rounded-xl border border-beige bg-white px-4 py-2.5 text-sm">
             <option value="COD">Cash on Delivery (COD)</option>
-            <option value="Razorpay">Razorpay Online (UPI / Card / NetBanking)</option>
+            <option value="Online (Razorpay)">Online Payment (Razorpay UPI / Card)</option>
           </select>
         </div>
-        <div id="razorpay-notice" style="display:none;padding:10px 12px;border-radius:10px;background:#fff8eb;border:1px solid var(--accent-gold);font-size:12px;">
-          Razorpay live checkout requires a verified Merchant Key ID and server-side signature verification. No payment is simulated as paid here; orders placed in this mode are recorded as <strong>Payment Pending</strong> for concierge follow-up on +91 9450903018.
+        <div id="co-razorpay-notice" class="hidden p-3.5 rounded-xl bg-amber-50 border border-champagne text-xs text-obsidian">
+          <strong>Razorpay Integration Notice:</strong> Live UPI/Card processing requires a verified merchant gateway backend. No fake payment success is simulated; selecting this records your order as <strong>Payment Pending</strong> for direct concierge confirmation on +91 9450903018.
         </div>
-        <div id="co-summary" style="padding:12px;background:#fff;border:1px solid var(--border-subtle);border-radius:10px;font-size:13px;"></div>
-        <button type="submit" class="btn btn-gold">Place Order</button>
+        <div id="co-summary" class="p-3.5 rounded-xl bg-white border border-beige text-xs space-y-1"></div>
+        <button type="submit" class="w-full py-3 rounded-full bg-obsidian text-champagne hover:bg-forest hover:text-ivory text-xs font-bold uppercase tracking-widest transition">
+          Confirm &amp; Place Order
+        </button>
       </form>
     </div>
   </div>
 
-  <!-- Account Modal -->
-  <div id="account-modal" class="backdrop" aria-hidden="true">
-    <div class="modal modal-sm">
-      <div class="modal-head">
-        <strong class="font-serif" style="font-size:26px;">Customer Account</strong>
-        <button type="button" class="icon-btn" data-close="account-modal">Close</button>
+  <!-- Order Tracking Modal -->
+  <div id="modal-track" class="modal-backdrop fixed inset-0 z-50 bg-obsidian/70 backdrop-blur-sm items-center justify-center p-4">
+    <div class="bg-ivory w-full max-w-xl max-h-[90vh] rounded-3xl overflow-hidden flex flex-col lux-shadow">
+      <div class="px-6 py-4 bg-white border-b border-beige flex items-center justify-between">
+        <h3 class="font-serif-lux text-2xl font-semibold">Track Your Order</h3>
+        <button type="button" data-close-modal="modal-track" class="px-3 py-1 rounded-full border border-beige text-xs font-semibold">Close</button>
       </div>
-      <div class="modal-body" id="account-body"></div>
+      <div class="p-6 overflow-y-auto space-y-4">
+        <div class="flex gap-2">
+          <input id="track-query" placeholder="Enter Order ID (e.g. LVQ-2026-1001) or Mobile" class="flex-1 rounded-xl border border-beige bg-white px-4 py-2.5 text-sm" />
+          <button type="button" id="btn-run-track" class="px-5 py-2.5 rounded-xl bg-obsidian text-champagne text-xs font-bold uppercase">Track</button>
+        </div>
+        <div id="track-output" class="text-sm"></div>
+      </div>
     </div>
   </div>
 
-  <!-- Protected Admin Portal Modal -->
-  <div id="admin-modal" class="backdrop" aria-hidden="true">
-    <div class="modal">
-      <div class="modal-head">
-        <div>
-          <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.2em;color:var(--accent-gold);font-weight:700;">Protected Operations</div>
-          <strong class="font-serif" style="font-size:26px;">LAVIQORA Admin Portal</strong>
-        </div>
-        <div style="display:flex;gap:8px;">
-          <button type="button" class="btn btn-outline btn-sm" id="admin-logout-btn" style="display:none;">Logout</button>
-          <button type="button" class="icon-btn" data-close="admin-modal">Close</button>
-        </div>
+  <!-- Customer Account Modal -->
+  <div id="modal-account" class="modal-backdrop fixed inset-0 z-50 bg-obsidian/70 backdrop-blur-sm items-center justify-center p-4">
+    <div class="bg-ivory w-full max-w-lg max-h-[90vh] rounded-3xl overflow-hidden flex flex-col lux-shadow">
+      <div class="px-6 py-4 bg-white border-b border-beige flex items-center justify-between">
+        <h3 class="font-serif-lux text-2xl font-semibold">Customer Account</h3>
+        <button type="button" data-close-modal="modal-account" class="px-3 py-1 rounded-full border border-beige text-xs font-semibold">Close</button>
       </div>
-      <div class="modal-body" id="admin-body"></div>
+      <div id="account-content" class="p-6 overflow-y-auto"></div>
     </div>
   </div>
 
-  <!-- Direct Concierge Modal (+91 9450903018) -->
-  <div id="concierge-modal" class="backdrop" aria-hidden="true">
-    <div class="modal modal-sm">
-      <div class="modal-head">
-        <strong class="font-serif" style="font-size:26px;">Direct Concierge</strong>
-        <button type="button" class="icon-btn" data-close="concierge-modal">Close</button>
+  <!-- Direct Concierge / WhatsApp Modal -->
+  <div id="modal-concierge" class="modal-backdrop fixed inset-0 z-50 bg-obsidian/70 backdrop-blur-sm items-center justify-center p-4">
+    <div class="bg-ivory w-full max-w-md rounded-3xl overflow-hidden flex flex-col lux-shadow">
+      <div class="px-6 py-4 bg-white border-b border-beige flex items-center justify-between">
+        <h3 class="font-serif-lux text-2xl font-semibold">Direct Order &amp; Concierge</h3>
+        <button type="button" data-close-modal="modal-concierge" class="px-3 py-1 rounded-full border border-beige text-xs font-semibold">Close</button>
       </div>
-      <div class="modal-body" style="display:grid;gap:12px;">
-        <div style="padding:14px;background:#fff;border:1px solid var(--border-subtle);border-radius:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div class="p-6 space-y-4">
+        <div class="p-4 rounded-2xl bg-white border border-beige flex items-center justify-between gap-3">
           <div>
-            <div style="font-size:11px;text-transform:uppercase;color:var(--text-muted);">WhatsApp / Phone</div>
-            <strong class="font-serif" style="font-size:24px;">+91 9450903018</strong>
+            <p class="text-[10px] uppercase tracking-widest text-forest font-bold">Official Number</p>
+            <p class="font-serif-lux text-2xl font-bold">+91 9450903018</p>
           </div>
-          <div style="display:flex;gap:8px;">
-            <a class="btn btn-dark btn-sm" href="tel:+919450903018">Call</a>
-            <a class="btn btn-outline btn-sm" href="sms:+919450903018">SMS</a>
+          <div class="flex gap-2">
+            <a href="tel:+919450903018" class="px-3 py-1.5 rounded-full bg-obsidian text-champagne text-xs font-bold">Call</a>
+            <a href="sms:+919450903018" class="px-3 py-1.5 rounded-full border border-beige text-xs font-bold">SMS</a>
           </div>
         </div>
-        <label style="font-size:12px;font-weight:600;">Prepared Message</label>
-        <textarea id="concierge-text" class="field" rows="4" readonly></textarea>
-        <button type="button" class="btn btn-gold" id="copy-concierge-btn">Copy Message for +91 9450903018</button>
+        <div>
+          <label class="text-xs font-semibold block mb-1">Prepared Message</label>
+          <textarea id="concierge-message-box" rows="4" class="w-full rounded-xl border border-beige bg-white p-3 text-xs"></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" id="btn-copy-concierge" class="py-2.5 rounded-full bg-champagne text-obsidian text-xs font-bold uppercase">Copy Message</button>
+          <button type="button" id="btn-launch-wa" class="py-2.5 rounded-full bg-forest text-ivory text-xs font-bold uppercase">Open WhatsApp</button>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- Policy Modal -->
-  <div id="policy-modal" class="backdrop" aria-hidden="true">
-    <div class="modal modal-sm">
-      <div class="modal-head">
-        <strong id="policy-title" class="font-serif" style="font-size:24px;">Policy</strong>
-        <button type="button" class="icon-btn" data-close="policy-modal">Close</button>
+  <div id="modal-policy" class="modal-backdrop fixed inset-0 z-50 bg-obsidian/70 backdrop-blur-sm items-center justify-center p-4">
+    <div class="bg-ivory w-full max-w-md rounded-3xl overflow-hidden flex flex-col lux-shadow">
+      <div class="px-6 py-4 bg-white border-b border-beige flex items-center justify-between">
+        <h3 id="policy-heading" class="font-serif-lux text-2xl font-semibold">Policy</h3>
+        <button type="button" data-close-modal="modal-policy" class="px-3 py-1 rounded-full border border-beige text-xs font-semibold">Close</button>
       </div>
-      <div class="modal-body" id="policy-body" style="font-size:14px;"></div>
+      <div id="policy-text" class="p-6 text-sm text-obsidian/80 leading-relaxed"></div>
     </div>
   </div>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <!-- ==================== PROTECTED ADMIN PORTAL MODAL ==================== -->
+  <div id="modal-admin" class="modal-backdrop fixed inset-0 z-50 bg-obsidian/80 backdrop-blur-sm items-center justify-center p-2 sm:p-5">
+    <div class="bg-ivory w-full max-w-6xl max-h-[95vh] rounded-3xl overflow-hidden flex flex-col lux-shadow">
+      <div class="px-5 py-4 bg-obsidian text-ivory border-b border-champagne/30 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.24em] text-champagne font-bold">Protected Operations</p>
+          <h3 class="font-serif-lux text-2xl sm:text-3xl font-semibold">LAVIQORA Admin Portal</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-admin-logout" class="hidden px-4 py-1.5 rounded-full border border-champagne text-champagne hover:bg-champagne hover:text-obsidian text-xs font-bold uppercase transition">
+            Logout Admin
+          </button>
+          <button type="button" data-close-modal="modal-admin" class="px-4 py-1.5 rounded-full bg-white/10 text-ivory hover:bg-white/20 text-xs font-semibold">
+            Close
+          </button>
+        </div>
+      </div>
 
+      <!-- Admin Login View -->
+      <div id="admin-login-view" class="p-6 sm:p-10 overflow-y-auto">
+        <form id="admin-login-form" class="max-w-md mx-auto bg-white border border-beige rounded-3xl p-6 sm:p-8 space-y-4 lux-shadow">
+          <div class="text-center">
+            <p class="text-[10px] uppercase tracking-[0.25em] text-forest font-bold">Authorized Access Only</p>
+            <h4 class="font-serif-lux text-3xl font-semibold mt-1">Admin Sign In</h4>
+          </div>
+          <div>
+            <label class="text-xs font-semibold block mb-1">Admin User ID</label>
+            <input id="admin-uid" type="text" required autocomplete="username" placeholder="Enter Admin User ID" class="w-full rounded-xl border border-beige px-4 py-2.5 text-sm focus:outline-none focus:border-champagne" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold block mb-1">Password</label>
+            <input id="admin-pwd" type="password" required autocomplete="current-password" placeholder="Enter Password" class="w-full rounded-xl border border-beige px-4 py-2.5 text-sm focus:outline-none focus:border-champagne" />
+          </div>
+          <p id="admin-login-error" class="hidden text-xs text-red-600 font-semibold"></p>
+          <button type="submit" class="w-full py-3 rounded-full bg-obsidian text-champagne hover:bg-forest hover:text-ivory text-xs font-bold uppercase tracking-widest transition">
+            Login to Admin Dashboard
+          </button>
+        </form>
+      </div>
+
+      <!-- Admin Dashboard View -->
+      <div id="admin-dashboard-view" class="hidden flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
+        <!-- Tabs -->
+        <div id="admin-tabs-bar" class="flex flex-wrap gap-2 border-b border-beige pb-3">
+          <button type="button" data-admin-tab="overview" class="admin-tab-btn px-4 py-2 rounded-full text-xs font-bold uppercase bg-obsidian text-champagne">Overview</button>
+          <button type="button" data-admin-tab="products" class="admin-tab-btn px-4 py-2 rounded-full text-xs font-bold uppercase bg-white border border-beige text-obsidian">Products &amp; Gallery Upload</button>
+          <button type="button" data-admin-tab="orders" class="admin-tab-btn px-4 py-2 rounded-full text-xs font-bold uppercase bg-white border border-beige text-obsidian">Orders</button>
+          <button type="button" data-admin-tab="customers" class="admin-tab-btn px-4 py-2 rounded-full text-xs font-bold uppercase bg-white border border-beige text-obsidian">Customers</button>
+          <button type="button" data-admin-tab="coupons" class="admin-tab-btn px-4 py-2 rounded-full text-xs font-bold uppercase bg-white border border-beige text-obsidian">Coupons</button>
+        </div>
+
+        <!-- Tab Content Container -->
+        <div id="admin-tab-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" class="toast-banner fixed bottom-5 left-1/2 z-[100] bg-obsidian text-ivory border border-champagne px-5 py-2.5 rounded-full text-xs font-semibold lux-shadow"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
   <script>
     (function () {
-      const CONCIERGE_PHONE = '+91 9450903018';
-      const ADMIN_ID = 'adv@himanshu9810';
-      const ADMIN_PASS = 'adv@himanshu14791';
-      const FREE_SHIPPING_THRESHOLD = 999;
+      'use strict';
 
-      const STORAGE_KEYS = {
-        products: 'laviqora_products_v1',
-        orders: 'laviqora_orders_v1',
-        cart: 'laviqora_cart_v1',
-        wishlist: 'laviqora_wishlist_v1',
-        user: 'laviqora_user_v1',
-        customers: 'laviqora_customers_v1',
-        coupons: 'laviqora_coupons_v1',
-        razorpay: 'laviqora_rzp_key_v1'
+      const ADMIN_UID = 'adv@himanshu9810';
+      const ADMIN_PWD = 'adv@himanshu14791';
+      const SUPPORT_PHONE = '919450903018';
+      const FREE_SHIPPING_MIN = 999;
+
+      const KEYS = {
+        products: 'lvq_v3_products',
+        orders: 'lvq_v3_orders',
+        cart: 'lvq_v3_cart',
+        wishlist: 'lvq_v3_wishlist',
+        user: 'lvq_v3_user',
+        customers: 'lvq_v3_customers',
+        coupons: 'lvq_v3_coupons'
       };
 
-      const AROMA_NOTES = [
-        { id: 'Fresh Linen', title: 'Fresh Linen', desc: 'Crisp cotton accord with airy citrus mist.' },
-        { id: 'Floral Notes', title: 'Floral Notes', desc: 'White neroli, jasmine petals, and soft morning dew.' },
-        { id: 'Soft Woods', title: 'Soft Woods', desc: 'Cedarwood shavings, sandalwood, and warm amber.' },
-        { id: 'Clean Musk', title: 'Clean Musk', desc: 'Skin-close white musk with powdery elegance.' }
-      ];
+      /* Crisp Inline SVG Editorial Product Placeholders (Never Broken) */
+      function makeBottleSvg(title, subtitle, bg, fg, accent) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="700" height="520" viewBox="0 0 700 520">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bg}"/>
+              <stop offset="100%" stop-color="#0F0F10"/>
+            </linearGradient>
+          </defs>
+          <rect width="700" height="520" fill="url(#g)"/>
+          <rect x="24" y="24" width="652" height="472" rx="18" fill="none" stroke="${accent}" stroke-opacity="0.35" stroke-width="1.5"/>
+          <rect x="265" y="105" width="170" height="270" rx="28" fill="${fg}" fill-opacity="0.12" stroke="${accent}" stroke-width="2"/>
+          <rect x="315" y="68" width="70" height="38" rx="8" fill="${accent}"/>
+          <rect x="285" y="180" width="130" height="120" rx="8" fill="#FAF8F5" fill-opacity="0.95"/>
+          <text x="350" y="220" text-anchor="middle" font-family="Georgia,serif" font-size="18" font-weight="bold" letter-spacing="3" fill="#0F0F10">LAVIQORA</text>
+          <text x="350" y="248" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1B332A">${title.slice(0, 22)}</text>
+          <text x="350" y="272" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555">${subtitle}</text>
+          <text x="350" y="438" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#FAF8F5">${title}</text>
+        </svg>`;
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      }
 
       const DEFAULT_PRODUCTS = [
         {
           id: 'pow-det',
-          category: 'Premium Detergent Powder',
           name: 'Atelier Detergent Powder',
-          price: 490,
-          mrp: 590,
-          stock: 42,
-          badge: 'Best Seller',
-          merch: ['best', 'trending'],
-          fabric: 'daily',
-          aromas: ['Fresh Linen', 'Clean Musk'],
+          category: 'Premium Detergent Powder',
+          price: 590,
+          discountPrice: 490,
           sizes: ['1 kg', '2 kg', '4 kg'],
-          image: 'https://placehold.co/700x520/EDE4D3/1B332A?text=Premium+Detergent+Powder',
-          desc: 'Finely milled powder formulation designed for bright whites and balanced rinsing.',
-          specs: 'Front & Top Load compatible · Cold & Warm wash · Recyclable carton',
-          ingredients: 'Disclosed on pack: anionic & non-ionic surfactants, silicates, optical brighteners, fragrance.',
-          usage: 'Measure 30–60g per standard load depending on soil level and water hardness.',
-          reviews: [{ author: 'Kavita R.', rating: 5, text: 'Rinses clean with zero chalky residue.' }]
+          aroma: 'Fresh Linen',
+          stock: 42,
+          fabric: 'daily',
+          tags: ['Featured', 'Best Seller'],
+          image: makeBottleSvg('Detergent Powder', '1 kg · Fresh Linen', '#1B332A', '#EDE4D3', '#C5A46D'),
+          desc: 'Finely milled powder formulation crafted for bright whites, balanced rinsing, and clean everyday freshness.',
+          usage: 'Use 1 scoop (35g) for regular loads and 1.5 scoops for heavily soiled garments. Suitable for front & top load machines.',
+          reviews: [{ author: 'Kavita R.', rating: 5, text: 'Dissolves cleanly with a refined, fresh linen finish.' }]
         },
         {
           id: 'liq-det',
-          category: 'Luxury Liquid Detergent',
           name: 'Sovereign Liquid Detergent',
-          price: 680,
-          mrp: 790,
-          stock: 35,
-          badge: 'Signature',
-          merch: ['best', 'new'],
-          fabric: 'daily',
-          aromas: ['Fresh Linen', 'Floral Notes', 'Soft Woods'],
+          category: 'Luxury Liquid Detergent',
+          price: 790,
+          discountPrice: 680,
           sizes: ['500 ml', '1 L', '2 L'],
-          image: 'https://placehold.co/700x520/1B332A/EDE4D3?text=Luxury+Liquid+Detergent',
-          desc: 'Concentrated botanical-inspired liquid wash crafted for daily garments and darks.',
-          specs: 'Low-foam precision dosing · Color-care formula · Recyclable bottle',
-          ingredients: 'Disclosed on pack: aqua, biodegradable surfactants, chelating agents, perfume.',
-          usage: 'Add 1 cap (35 ml) to dispenser drawer or direct dosing ball.',
-          reviews: [{ author: 'Nikhil S.', rating: 5, text: 'Subtle luxury aroma that stays balanced.' }]
+          aroma: 'Floral Notes',
+          stock: 36,
+          fabric: 'daily',
+          tags: ['Featured', 'Best Seller', 'Exclusive'],
+          image: makeBottleSvg('Liquid Detergent', '1 L · Floral Notes', '#0F0F10', '#FAF8F5', '#C5A46D'),
+          desc: 'Concentrated liquid fabric wash designed for darks, colors, and daily luxury garments with gentle fiber care.',
+          usage: 'Pour 35 ml into the dispenser drawer or dosing cap per standard machine load.',
+          reviews: [{ author: 'Nikhil S.', rating: 5, text: 'Feels like a fine fragrance house made a detergent.' }]
         },
         {
           id: 'laundry-sheets',
-          category: 'Innovative Laundry Sheets',
           name: 'Featherweight Laundry Sheets',
-          price: 550,
-          mrp: 650,
-          stock: 50,
-          badge: 'New Arrival',
-          merch: ['new', 'trending'],
-          fabric: 'daily',
-          aromas: ['Fresh Linen', 'Clean Musk'],
+          category: 'Innovative Laundry Sheets',
+          price: 650,
+          discountPrice: 550,
           sizes: ['30 Sheets', '60 Sheets'],
-          image: 'https://placehold.co/700x520/0F0F10/C5A46D?text=Innovative+Laundry+Sheets',
-          desc: 'Pre-measured dissolvable laundry sheets for zero-spill home and travel care.',
-          specs: 'Plastic-free pouch · Dissolves in cold water · Carry-on friendly',
-          ingredients: 'Disclosed on pack: polyvinyl alcohol film, surfactant blend, fragrance.',
-          usage: 'Place 1 sheet for regular loads or 2 sheets for heavy loads directly in drum.',
-          reviews: [{ author: 'Pooja D.', rating: 5, text: 'So neat for apartments and travel.' }]
+          aroma: 'Clean Musk',
+          stock: 50,
+          fabric: 'daily',
+          tags: ['New Arrival', 'Trending'],
+          image: makeBottleSvg('Laundry Sheets', '30 Sheets · Clean Musk', '#2B241B', '#FAF8F5', '#C5A46D'),
+          desc: 'Ultra-light, pre-measured dissolvable laundry sheets for zero-spill home care and effortless travel.',
+          usage: 'Place 1 sheet directly in the drum for regular loads or 2 sheets for heavy loads. Works in cold and warm water.',
+          reviews: [{ author: 'Pooja D.', rating: 5, text: 'Zero mess and dissolves completely in cold cycles.' }]
         },
         {
           id: 'fabric-softener',
-          category: 'Fabric Softener',
           name: 'Velvet Drape Fabric Softener',
-          price: 590,
-          mrp: 720,
-          stock: 28,
-          badge: 'Aroma Edit',
-          merch: ['best', 'trending'],
-          fabric: 'aroma',
-          aromas: ['Floral Notes', 'Soft Woods', 'Clean Musk'],
+          category: 'Fabric Softener',
+          price: 720,
+          discountPrice: 590,
           sizes: ['500 ml', '1 L'],
-          image: 'https://placehold.co/700x520/C5A46D/0F0F10?text=Fabric+Softener',
-          desc: 'Conditioning rinse emulsion that reduces static and leaves towels supple.',
-          specs: 'Anti-static conditioning · Suitable for cotton & blends',
-          ingredients: 'Disclosed on pack: cationic conditioning agents, water, preservative, fragrance.',
-          usage: 'Pour 25 ml into the softener compartment during final rinse.',
-          reviews: [{ author: 'Arjun T.', rating: 4.9, text: 'Bath sheets feel noticeably softer.' }]
+          aroma: 'Soft Woods',
+          stock: 28,
+          fabric: 'aroma',
+          tags: ['Best Seller', 'Trending'],
+          image: makeBottleSvg('Fabric Softener', '1 L · Soft Woods', '#1B332A', '#C5A46D', '#EDE4D3'),
+          desc: 'Conditioning rinse emulsion that reduces static and leaves towels, bedding, and knits supple.',
+          usage: 'Add 25 ml to the dedicated softener compartment for the final rinse cycle.',
+          reviews: [{ author: 'Arjun T.', rating: 5, text: 'Towels and sheets feel hotel-grade soft.' }]
         },
         {
           id: 'stain-remover',
-          category: 'Advanced Stain Remover',
           name: 'Clarify Targeted Stain Remover',
-          price: 460,
-          mrp: 540,
-          stock: 19,
-          badge: 'Essential',
-          merch: ['trending'],
-          fabric: 'stains',
-          aromas: ['Fresh Linen'],
+          category: 'Advanced Stain Remover',
+          price: 540,
+          discountPrice: 460,
           sizes: ['250 ml', '500 ml'],
-          image: 'https://placehold.co/700x520/2E261A/EDE4D3?text=Advanced+Stain+Remover',
-          desc: 'Precision pre-treat solution targeting collar rings, food marks, and cuffs.',
-          specs: 'Targeted nozzle · Color-safe pre-treatment',
-          ingredients: 'Disclosed on pack: oxygen-based lifting agents, mild surfactants, water.',
-          usage: 'Apply directly to stain, rest 10 minutes, then wash as usual.',
-          reviews: [{ author: 'Divya K.', rating: 4.8, text: 'Saved two crisp white shirts.' }]
+          aroma: 'Fresh Linen',
+          stock: 19,
+          fabric: 'stains',
+          tags: ['Trending'],
+          image: makeBottleSvg('Stain Remover', '250 ml · Targeted Care', '#24201C', '#EDE4D3', '#C5A46D'),
+          desc: 'Precision pre-treat solution designed to lift collar rings, cuff marks, and everyday spills before washing.',
+          usage: 'Apply directly to the stain, allow 10 minutes to act without drying, then wash normally.',
+          reviews: [{ author: 'Divya K.', rating: 5, text: 'Rescued two crisp white shirts effortlessly.' }]
         },
         {
           id: 'machine-cleaner',
+          name: 'Sanctum Washing Machine Cleaner',
           category: 'Washing Machine Cleaner',
-          name: 'Sanctum Drum & Seal Cleaner',
-          price: 420,
-          mrp: 499,
-          stock: 8,
-          badge: 'Low Stock',
-          merch: ['new'],
-          fabric: 'machine',
-          aromas: ['Fresh Linen'],
+          price: 499,
+          discountPrice: 420,
           sizes: ['250 ml', '500 ml (2 Pack)'],
-          image: 'https://placehold.co/700x520/1B332A/C5A46D?text=Washing+Machine+Cleaner',
-          desc: 'Periodic maintenance cycle formula to clear detergent residue and drum odors.',
-          specs: 'Monthly tub-clean cycle · Gasket-safe formula',
-          ingredients: 'Disclosed on pack: organic descaling acids, surfactants, purified water.',
-          usage: 'Run an empty 60°C or tub-clean cycle once every 30 days.',
-          reviews: [{ author: 'Harsh V.', rating: 5, text: 'Removed lingering damp smell immediately.' }]
+          aroma: 'Fresh Linen',
+          stock: 8,
+          fabric: 'machine',
+          tags: ['New Arrival'],
+          image: makeBottleSvg('Machine Cleaner', 'Drum & Seal Hygiene', '#162822', '#FAF8F5', '#C5A46D'),
+          desc: 'Monthly drum maintenance formula to clear detergent buildup and keep your washing machine fresh.',
+          usage: 'Pour into empty drum or dispenser and run a 60°C or Tub Clean cycle once every 30 days.',
+          reviews: [{ author: 'Harsh V.', rating: 5, text: 'Eliminated damp machine odor on the very first cycle.' }]
         },
         {
           id: 'delicate-wash',
-          category: 'Delicate Fabric Wash',
           name: 'Soie & Cashmere Delicate Wash',
-          price: 740,
-          mrp: 860,
-          stock: 24,
-          badge: 'Atelier Care',
-          merch: ['best', 'new'],
-          fabric: 'silk',
-          aromas: ['Floral Notes', 'Clean Musk'],
+          category: 'Delicate Fabric Wash',
+          price: 860,
+          discountPrice: 740,
           sizes: ['300 ml', '600 ml'],
-          image: 'https://placehold.co/700x520/EDE4D3/0F0F10?text=Delicate+Fabric+Wash',
-          desc: 'Gentle pH-balanced wash formulated for silk, wool, cashmere, and lace.',
-          specs: 'No harsh alkalis · Hand & gentle cycle safe',
-          ingredients: 'Disclosed on pack: gentle amino/non-ionic surfactants, aqua, botanical aroma.',
-          usage: 'Soak gently for 5–10 minutes in cool water; rinse without wringing.',
-          reviews: [{ author: 'Ritu M.', rating: 5, text: 'Trusted with my heirloom stoles.' }]
+          aroma: 'Floral Notes',
+          stock: 22,
+          fabric: 'silk',
+          tags: ['Featured', 'Exclusive'],
+          image: makeBottleSvg('Delicate Wash', 'Silk, Wool & Lace', '#1F1B18', '#FAF8F5', '#C5A46D'),
+          desc: 'Gentle wash formulated specifically for silk, cashmere, wool, and fine lace garments.',
+          usage: 'Mix 15 ml in cool water, soak gently for 5–10 minutes, and rinse without wringing.',
+          reviews: [{ author: 'Ritu M.', rating: 5, text: 'Safe and gentle on my finest silk stoles.' }]
         }
       ];
 
       const DEFAULT_ORDERS = [
         {
-          id: 'LVQ-1001',
-          createdAt: '2026-12-28',
+          id: 'LVQ-2026-1001',
+          createdAt: '2026-12-29',
           customerName: 'Aarav Sharma',
           phone: '9876543210',
           email: 'aarav@example.com',
-          address: '42 Civil Lines, Near Mall Road',
+          address: '42 Civil Lines, Kanpur',
           pincode: '208001',
           paymentMethod: 'COD',
           status: 'Shipped',
           total: 1270,
-          items: [{ id: 'liq-det', name: 'Sovereign Liquid Detergent', size: '1 L', fragrance: 'Fresh Linen', qty: 1, price: 680 }, { id: 'fabric-softener', name: 'Velvet Drape Fabric Softener', size: '500 ml', fragrance: 'Floral Notes', qty: 1, price: 590 }]
+          items: [
+            { id: 'liq-det', name: 'Sovereign Liquid Detergent', size: '1 L', qty: 1, price: 680 },
+            { id: 'fabric-softener', name: 'Velvet Drape Fabric Softener', size: '1 L', qty: 1, price: 590 }
+          ]
         }
       ];
 
-      function loadJSON(key, fallback) {
+      const AROMA_PROFILES = [
+        { name: 'Fresh Linen', note: 'Crisp cotton, airy citrus mist, sunlit clarity.' },
+        { name: 'Floral Notes', note: 'White neroli, jasmine petals, soft morning dew.' },
+        { name: 'Soft Woods', note: 'Cedarwood shavings, warm amber, calm sandalwood.' },
+        { name: 'Clean Musk', note: 'Powdery white musk, skin-close quiet elegance.' }
+      ];
+
+      function readStore(key, fallback) {
         try {
           const raw = localStorage.getItem(key);
           return raw ? JSON.parse(raw) : fallback;
-        } catch (_) {
+        } catch (err) {
           return fallback;
         }
       }
-      function saveJSON(key, val) {
-        try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
+
+      function writeStore(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+          return true;
+        } catch (err) {
+          console.warn('Storage write warning:', err);
+          return false;
+        }
       }
 
       const state = {
-        products: loadJSON(STORAGE_KEYS.products, DEFAULT_PRODUCTS),
-        orders: loadJSON(STORAGE_KEYS.orders, DEFAULT_ORDERS),
-        cart: loadJSON(STORAGE_KEYS.cart, []),
-        wishlist: loadJSON(STORAGE_KEYS.wishlist, []),
-        user: loadJSON(STORAGE_KEYS.user, null),
-        customers: loadJSON(STORAGE_KEYS.customers, [{ name: 'Aarav Sharma', phone: '9876543210', email: 'aarav@example.com', address: '42 Civil Lines, Kanpur', pincode: '208001' }]),
-        coupons: loadJSON(STORAGE_KEYS.coupons, { LAVIQORA10: 10, WELCOME15: 15 }),
-        razorpayKey: localStorage.getItem(STORAGE_KEYS.razorpay) || '',
+        products: readStore(KEYS.products, DEFAULT_PRODUCTS),
+        orders: readStore(KEYS.orders, DEFAULT_ORDERS),
+        cart: readStore(KEYS.cart, []),
+        wishlist: readStore(KEYS.wishlist, []),
+        user: readStore(KEYS.user, null),
+        customers: readStore(KEYS.customers, [
+          { name: 'Aarav Sharma', phone: '9876543210', email: 'aarav@example.com', address: '42 Civil Lines, Kanpur', pincode: '208001' }
+        ]),
+        coupons: readStore(KEYS.coupons, { LAVIQORA10: 10, WELCOME15: 15 }),
         appliedCoupon: null,
-        fabric: 'all',
-        merch: 'all',
-        aroma: 'all',
-        adminAuth: false,
+        fabricFilter: 'all',
+        merchTab: 'all',
+        aromaFilter: 'all',
+        adminLoggedIn: false,
         adminTab: 'overview',
-        editingProductId: null,
-        uploadedImageData: ''
+        editingProductId: null
       };
 
-      const fmt = (n) => '₹' + Math.round(Number(n || 0)).toLocaleString('en-IN');
+      const fmtINR = (n) => '₹' + Math.round(Number(n || 0)).toLocaleString('en-IN');
+
+      function esc(str) {
+        return String(str == null ? '' : str).replace(/[&<>"']/g, (ch) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[ch]));
+      }
 
       function showToast(msg) {
-        const el = document.getElementById('toast');
+        const el = document.getElementById('toast-banner');
         el.textContent = msg;
-        el.classList.add('show');
-        clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+        el.classList.add('is-visible');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => el.classList.remove('is-visible'), 2800);
       }
 
-      function openBackdrop(id) { document.getElementById(id).classList.add('open'); }
-      function closeBackdrop(id) { document.getElementById(id).classList.remove('open'); }
-
-      function openConcierge(message) {
-        document.getElementById('concierge-text').value =
-          (message || 'Hello LAVIQORA Concierge, I need help with my order.') + `\nContact: ${CONCIERGE_PHONE}`;
-        openBackdrop('concierge-modal');
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('is-open');
       }
 
-      function populateCategoryFilter() {
-        const sel = document.getElementById('category-filter');
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('is-open');
+      }
+
+      /* Compress any Gallery Image via Offscreen Canvas (max 700px wide, JPEG 0.72) */
+      function compressImageFile(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('Could not read file'));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('Invalid image file'));
+            img.onload = () => {
+              const maxW = 700;
+              let w = img.width;
+              let h = img.height;
+              if (w > maxW) {
+                h = Math.round((h * maxW) / w);
+                w = maxW;
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#FAF8F5';
+              ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+              const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+              resolve(dataUrl);
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      /* Populate Category Dropdown */
+      function populateCategorySelect() {
+        const sel = document.getElementById('filter-category');
         const current = sel.value;
         const cats = [...new Set(state.products.map((p) => p.category))];
         sel.innerHTML = '<option value="all">All 7 Categories</option>' +
-          cats.map((c) => `<option value="${escapeAttr(c)}">${escapeHtml(c)}</option>`).join('');
+          cats.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
         if (cats.includes(current)) sel.value = current;
       }
 
-      function escapeHtml(s) {
-        return String(s || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      /* Render Hero Showcase Image */
+      function syncHeroImage() {
+        const heroImg = document.getElementById('hero-showcase-img');
+        const featured = state.products.find((p) => p.id === 'liq-det') || state.products[0];
+        if (heroImg && featured) heroImg.src = featured.image;
       }
-      function escapeAttr(s) { return escapeHtml(s); }
 
-      function getFilteredProducts() {
-        const q = document.getElementById('search-input').value.trim().toLowerCase();
-        const cat = document.getElementById('category-filter').value;
-        const price = document.getElementById('price-filter').value;
-        const sort = document.getElementById('sort-filter').value;
+      /* Render Storefront Products */
+      function renderProducts() {
+        const grid = document.getElementById('products-grid');
+        const q = document.getElementById('global-search').value.trim().toLowerCase();
+        const cat = document.getElementById('filter-category').value;
+        const aromaSel = document.getElementById('filter-aroma').value;
+        const sort = document.getElementById('filter-sort').value;
 
         let list = state.products.filter((p) => {
           if (cat !== 'all' && p.category !== cat) return false;
-          if (state.fabric !== 'all' && p.fabric !== state.fabric) return false;
-          if (state.merch !== 'all' && !(p.merch || []).includes(state.merch)) return false;
-          if (state.aroma !== 'all' && !(p.aromas || []).includes(state.aroma)) return false;
-          if (price === 'under-500' && p.price >= 500) return false;
-          if (price === '500-900' && (p.price < 500 || p.price > 900)) return false;
-          if (price === 'above-900' && p.price <= 900) return false;
+          if (state.fabricFilter !== 'all' && p.fabric !== state.fabricFilter) return false;
+          if (state.merchTab !== 'all' && !(p.tags || []).includes(state.merchTab)) return false;
+          if (aromaSel !== 'all' && p.aroma !== aromaSel) return false;
+          if (state.aromaFilter !== 'all' && p.aroma !== state.aromaFilter) return false;
           if (q) {
-            const hay = `${p.name} ${p.category} ${p.desc} ${(p.aromas || []).join(' ')}`.toLowerCase();
+            const hay = `${p.name} ${p.category} ${p.aroma} ${p.desc}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
         });
 
-        if (sort === 'price-asc') list = [...list].sort((a, b) => a.price - b.price);
-        if (sort === 'price-desc') list = [...list].sort((a, b) => b.price - a.price);
-        if (sort === 'newest') list = [...list].reverse();
-        return list;
-      }
+        if (sort === 'price-asc') list = [...list].sort((a, b) => a.discountPrice - b.discountPrice);
+        if (sort === 'price-desc') list = [...list].sort((a, b) => b.discountPrice - a.discountPrice);
 
-      function renderProducts() {
-        const grid = document.getElementById('products-grid');
-        const list = getFilteredProducts();
         if (!list.length) {
-          grid.innerHTML = '<div class="card"><div class="card-body">No matching fabric-care products found. Reset filters to view all 7 categories.</div></div>';
+          grid.innerHTML = `<div class="col-span-full p-8 text-center bg-white rounded-3xl border border-beige text-sm text-obsidian/70">No products match your current filter. Try resetting filters to view all 7 LAVIQORA categories.</div>`;
           return;
         }
+
         grid.innerHTML = list.map((p) => {
-          const saved = state.wishlist.includes(p.id);
+          const pctOff = p.price > p.discountPrice ? Math.round(((p.price - p.discountPrice) / p.price) * 100) : 0;
+          const wished = state.wishlist.includes(p.id);
           return `
-            <article class="card">
-              <div class="product-img-wrap">
-                <img src="${escapeAttr(p.image)}" alt="${escapeAttr(p.name)}" />
-                <span class="tag">${escapeHtml(p.badge || p.category)}</span>
+            <article class="bg-white rounded-3xl border border-beige overflow-hidden flex flex-col lux-shadow hover:-translate-y-1 transition duration-300">
+              <div class="relative h-60 bg-beige/40 overflow-hidden cursor-pointer" data-quick-view="${esc(p.id)}">
+                <img src="${esc(p.image)}" alt="${esc(p.name)}" class="w-full h-full object-cover" />
+                ${pctOff > 0 ? `<span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-obsidian text-champagne text-[10px] font-bold uppercase tracking-wider">${pctOff}% Off</span>` : ''}
+                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-ivory/90 text-forest text-[10px] font-semibold">${esc(p.aroma)}</span>
               </div>
-              <div class="card-body">
-                <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:var(--text-muted);">${escapeHtml(p.category)}</div>
-                <h3 class="font-serif" style="font-size:24px;margin:2px 0 6px;">${escapeHtml(p.name)}</h3>
-                <p style="font-size:13px;color:var(--text-muted);margin:0;">${escapeHtml(p.desc)}</p>
-                <div class="price-row">
-                  <span class="price-now">${fmt(p.price)}</span>
-                  <span class="price-was">${fmt(p.mrp)}</span>
-                  <span style="font-size:11px;color:var(--bg-forest);font-weight:600;">${p.stock > 0 ? p.stock + ' in stock' : 'Out of stock'}</span>
+              <div class="p-5 flex flex-col flex-1">
+                <p class="text-[10px] uppercase tracking-[0.18em] text-forest font-bold">${esc(p.category)}</p>
+                <h3 class="font-serif-lux text-2xl font-semibold text-obsidian mt-1">${esc(p.name)}</h3>
+                <p class="text-xs text-obsidian/70 mt-1.5 line-clamp-2">${esc(p.desc)}</p>
+                <div class="flex items-baseline gap-2 mt-3">
+                  <span class="text-lg font-bold text-obsidian">${fmtINR(p.discountPrice)}</span>
+                  ${p.price > p.discountPrice ? `<span class="text-xs line-through text-obsidian/45">${fmtINR(p.price)}</span>` : ''}
+                  <span class="ml-auto text-[11px] font-semibold ${p.stock > 0 ? 'text-forest' : 'text-red-600'}">${p.stock > 0 ? p.stock + ' in stock' : 'Out of stock'}</span>
                 </div>
-                <div class="card-actions">
-                  <button type="button" class="btn btn-dark btn-sm" data-action="quick-view" data-product-id="${escapeAttr(p.id)}">Details</button>
-                  <button type="button" class="btn btn-outline btn-sm" data-action="toggle-wish" data-product-id="${escapeAttr(p.id)}">${saved ? 'Saved' : 'Wishlist'}</button>
+                <div class="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-beige/70">
+                  <button type="button" data-quick-view="${esc(p.id)}" class="py-2.5 rounded-full bg-obsidian text-champagne hover:bg-forest hover:text-ivory text-[11px] font-bold uppercase tracking-wider transition">
+                    View Details
+                  </button>
+                  <button type="button" data-toggle-wish="${esc(p.id)}" class="py-2.5 rounded-full border border-beige hover:border-champagne text-[11px] font-semibold transition">
+                    ${wished ? '♥ Saved' : '♡ Wishlist'}
+                  </button>
                 </div>
               </div>
             </article>
@@ -1152,268 +897,214 @@
         }).join('');
       }
 
-      function renderAromas() {
-        const el = document.getElementById('aroma-grid');
-        el.innerHTML = AROMA_NOTES.map((a) => {
-          const active = state.aroma === a.id;
+      /* Render Aroma Cards */
+      function renderAromaCards() {
+        const container = document.getElementById('aroma-cards');
+        container.innerHTML = AROMA_PROFILES.map((a) => {
+          const active = state.aromaFilter === a.name;
           return `
-            <div class="card">
-              <div class="card-body">
-                <div class="eyebrow">Botanical Note</div>
-                <h3 class="font-serif" style="font-size:25px;margin:0 0 8px;">${escapeHtml(a.title)}</h3>
-                <p style="font-size:13px;color:var(--text-muted);margin:0 0 16px;">${escapeHtml(a.desc)}</p>
-                <button type="button" class="btn ${active ? 'btn-gold' : 'btn-outline'} btn-sm" data-action="filter-aroma" data-aroma="${escapeAttr(a.id)}">${active ? 'Filtering Active' : 'Filter Variants'}</button>
+            <div class="p-6 rounded-3xl bg-white border ${active ? 'border-champagne ring-2 ring-champagne/40' : 'border-beige'} flex flex-col justify-between">
+              <div>
+                <p class="text-[10px] uppercase tracking-[0.2em] text-champagne font-bold">Aroma Profile</p>
+                <h3 class="font-serif-lux text-2xl font-semibold mt-1">${esc(a.name)}</h3>
+                <p class="text-xs text-obsidian/70 mt-2 leading-relaxed">${esc(a.note)}</p>
               </div>
+              <button type="button" data-select-aroma="${esc(a.name)}" class="mt-5 py-2 px-4 rounded-full text-xs font-bold uppercase tracking-wider transition ${active ? 'bg-obsidian text-champagne' : 'border border-beige hover:border-obsidian'}">
+                ${active ? 'Showing Variants ✓' : 'Explore Variants'}
+              </button>
             </div>
           `;
         }).join('');
       }
 
-      function openProductModal(id) {
+      /* Open Product Detail Modal */
+      function openProductDetail(id) {
         const p = state.products.find((x) => x.id === id);
         if (!p) return;
-        document.getElementById('pm-title').textContent = p.name;
+        document.getElementById('pm-heading').textContent = p.name;
         const sizes = p.sizes && p.sizes.length ? p.sizes : ['Standard'];
-        const aromas = p.aromas && p.aromas.length ? p.aromas : ['Fresh Linen'];
-        const body = document.getElementById('pm-body');
-        body.innerHTML = `
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;">
-            <div>
-              <img src="${escapeAttr(p.image)}" alt="${escapeAttr(p.name)}" style="width:100%;height:300px;object-fit:cover;border-radius:14px;border:1px solid var(--border-subtle);" />
-              <div style="margin-top:12px;padding:12px;background:#fff;border:1px solid var(--border-subtle);border-radius:12px;font-size:12px;">
-                <strong>Pincode Delivery Checker</strong>
-                <div style="display:flex;gap:8px;margin-top:8px;">
-                  <input id="pm-pin" class="field" maxlength="6" placeholder="6-digit Pincode" />
-                  <button type="button" class="btn btn-outline btn-sm" id="pm-pin-btn">Check</button>
+        const related = state.products.filter((x) => x.id !== p.id).slice(0, 3);
+        const content = document.getElementById('pm-content');
+
+        content.innerHTML = `
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="space-y-4">
+              <img src="${esc(p.image)}" alt="${esc(p.name)}" class="w-full h-72 sm:h-80 object-cover rounded-2xl border border-beige bg-beige/30" />
+              <div class="p-4 rounded-2xl bg-white border border-beige text-xs space-y-2">
+                <p class="font-bold text-obsidian">Check Delivery &amp; COD Availability</p>
+                <div class="flex gap-2">
+                  <input id="pm-pin-input" maxlength="6" placeholder="Enter 6-digit Pincode" class="flex-1 rounded-xl border border-beige px-3 py-2 text-xs" />
+                  <button type="button" id="pm-pin-check" class="px-4 py-2 rounded-xl bg-obsidian text-champagne font-bold">Check</button>
                 </div>
-                <div id="pm-pin-msg" style="margin-top:6px;color:var(--bg-forest);"></div>
+                <p id="pm-pin-result" class="text-forest font-medium"></p>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center text-[10px] font-semibold">
+                <div class="p-2.5 rounded-xl bg-white border border-beige">COD Eligible</div>
+                <div class="p-2.5 rounded-xl bg-white border border-beige">Easy Returns</div>
+                <div class="p-2.5 rounded-xl bg-white border border-beige">Direct Support</div>
               </div>
             </div>
-            <div style="display:grid;gap:12px;align-content:start;">
-              <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.16em;color:var(--text-muted);">${escapeHtml(p.category)}</div>
-              <p style="margin:0;font-size:14px;">${escapeHtml(p.desc)}</p>
-              <div class="price-row">
-                <span class="price-now" id="pm-price">${fmt(p.price)}</span>
-                <span class="price-was">${fmt(p.mrp)}</span>
+
+            <div class="space-y-4">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.2em] text-forest font-bold">${esc(p.category)} · ${esc(p.aroma)}</p>
+                <div class="flex items-baseline gap-2.5 mt-2">
+                  <span id="pm-live-price" class="text-2xl font-bold text-obsidian">${fmtINR(p.discountPrice)}</span>
+                  ${p.price > p.discountPrice ? `<span class="text-sm line-through text-obsidian/45">${fmtINR(p.price)}</span>` : ''}
+                </div>
+                <p class="text-xs text-obsidian/75 mt-2 leading-relaxed">${esc(p.desc)}</p>
               </div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+
+              <div class="grid grid-cols-2 gap-3">
                 <div>
-                  <label style="font-size:11px;font-weight:700;text-transform:uppercase;">Size</label>
-                  <select id="pm-size" class="field">${sizes.map((s) => `<option value="${escapeAttr(s)}">${escapeHtml(s)}</option>`).join('')}</select>
+                  <label class="text-[11px] font-bold uppercase block mb-1">Size / Pack</label>
+                  <select id="pm-size" class="w-full rounded-xl border border-beige bg-white px-3 py-2 text-xs">
+                    ${sizes.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('')}
+                  </select>
                 </div>
                 <div>
-                  <label style="font-size:11px;font-weight:700;text-transform:uppercase;">Aroma</label>
-                  <select id="pm-aroma" class="field">${aromas.map((a) => `<option value="${escapeAttr(a)}">${escapeHtml(a)}</option>`).join('')}</select>
+                  <label class="text-[11px] font-bold uppercase block mb-1">Quantity</label>
+                  <input id="pm-qty" type="number" min="1" max="${Math.max(1, p.stock)}" value="1" class="w-full rounded-xl border border-beige bg-white px-3 py-2 text-xs" />
                 </div>
               </div>
-              <label style="display:flex;align-items:center;gap:8px;font-size:13px;background:#fff;padding:10px 12px;border-radius:10px;border:1px solid var(--border-subtle);">
-                <input type="checkbox" id="pm-refill" /> Monthly Refill Plan (Save 10%)
+
+              <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-beige text-xs cursor-pointer">
+                <input id="pm-refill" type="checkbox" class="accent-forest" />
+                <span><strong>Monthly Refill Plan</strong> — Save an extra 10% on this item</span>
               </label>
-              <div style="display:flex;align-items:center;gap:10px;">
-                <label style="font-size:12px;font-weight:600;">Qty</label>
-                <input type="number" id="pm-qty" class="field" style="width:84px;" min="1" max="${Math.max(1, p.stock)}" value="1" />
+
+              <div class="flex flex-wrap gap-2.5">
+                <button type="button" id="pm-add-cart" class="flex-1 py-3 px-4 rounded-full bg-obsidian text-champagne hover:bg-forest hover:text-ivory text-xs font-bold uppercase tracking-wider transition" ${p.stock <= 0 ? 'disabled' : ''}>Add to Bag</button>
+                <button type="button" id="pm-buy-now" class="flex-1 py-3 px-4 rounded-full bg-champagne text-obsidian hover:bg-[#d5b782] text-xs font-bold uppercase tracking-wider transition" ${p.stock <= 0 ? 'disabled' : ''}>Buy Now</button>
               </div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px;">
-                <button type="button" class="btn btn-dark" id="pm-add-cart" ${p.stock <= 0 ? 'disabled' : ''}>Add to Cart</button>
-                <button type="button" class="btn btn-gold" id="pm-buy-now" ${p.stock <= 0 ? 'disabled' : ''}>Buy Now</button>
-                <button type="button" class="btn btn-outline" data-action="concierge" data-message="Order inquiry: ${escapeAttr(p.name)} (${escapeAttr(p.category)})">Concierge ${CONCIERGE_PHONE}</button>
+
+              <button type="button" data-open-concierge="Hello LAVIQORA, I want to order ${esc(p.name)} (${esc(p.category)})." class="w-full py-2.5 rounded-full border border-forest text-forest hover:bg-forest hover:text-ivory text-xs font-bold uppercase tracking-wider transition">
+                Order via Concierge (+91 9450903018)
+              </button>
+
+              <div class="p-4 rounded-2xl bg-white border border-beige text-xs space-y-2">
+                <p><strong>Usage &amp; Care:</strong> ${esc(p.usage)}</p>
+                <p class="text-obsidian/60">Full ingredient list and care disclosures are printed on the physical product packaging.</p>
               </div>
-              <div style="font-size:12px;color:var(--text-muted);background:#fff;padding:12px;border-radius:12px;border:1px solid var(--border-subtle);">
-                <div><strong>Specifications:</strong> ${escapeHtml(p.specs)}</div>
-                <div style="margin-top:6px;"><strong>Ingredients:</strong> ${escapeHtml(p.ingredients)}</div>
-                <div style="margin-top:6px;"><strong>Usage:</strong> ${escapeHtml(p.usage)}</div>
+
+              <!-- Reviews -->
+              <div class="p-4 rounded-2xl bg-white border border-beige space-y-3">
+                <p class="text-xs font-bold uppercase tracking-wider">Customer Reviews (${(p.reviews || []).length})</p>
+                <div class="space-y-2 max-h-32 overflow-y-auto">
+                  ${(p.reviews || []).map((r) => `<div class="text-xs border-b border-beige/60 pb-1.5"><strong>${esc(r.author)}</strong> (${r.rating}★): ${esc(r.text)}</div>`).join('') || '<p class="text-xs text-obsidian/50">No reviews yet.</p>'}
+                </div>
+                <form id="pm-review-form" class="flex gap-2">
+                  <input id="pm-rev-author" required placeholder="Your Name" class="w-28 rounded-lg border border-beige px-2.5 py-1.5 text-xs" />
+                  <input id="pm-rev-text" required placeholder="Write a review..." class="flex-1 rounded-lg border border-beige px-2.5 py-1.5 text-xs" />
+                  <button type="submit" class="px-3 py-1.5 rounded-lg bg-obsidian text-champagne text-xs font-bold">Post</button>
+                </form>
               </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-beige">
+            <p class="text-xs font-bold uppercase tracking-widest text-forest mb-3">Complete the Routine</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              ${related.map((r) => `
+                <div class="p-3 rounded-2xl bg-white border border-beige flex items-center gap-3">
+                  <img src="${esc(r.image)}" alt="${esc(r.name)}" class="w-14 h-14 rounded-xl object-cover" />
+                  <div class="flex-1 min-w-0">
+                    <p class="text-xs font-semibold truncate">${esc(r.name)}</p>
+                    <p class="text-xs text-forest font-bold">${fmtINR(r.discountPrice)}</p>
+                    <button type="button" data-quick-view="${esc(r.id)}" class="text-[10px] underline font-semibold mt-0.5">View</button>
+                  </div>
+                </div>
+              `).join('')}
             </div>
           </div>
         `;
 
-        const computeUnitPrice = () => {
-          const refill = document.getElementById('pm-refill').checked;
-          const unit = refill ? Math.round(p.price * 0.9) : p.price;
-          document.getElementById('pm-price').textContent = fmt(unit);
-          return unit;
+        const getUnitPrice = () => {
+          const isRefill = document.getElementById('pm-refill').checked;
+          const val = isRefill ? Math.round(p.discountPrice * 0.9) : p.discountPrice;
+          document.getElementById('pm-live-price').textContent = fmtINR(val);
+          return val;
         };
-        document.getElementById('pm-refill').addEventListener('change', computeUnitPrice);
 
-        document.getElementById('pm-pin-btn').addEventListener('click', () => {
-          const pin = document.getElementById('pm-pin').value.trim();
-          const out = document.getElementById('pm-pin-msg');
+        document.getElementById('pm-refill').addEventListener('change', getUnitPrice);
+        document.getElementById('pm-pin-check').addEventListener('click', () => {
+          const pin = document.getElementById('pm-pin-input').value.trim();
+          const out = document.getElementById('pm-pin-result');
           if (!/^\d{6}$/.test(pin)) {
-            out.textContent = 'Enter a valid 6-digit Indian pincode.';
+            out.textContent = 'Please enter a valid 6-digit Indian pincode.';
             return;
           }
-          out.textContent = `Delivery available to ${pin} in 2–4 business days · COD Eligible.`;
+          out.textContent = `Deliverable to ${pin} in 2–4 business days · Cash on Delivery available.`;
         });
 
-        const addToCartAction = (goCheckout) => {
+        const addAction = (goCheckout) => {
           const size = document.getElementById('pm-size').value;
-          const fragrance = document.getElementById('pm-aroma').value;
-          const refill = document.getElementById('pm-refill').checked;
           const qty = Math.max(1, parseInt(document.getElementById('pm-qty').value, 10) || 1);
-          const unitPrice = computeUnitPrice();
-          const key = `${p.id}|${size}|${fragrance}|${refill ? 'refill' : 'one'}`;
+          const isRefill = document.getElementById('pm-refill').checked;
+          const unitPrice = getUnitPrice();
+          const key = `${p.id}|${size}|${isRefill ? 'refill' : 'once'}`;
           const existing = state.cart.find((i) => i.key === key);
           if (existing) existing.qty += qty;
-          else state.cart.push({ key, id: p.id, name: p.name, size, fragrance: refill ? fragrance + ' (Refill -10%)' : fragrance, qty, price: unitPrice, image: p.image });
-          saveJSON(STORAGE_KEYS.cart, state.cart);
+          else state.cart.push({ key, id: p.id, name: p.name, size: isRefill ? size + ' (Refill -10%)' : size, qty, price: unitPrice, image: p.image });
+          writeStore(KEYS.cart, state.cart);
           renderCart();
-          closeBackdrop('product-modal');
-          showToast(`${p.name} added to bag.`);
-          if (goCheckout) openCheckout();
-          else openBackdrop('cart-drawer');
+          closeModal('modal-product');
+          showToast(`${p.name} added to your bag.`);
+          if (goCheckout) openCheckoutModal();
+          else openModal('drawer-cart');
         };
 
-        document.getElementById('pm-add-cart').addEventListener('click', () => addToCartAction(false));
-        document.getElementById('pm-buy-now').addEventListener('click', () => addToCartAction(true));
-        openBackdrop('product-modal');
+        document.getElementById('pm-add-cart').addEventListener('click', () => addAction(false));
+        document.getElementById('pm-buy-now').addEventListener('click', () => addAction(true));
+
+        document.getElementById('pm-review-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const author = document.getElementById('pm-rev-author').value.trim();
+          const text = document.getElementById('pm-rev-text').value.trim();
+          if (!p.reviews) p.reviews = [];
+          p.reviews.unshift({ author, rating: 5, text });
+          writeStore(KEYS.products, state.products);
+          showToast('Thank you! Your review has been posted.');
+          openProductDetail(p.id);
+        });
+
+        openModal('modal-product');
       }
 
-      function cartTotals() {
-        const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
-        const discountPct = state.appliedCoupon ? (state.coupons[state.appliedCoupon] || 0) : 0;
-        const discount = Math.round(subtotal * (discountPct / 100));
+      /* Cart Calculations & Render */
+      function getCartTotals() {
+        const subtotal = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+        const pct = state.appliedCoupon ? (state.coupons[state.appliedCoupon] || 0) : 0;
+        const discount = Math.round((subtotal * pct) / 100);
         const afterDisc = Math.max(0, subtotal - discount);
-        const shipping = afterDisc === 0 || afterDisc >= FREE_SHIPPING_THRESHOLD ? 0 : 90;
-        const total = afterDisc + shipping;
-        return { subtotal, discount, shipping, total };
+        const shipping = afterDisc === 0 || afterDisc >= FREE_SHIPPING_MIN ? 0 : 90;
+        return { subtotal, discount, shipping, total: afterDisc + shipping };
       }
 
       function renderCart() {
-        const count = state.cart.reduce((s, i) => s + i.qty, 0);
-        document.getElementById('cart-count').textContent = String(count);
-        document.getElementById('wishlist-count').textContent = String(state.wishlist.length);
+        document.getElementById('badge-cart').textContent = String(state.cart.reduce((s, i) => s + i.qty, 0));
+        document.getElementById('badge-wishlist').textContent = String(state.wishlist.length);
 
-        const { subtotal, discount, shipping, total } = cartTotals();
-        const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
-        const pct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
-        document.getElementById('shipping-bar').style.width = pct + '%';
-        document.getElementById('shipping-msg').textContent =
-          remaining === 0 ? 'Unlocked: Complimentary Express Shipping' : `Add ${fmt(remaining)} more for Free Express Shipping`;
+        const { subtotal, discount, shipping, total } = getCartTotals();
+        const rem = Math.max(0, FREE_SHIPPING_MIN - subtotal);
+        const pct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_MIN) * 100));
+        document.getElementById('cart-shipping-bar').style.width = pct + '%';
+        document.getElementById('cart-shipping-text').textContent =
+          rem === 0 ? 'Unlocked: Complimentary Express Shipping!' : `Add ${fmtINR(rem)} more for Free Express Shipping`;
 
-        const box = document.getElementById('cart-items');
+        const listEl = document.getElementById('cart-items-list');
         if (!state.cart.length) {
-          box.innerHTML = '<p style="font-size:13px;color:var(--text-muted);">Your bag is currently empty.</p>';
+          listEl.innerHTML = '<p class="text-xs text-obsidian/60 py-6 text-center">Your shopping bag is currently empty.</p>';
         } else {
-          box.innerHTML = state.cart.map((i, idx) => `
-            <div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--border-subtle);align-items:center;">
-              <img src="${escapeAttr(i.image)}" alt="${escapeAttr(i.name)}" style="width:62px;height:62px;object-fit:cover;border-radius:10px;" />
-              <div style="flex:1;">
-                <strong style="font-size:13px;">${escapeHtml(i.name)}</strong>
-                <div style="font-size:11px;color:var(--text-muted);">${escapeHtml(i.size)} &middot; ${escapeHtml(i.fragrance)}</div>
-                <div style="font-size:12px;font-weight:700;margin-top:4px;">${fmt(i.price * i.qty)}</div>
+          listEl.innerHTML = state.cart.map((i, idx) => `
+            <div class="p-3 rounded-2xl bg-white border border-beige flex items-center gap-3">
+              <img src="${esc(i.image)}" alt="${esc(i.name)}" class="w-14 h-14 rounded-xl object-cover" />
+              <div class="flex-1 min-w-0">
+                <p class="text-xs font-bold truncate">${esc(i.name)}</p>
+                <p class="text-[11px] text-obsidian/60">${esc(i.size)}</p>
+                <p class="text-xs font-bold text-forest mt-0.5">${fmtINR(i.price * i.qty)}</p>
               </div>
-              <div style="display:flex;gap:4px;align-items:center;">
-                <button type="button" class="btn btn-outline btn-sm" data-cart-op="dec" data-idx="${idx}">-</button>
-                <span style="font-size:12px;min-width:18px;text-align:center;">${i.qty}</span>
-                <button type="button" class="btn btn-outline btn-sm" data-cart-op="inc" data-idx="${idx}">+</button>
-                <button type="button" class="btn btn-outline btn-sm" data-cart-op="rm" data-idx="${idx}">x</button>
-              </div>
-            </div>
-          `).join('');
-        }
-
-        document.getElementById('cart-foot').innerHTML = `
-          <div style="font-size:13px;display:grid;gap:4px;margin-bottom:12px;">
-            <div style="display:flex;justify-content:space-between;"><span>Subtotal</span><span>${fmt(subtotal)}</span></div>
-            <div style="display:flex;justify-content:space-between;"><span>Discount${state.appliedCoupon ? ' (' + state.appliedCoupon + ')' : ''}</span><span>-${fmt(discount)}</span></div>
-            <div style="display:flex;justify-content:space-between;"><span>Shipping</span><span>${shipping === 0 ? 'FREE' : fmt(shipping)}</span></div>
-            <div style="display:flex;justify-content:space-between;font-weight:700;font-size:15px;"><span>Total Payable</span><span>${fmt(total)}</span></div>
-          </div>
-          <button type="button" class="btn btn-gold" style="width:100%;" id="open-checkout-btn" ${state.cart.length ? '' : 'disabled'}>Proceed to Checkout</button>
-        `;
-      }
-
-      function renderWishlist() {
-        const box = document.getElementById('wishlist-items');
-        const items = state.products.filter((p) => state.wishlist.includes(p.id));
-        if (!items.length) {
-          box.innerHTML = '<p style="font-size:13px;color:var(--text-muted);">No saved products yet.</p>';
-          return;
-        }
-        box.innerHTML = items.map((p) => `
-          <div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--border-subtle);align-items:center;">
-            <img src="${escapeAttr(p.image)}" alt="${escapeAttr(p.name)}" style="width:58px;height:58px;object-fit:cover;border-radius:10px;" />
-            <div style="flex:1;">
-              <strong style="font-size:13px;">${escapeHtml(p.name)}</strong>
-              <div style="font-size:12px;">${fmt(p.price)}</div>
-            </div>
-            <button type="button" class="btn btn-dark btn-sm" data-action="quick-view" data-product-id="${escapeAttr(p.id)}">View</button>
-          </div>
-        `).join('');
-      }
-
-      function openCheckout() {
-        if (!state.cart.length) return showToast('Add items to your bag first.');
-        const { subtotal, discount, shipping, total } = cartTotals();
-        if (state.user) {
-          document.getElementById('co-name').value = state.user.name || '';
-          document.getElementById('co-phone').value = state.user.phone || '';
-          document.getElementById('co-email').value = state.user.email || '';
-          document.getElementById('co-address').value = state.user.address || '';
-          document.getElementById('co-pincode').value = state.user.pincode || '';
-        }
-        document.getElementById('co-summary').innerHTML =
-          `Items: <strong>${state.cart.reduce((s, i) => s + i.qty, 0)}</strong> · Subtotal: ${fmt(subtotal)} · Discount: -${fmt(discount)} · Shipping: ${shipping === 0 ? 'FREE' : fmt(shipping)} · <strong>Total: ${fmt(total)}</strong>`;
-        closeBackdrop('cart-drawer');
-        openBackdrop('checkout-modal');
-      }
-
-      function renderTracking(orderId) {
-        const el = document.getElementById('track-result');
-        const q = String(orderId || '').trim().toUpperCase();
-        const o = state.orders.find((x) => x.id.toUpperCase() === q);
-        if (!o) {
-          el.innerHTML = `<div class="card-body">Order <strong>${escapeHtml(q)}</strong> not found. Try LVQ-1001 or check your newly placed Order ID.</div>`;
-          return;
-        }
-        el.innerHTML = `
-          <div class="card-body">
-            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
-              <div>
-                <div style="font-size:11px;text-transform:uppercase;color:var(--text-muted);">Order ID</div>
-                <strong class="font-serif" style="font-size:26px;">${escapeHtml(o.id)}</strong>
-                <div style="font-size:13px;">${escapeHtml(o.customerName)} &middot; ${escapeHtml(o.phone)} &middot; PIN ${escapeHtml(o.pincode)}</div>
-              </div>
-              <div style="text-align:right;">
-                <span class="pill-btn active">${escapeHtml(o.status)}</span>
-                <div style="font-size:14px;font-weight:700;margin-top:6px;">${fmt(o.total)} (${escapeHtml(o.paymentMethod)})</div>
-              </div>
-            </div>
-            <div style="margin-top:12px;font-size:13px;">
-              ${(o.items || []).map((i) => `<div>• ${escapeHtml(i.name)} (${escapeHtml(i.size)}, ${escapeHtml(i.fragrance)}) &times; <strong>${i.qty}</strong></div>`).join('')}
-            </div>
-          </div>
-        `;
-      }
-
-      function renderAccount() {
-        const body = document.getElementById('account-body');
-        document.getElementById('account-btn').textContent = state.user ? state.user.name.split(' ')[0] : 'Account';
-        if (!state.user) {
-          body.innerHTML = `
-            <form id="login-form" style="display:grid;gap:10px;">
-              <strong style="font-size:14px;">Customer Sign In / Register</strong>
-              <input id="acc-name" class="field" required placeholder="Full Name" />
-              <input id="acc-phone" class="field" required pattern="[0-9]{10}" placeholder="10-digit Mobile" />
-              <input id="acc-email" class="field" type="email" required placeholder="Email Address" />
-              <input id="acc-address" class="field" required placeholder="Saved Delivery Address" />
-              <input id="acc-pin" class="field" required pattern="[0-9]{6}" placeholder="6-digit Pincode" />
-              <button type="submit" class="btn btn-dark">Save Profile &amp; Continue</button>
-            </form>
-          `;
-          document.getElementById('login-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            state.user = {
-              name: document.getElementById('acc-name').value.trim(),
-              phone: document.getElementById('acc-phone').value.trim(),
-              email: document.getElementById('acc-email').value.trim(),
-              address: document.getElementById('acc-address').value.trim(),
-              pincode: document.getElementById('acc-pin').value.trim()
-            };
-            saveJSON(STORAGE_KEYS.user, state.user);
-            renderAccount();
-            showToast('Account profile saved.');
-          });
-          return;
-        }
-        const myOrders = state.orders.filter((o) => o.em
+              <div class="flex items-center gap-1">
+                <button type="button" data-cart-op="dec" data-idx="${idx}" class="w-6 h-6 rounded-full border border-beige text-xs font-bold">-</button>
+                <span class="text-xs font-semibold px-1">${i.qty}</span>
+                <button type="button" data-cart-op="inc" data-idx="${idx}" class="w-6 h-6 rounded-full border 
