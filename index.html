@@ -1,801 +1,1587 @@
 ```html
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LAVIQORA – Complete Fabric Care | The Art of Caring for Every Fabric</title>
-  <meta name="description" content="LAVIQORA – Luxury Fabric Care, Laundry Innovation & Home Aroma Experience. Founded by Himanshu Yadav." />
+  <meta name="description" content="LAVIQORA – Complete Fabric Care. Luxury Fabric Care, Laundry Innovation & Home Aroma Experience. Founder & Co-Founder – LAVIQORA: Himanshu Yadav." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            obsidian: '#0F0F10',
-            ivory: '#FAF8F5',
-            champagne: '#C5A46D',
-            beige: '#EDE4D3',
-            forest: '#1B332A'
-          },
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+    /* ==================== DESIGN TOKENS ==================== */
+    :root {
+      --black: #0F0F10;
+      --ivory: #FAF8F5;
+      --gold: #C5A46D;
+      --gold-light: #DEC699;
+      --beige: #EDE4D3;
+      --forest: #1B332A;
+      --forest-light: #26483B;
+      --white: #FFFFFF;
+      --muted: #5C5B58;
+      --danger: #B91C1C;
+      --radius: 16px;
+      --radius-pill: 999px;
+      --shadow: 0 12px 32px rgba(15, 15, 16, 0.08);
+      --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background-color: #FAF8F5;
-      color: #0F0F10;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--ivory);
+      color: var(--black);
+      font-family: var(--font-sans);
+      line-height: 1.55;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
-    .font-serif-lux {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+
+    img {
+      max-width: 100%;
+      display: block;
     }
-    .lux-shadow {
-      box-shadow: 0 14px 36px rgba(15, 15, 16, 0.08);
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
     }
-    .modal-backdrop {
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .serif {
+      font-family: var(--font-serif);
+    }
+
+    /* ==================== TOP ANNOUNCEMENT BAR ==================== */
+    .top-bar {
+      background: var(--black);
+      color: var(--beige);
+      font-size: 12px;
+      border-bottom: 1px solid rgba(197, 164, 109, 0.35);
+      padding: 9px 0;
+    }
+
+    .top-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .top-bar strong {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-mini {
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--gold);
+      color: var(--ivory);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: 0.2s ease;
+    }
+
+    .btn-mini:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    /* ==================== STICKY HEADER ==================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 248, 245, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--beige);
+      padding: 12px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-link {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--black);
+    }
+
+    .brand-sub {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--forest);
+      margin-top: 3px;
+    }
+
+    .header-search {
+      flex: 1 1 240px;
+      max-width: 420px;
+    }
+
+    .header-search input {
+      width: 100%;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--beige);
+      background: var(--white);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .header-search input:focus {
+      border-color: var(--gold);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--beige);
+      background: var(--white);
+      color: var(--black);
+      font-size: 12px;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--gold);
+    }
+
+    .nav-btn-admin {
+      background: var(--black);
+      color: var(--gold);
+      border-color: var(--black);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .nav-btn-admin:hover {
+      background: var(--forest);
+      color: var(--ivory);
+      border-color: var(--forest);
+    }
+
+    .badge {
+      background: var(--forest);
+      color: var(--ivory);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+    }
+
+    .badge-gold {
+      background: var(--black);
+      color: var(--gold);
+    }
+
+    /* ==================== HERO BANNER ==================== */
+    .hero {
+      background: linear-gradient(135deg, #0F0F10 0%, #1B332A 60%, #2B2216 100%);
+      color: var(--ivory);
+      padding: 56px 0 64px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(42px, 6vw, 68px);
+      line-height: 1.04;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero-desc {
+      color: rgba(250, 248, 245, 0.82);
+      font-size: 15px;
+      max-width: 540px;
+      margin-bottom: 26px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 26px;
+      border-radius: var(--radius-pill);
+      background: var(--gold);
+      color: var(--black);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+    }
+
+    .btn-outline-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 26px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(250, 248, 245, 0.45);
+      color: var(--ivory);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      transition: 0.2s ease;
+    }
+
+    .btn-outline-light:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      background: var(--black);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: 0.2s ease;
+    }
+
+    .btn-dark:hover {
+      background: var(--forest);
+      color: var(--ivory);
+    }
+
+    .btn-dark:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--beige);
+      background: var(--white);
+      color: var(--black);
+      font-size: 12px;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--black);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 400px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(250, 248, 245, 0.18);
+    }
+
+    .hero-stats strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 26px;
+      color: var(--gold);
+    }
+
+    .hero-stats span {
+      font-size: 11px;
+      color: rgba(250, 248, 245, 0.72);
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(197, 164, 109, 0.35);
+      border-radius: 24px;
+      padding: 18px;
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 16px;
+      background: rgba(237, 228, 211, 0.1);
+    }
+
+    .hero-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    /* ==================== COLLECTION SECTION ==================== */
+    .section {
+      padding: 58px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: var(--forest);
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 4vw, 46px);
+      font-weight: 600;
+      line-height: 1.1;
+      margin-top: 4px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 8px 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--beige);
+      background: var(--white);
+      color: var(--black);
+      font-size: 12px;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--forest);
+    }
+
+    .pill.active {
+      background: var(--black);
+      color: var(--gold);
+      border-color: var(--black);
+    }
+
+    .sort-select {
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--beige);
+      background: var(--white);
+      font-size: 12px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 22px;
+    }
+
+    .product-card {
+      background: var(--white);
+      border: 1px solid var(--beige);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      height: 230px;
+      background: var(--beige);
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .discount-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--black);
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .stock-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(250, 248, 245, 0.92);
+      color: var(--forest);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .product-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-cat {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--forest);
+    }
+
+    .product-name {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 600;
+      margin-top: 4px;
+      line-height: 1.15;
+    }
+
+    .product-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+      flex: 1;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .price-now {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--black);
+    }
+
+    .price-mrp {
+      font-size: 13px;
+      color: #888;
+      text-decoration: line-through;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--beige);
+    }
+
+    /* ==================== ABOUT & FOUNDER SECTION ==================== */
+    .about-section {
+      background: var(--beige);
+      border-top: 1px solid #E2D5BE;
+      border-bottom: 1px solid #E2D5BE;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .founder-card {
+      background: var(--white);
+      border: 1px solid #DFD2BC;
+      border-left: 4px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-top: 20px;
+    }
+
+    .concierge-card {
+      background: var(--black);
+      color: var(--ivory);
+      border: 1px solid rgba(197, 164, 109, 0.4);
+      border-radius: 22px;
+      padding: 26px;
+    }
+
+    /* ==================== FOOTER ==================== */
+    .site-footer {
+      background: var(--black);
+      color: var(--ivory);
+      padding: 54px 0 32px;
+      border-top: 1px solid rgba(197, 164, 109, 0.35);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 28px;
+      margin-bottom: 36px;
+    }
+
+    .footer-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .footer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      color: rgba(250, 248, 245, 0.78);
+    }
+
+    .footer-list button, .footer-list a {
+      color: inherit;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    .footer-list button:hover, .footer-list a:hover {
+      color: var(--gold);
+    }
+
+    .founder-footer-box {
+      border: 1px solid rgba(197, 164, 109, 0.42);
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 22px;
+      padding: 28px 20px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .copyright {
+      text-align: center;
+      font-size: 12px;
+      color: rgba(250, 248, 245, 0.55);
+    }
+
+    /* ==================== MODALS & DRAWERS ==================== */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 15, 16, 0.72);
+      backdrop-filter: blur(4px);
       display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
     }
-    .modal-backdrop.is-open {
+
+    .overlay.open {
       display: flex;
     }
-    .drawer-backdrop {
+
+    .overlay.drawer {
+      justify-content: flex-end;
+      padding: 0;
+    }
+
+    .modal-box {
+      background: var(--ivory);
+      width: 100%;
+      max-width: 860px;
+      max-height: 92vh;
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-box.sm { max-width: 480px; }
+    .modal-box.md { max-width: 600px; }
+    .modal-box.xl { max-width: 1120px; }
+
+    .drawer-box {
+      background: var(--ivory);
+      width: 100%;
+      max-width: 420px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-head {
+      padding: 16px 22px;
+      background: var(--white);
+      border-bottom: 1px solid var(--beige);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-head-dark {
+      background: var(--black);
+      color: var(--ivory);
+      border-bottom: 1px solid rgba(197, 164, 109, 0.35);
+    }
+
+    .modal-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .modal-foot {
+      padding: 16px 22px;
+      background: var(--white);
+      border-top: 1px solid var(--beige);
+    }
+
+    /* ==================== FORMS & TABLES ==================== */
+    .form-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 5px;
+      color: var(--black);
+    }
+
+    .input {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid #DDD2BE;
+      background: var(--white);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .input:focus {
+      border-color: var(--gold);
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--beige);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--forest);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--white);
+      border: 1px solid var(--beige);
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .cart-item img {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--beige);
+      background: var(--ivory);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .notice-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #FEF9EC;
+      border: 1px solid var(--gold);
+      font-size: 12px;
+      color: var(--black);
+    }
+
+    .error-text {
+      color: var(--danger);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* ==================== ADMIN STYLES ==================== */
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--beige);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--beige);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .stat-card .val {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .admin-prod-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .admin-prod-card {
+      background: var(--white);
+      border: 1px solid var(--beige);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .upload-label {
+      display: block;
+      text-align: center;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(197, 164, 109, 0.22);
+      border: 1px dashed var(--gold);
+      color: var(--black);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .upload-label:hover {
+      background: var(--gold);
+    }
+
+    .upload-label input {
       display: none;
     }
-    .drawer-backdrop.is-open {
-      display: flex;
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--white);
+      border: 1px solid var(--beige);
+      border-radius: 16px;
     }
-    .toast-banner {
-      transform: translate(-50%, 100px);
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--black);
+      color: var(--gold);
+      padding: 11px 12px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--beige);
+      vertical-align: top;
+    }
+
+    /* ==================== TOAST ==================== */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translate(-50%, 90px);
       opacity: 0;
       pointer-events: none;
-      transition: all 0.25s ease;
+      z-index: 100;
+      background: var(--black);
+      color: var(--ivory);
+      border: 1px solid var(--gold);
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      transition: 0.25s ease;
     }
-    .toast-banner.is-visible {
+
+    .toast.show {
       transform: translate(-50%, 0);
       opacity: 1;
     }
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #FAF8F5; }
-    ::-webkit-scrollbar-thumb { background: #C5A46D; border-radius: 999px; }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 860px) {
+      .hero-grid, .about-grid, .detail-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
-<body class="bg-ivory text-obsidian antialiased selection:bg-champagne/30">
+<body>
 
-  <!-- Top Announcement Strip -->
-  <div class="bg-obsidian text-beige text-xs tracking-wider py-2.5 px-4 border-b border-champagne/30">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <p class="text-[11px] sm:text-xs">
-        Complimentary Express Shipping above <strong class="text-champagne">₹999</strong>
-        <span class="mx-1.5 opacity-40">|</span>
-        Codes: <strong class="text-champagne">LAVIQORA10</strong> &amp; <strong class="text-champagne">WELCOME15</strong>
-      </p>
-      <div class="flex items-center gap-3">
-        <span class="text-[11px] sm:text-xs">Concierge: <strong class="text-champagne">+91 9450903018</strong></span>
-        <button type="button" data-open-concierge="Hello LAVIQORA Concierge, I need assistance with your fabric care collection." class="px-3 py-1 rounded-full border border-champagne/60 text-ivory hover:bg-champagne hover:text-obsidian transition text-[10px] font-semibold uppercase tracking-widest">
-          Direct Order
-        </button>
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div>
+        Free Express Shipping above <strong>₹999</strong>
+        &nbsp;|&nbsp; Codes: <strong>LAVIQORA10</strong>, <strong>WELCOME15</strong>
+      </div>
+      <div class="top-bar-right">
+        <span>Direct Support: <strong>+91 9450903018</strong></span>
+        <button type="button" class="btn-mini" data-action="open-contact" data-msg="Hello LAVIQORA Support, I need assistance with your fabric care products.">Direct Order</button>
       </div>
     </div>
   </div>
 
   <!-- Sticky Header -->
-  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-beige">
-    <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand -->
-      <a href="#top" class="flex flex-col leading-none">
-        <span class="font-serif-lux text-2xl sm:text-3xl font-bold tracking-[0.18em] text-obsidian">LAVIQORA</span>
-        <span class="text-[9px] uppercase tracking-[0.26em] text-forest font-semibold mt-0.5">Complete Fabric Care</span>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link">
+        <span class="brand-name">LAVIQORA</span>
+        <span class="brand-sub">Complete Fabric Care</span>
       </a>
 
-      <!-- Live Search (Desktop & Mobile) -->
-      <div class="relative flex-1 min-w-[210px] max-w-md order-3 lg:order-2 w-full lg:w-auto">
-        <input id="global-search" type="search" autocomplete="off" placeholder="Search 7 fabric care products, aromas..." class="w-full rounded-full border border-beige bg-white px-4 py-2 text-xs sm:text-sm focus:outline-none focus:border-champagne transition" />
-        <div id="search-dropdown" class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white border border-beige rounded-2xl lux-shadow z-50 overflow-hidden"></div>
+      <div class="header-search">
+        <input id="search-input" type="search" placeholder="Search 7 fabric care products..." autocomplete="off" />
       </div>
 
-      <!-- Actions -->
-      <div class="flex items-center gap-1.5 sm:gap-2 order-2 lg:order-3 flex-wrap">
-        <button type="button" id="btn-track-header" class="px-3 py-2 rounded-full border border-beige bg-white hover:border-champagne text-[11px] font-semibold transition">
-          Track
+      <div class="header-actions">
+        <button type="button" class="nav-btn" data-action="open-track">Track Order</button>
+        <button type="button" class="nav-btn" data-action="open-wishlist">
+          Wishlist <span id="wishlist-count" class="badge">0</span>
         </button>
-        <button type="button" id="btn-wishlist-header" class="px-3 py-2 rounded-full border border-beige bg-white hover:border-champagne text-[11px] font-semibold transition flex items-center gap-1.5">
-          <span>Wishlist</span>
-          <span id="badge-wishlist" class="bg-forest text-ivory text-[10px] px-1.5 py-0.5 rounded-full">0</span>
+        <button type="button" class="nav-btn" data-action="open-cart">
+          Cart <span id="cart-count" class="badge badge-gold">0</span>
         </button>
-        <button type="button" id="btn-cart-header" class="px-3 py-2 rounded-full border border-beige bg-white hover:border-champagne text-[11px] font-semibold transition flex items-center gap-1.5">
-          <span>Bag</span>
-          <span id="badge-cart" class="bg-obsidian text-champagne text-[10px] px-1.5 py-0.5 rounded-full">0</span>
-        </button>
-        <button type="button" id="btn-account-header" class="px-3 py-2 rounded-full border border-beige bg-white hover:border-champagne text-[11px] font-semibold transition">
-          Account
-        </button>
-        <button type="button" id="btn-admin-header" class="px-3.5 py-2 rounded-full bg-obsidian text-champagne hover:bg-forest hover:text-ivory text-[11px] font-bold uppercase tracking-wider transition">
-          Admin
-        </button>
+        <button type="button" class="nav-btn nav-btn-admin" data-action="open-admin">Admin</button>
       </div>
     </div>
   </header>
 
-  <!-- Cinematic Hero Banner -->
-  <section id="top" class="bg-gradient-to-br from-obsidian via-forest to-[#261E14] text-ivory relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 py-14 sm:py-20 grid lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-7 space-y-6">
-        <p class="text-[11px] uppercase tracking-[0.3em] text-champagne font-semibold">The Art of Caring for Every Fabric.</p>
-        <h1 class="font-serif-lux text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[1.03]">
-          Elevate the Art of Laundry.
-        </h1>
-        <p class="text-ivory/80 text-sm sm:text-base max-w-xl leading-relaxed">
-          Discover a new expression of fabric care, where freshness, fragrance and innovation come together for modern wardrobes, fine linens, and everyday rituals.
+  <!-- Hero Banner -->
+  <section id="top" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="hero-kicker">The Art of Caring for Every Fabric.</p>
+        <h1>Elevate the Art of Laundry.</h1>
+        <p class="hero-desc">
+          Discover a new expression of fabric care, where freshness, fragrance and innovation come together for modern wardrobes and fine home linens.
         </p>
-        <div class="flex flex-wrap gap-3 pt-2">
-          <a href="#collection" class="px-6 py-3.5 rounded-full bg-champagne text-obsidian hover:bg-[#d5b782] text-xs font-bold uppercase tracking-[0.16em] transition">
-            Explore Collection
-          </a>
-          <a href="#about" class="px-6 py-3.5 rounded-full border border-ivory/40 text-ivory hover:border-champagne hover:text-champagne text-xs font-bold uppercase tracking-[0.16em] transition">
-            Discover LAVIQORA
-          </a>
+        <div class="hero-cta">
+          <a href="#collection" class="btn-primary">Explore Collection</a>
+          <a href="#about" class="btn-outline-light">Discover LAVIQORA</a>
         </div>
-        <div class="grid grid-cols-3 gap-4 pt-4 max-w-md border-t border-ivory/15 text-xs">
-          <div><strong class="block font-serif-lux text-2xl text-champagne">7</strong><span class="text-ivory/70">Official Formulas</span></div>
-          <div><strong class="block font-serif-lux text-2xl text-champagne">4</strong><span class="text-ivory/70">Aroma Profiles</span></div>
-          <div><strong class="block font-serif-lux text-2xl text-champagne">COD</strong><span class="text-ivory/70">&amp; Pan-India</span></div>
+        <div class="hero-stats">
+          <div><strong>7</strong><span>Official Products</span></div>
+          <div><strong>₹999+</strong><span>Free Express Ship</span></div>
+          <div><strong>COD</strong><span>Available Pan-India</span></div>
         </div>
       </div>
-      <div class="lg:col-span-5">
-        <div class="rounded-3xl bg-white/5 border border-champagne/35 p-5 backdrop-blur-sm">
-          <img id="hero-showcase-img" src="" alt="LAVIQORA Signature Collection" class="w-full h-72 sm:h-80 object-cover rounded-2xl bg-beige/10" />
-          <div class="mt-4 flex items-center justify-between gap-3">
-            <div>
-              <p class="text-[10px] uppercase tracking-[0.2em] text-champagne font-semibold">Atelier Highlight</p>
-              <h2 class="font-serif-lux text-2xl text-ivory">Luxury Liquid Detergent</h2>
-            </div>
-            <button type="button" data-quick-view="liq-det" class="px-4 py-2 rounded-full bg-champagne text-obsidian text-xs font-bold uppercase tracking-wider hover:bg-ivory transition">
-              View
-            </button>
+
+      <div class="hero-card">
+        <img id="hero-featured-img" src="" alt="LAVIQORA Signature Fabric Care" />
+        <div class="hero-card-foot">
+          <div>
+            <p class="kicker" style="color: var(--gold);">Signature Formula</p>
+            <h2 class="serif" style="font-size: 24px; color: var(--ivory);">Luxury Liquid Detergent</h2>
           </div>
+          <button type="button" class="btn-primary" style="padding: 9px 18px;" data-action="view-product" data-id="p2">View</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Interactive Guided Selector: Which Care Suits Your Fabric? -->
-  <section class="bg-beige/70 border-y border-beige py-10">
-    <div class="max-w-7xl mx-auto px-4">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
+  <!-- Collection Section -->
+  <section id="collection" class="section">
+    <div class="container">
+      <div class="section-head">
         <div>
-          <p class="text-[11px] uppercase tracking-[0.25em] text-forest font-bold">Guided Care Finder</p>
-          <h2 class="font-serif-lux text-3xl sm:text-4xl font-semibold text-obsidian mt-1">Which Care Suits Your Fabric?</h2>
+          <p class="kicker">Official Catalog</p>
+          <h2 class="section-title">Complete Fabric Care</h2>
         </div>
-        <div id="fabric-guide-pills" class="flex flex-wrap gap-2">
-          <button type="button" data-fabric-filter="all" class="fabric-pill px-4 py-2 rounded-full text-xs font-semibold bg-obsidian text-champagne border border-obsidian transition">All Fabrics</button>
-          <button type="button" data-fabric-filter="silk" class="fabric-pill px-4 py-2 rounded-full text-xs font-semibold bg-white text-obsidian border border-beige hover:border-forest transition">Silk &amp; Delicates</button>
-          <button type="button" data-fabric-filter="stains" class="fabric-pill px-4 py-2 rounded-full text-xs font-semibold bg-white text-obsidian border border-beige hover:border-forest transition">Tough Stains</button>
-          <button type="button" data-fabric-filter="daily" class="fabric-pill px-4 py-2 rounded-full text-xs font-semibold bg-white text-obsidian border border-beige hover:border-forest transition">Daily Machine Wash</button>
-          <button type="button" data-fabric-filter="machine" class="fabric-pill px-4 py-2 rounded-full text-xs font-semibold bg-white text-obsidian border border-beige hover:border-forest transition">Machine Maintenance</button>
-          <button type="button" data-fabric-filter="aroma" class="fabric-pill px-4 py-2 rounded-full text-xs font-semibold bg-white text-obsidian border border-beige hover:border-forest transition">Extra Softness &amp; Aroma</button>
-        </div>
+        <select id="sort-select" class="sort-select" aria-label="Sort products">
+          <option value="default">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
       </div>
+
+      <div class="controls-row">
+        <div id="category-pills" class="pills"></div>
+      </div>
+
+      <div id="product-grid" class="product-grid"></div>
     </div>
   </section>
 
-  <!-- Official Collection Section -->
-  <section id="collection" class="py-14">
-    <div class="max-w-7xl mx-auto px-4">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
-        <div>
-          <p class="text-[11px] uppercase tracking-[0.25em] text-champagne font-bold">Official Catalog</p>
-          <h2 class="font-serif-lux text-4xl sm:text-5xl font-semibold text-obsidian mt-1">Complete Fabric Care</h2>
-        </div>
-
-        <!-- Filters & Sort -->
-        <div class="flex flex-wrap gap-2.5">
-          <select id="filter-category" class="rounded-full border border-beige bg-white px-4 py-2 text-xs font-medium focus:outline-none focus:border-champagne">
-            <option value="all">All 7 Categories</option>
-          </select>
-          <select id="filter-aroma" class="rounded-full border border-beige bg-white px-4 py-2 text-xs font-medium focus:outline-none focus:border-champagne">
-            <option value="all">All Aromas</option>
-            <option value="Fresh Linen">Fresh Linen</option>
-            <option value="Floral Notes">Floral Notes</option>
-            <option value="Soft Woods">Soft Woods</option>
-            <option value="Clean Musk">Clean Musk</option>
-          </select>
-          <select id="filter-sort" class="rounded-full border border-beige bg-white px-4 py-2 text-xs font-medium focus:outline-none focus:border-champagne">
-            <option value="popular">Sort: Popularity</option>
-            <option value="price-asc">Price: Low to High</option>
-            <option value="price-desc">Price: High to Low</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- Merchandising Tabs -->
-      <div id="merch-tabs" class="flex flex-wrap gap-2 mb-8">
-        <button type="button" data-merch-tab="all" class="merch-tab px-4 py-2 rounded-full text-xs font-semibold bg-forest text-ivory transition">All</button>
-        <button type="button" data-merch-tab="Featured" class="merch-tab px-4 py-2 rounded-full text-xs font-semibold bg-white border border-beige text-obsidian hover:border-forest transition">Featured</button>
-        <button type="button" data-merch-tab="Best Seller" class="merch-tab px-4 py-2 rounded-full text-xs font-semibold bg-white border border-beige text-obsidian hover:border-forest transition">Best Sellers</button>
-        <button type="button" data-merch-tab="New Arrival" class="merch-tab px-4 py-2 rounded-full text-xs font-semibold bg-white border border-beige text-obsidian hover:border-forest transition">New Arrivals</button>
-        <button type="button" data-merch-tab="Trending" class="merch-tab px-4 py-2 rounded-full text-xs font-semibold bg-white border border-beige text-obsidian hover:border-forest transition">Trending</button>
-        <button type="button" data-merch-tab="Exclusive" class="merch-tab px-4 py-2 rounded-full text-xs font-semibold bg-white border border-beige text-obsidian hover:border-forest transition">Exclusive</button>
-      </div>
-
-      <!-- Products Grid -->
-      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-    </div>
-  </section>
-
-  <!-- Luxury Aroma Experience -->
-  <section id="aroma" class="bg-beige/60 border-y border-beige py-14">
-    <div class="max-w-7xl mx-auto px-4">
-      <div class="mb-8">
-        <p class="text-[11px] uppercase tracking-[0.25em] text-forest font-bold">Fragrance &amp; Botanical Atelier</p>
-        <h2 class="font-serif-lux text-4xl sm:text-5xl font-semibold text-obsidian mt-1">An Experience Beyond Clean.</h2>
-        <p class="text-sm text-obsidian/70 mt-2 max-w-xl">Click any signature aroma profile below to filter matching LAVIQORA formulations.</p>
-      </div>
-      <div id="aroma-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
-    </div>
-  </section>
-
-  <!-- About LAVIQORA & Founder Branding -->
-  <section id="about" class="py-16">
-    <div class="max-w-7xl mx-auto px-4 grid lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-7 space-y-5">
-        <p class="text-[11px] uppercase tracking-[0.25em] text-champagne font-bold">About LAVIQORA</p>
-        <h2 class="font-serif-lux text-4xl sm:text-5xl font-semibold text-obsidian leading-tight">
-          Redefining the Everyday Ritual of Fabric Care.
-        </h2>
-        <p class="text-sm sm:text-base text-obsidian/75 leading-relaxed">
-          LAVIQORA brings together modern laundry innovation, thoughtful product design, and an elevated home-aroma experience. Every formulation is created to care gently for fabrics while transforming laundry into a calm, refined daily ritual.
+  <!-- About LAVIQORA & Founder Section -->
+  <section id="about" class="section about-section">
+    <div class="container about-grid">
+      <div>
+        <p class="kicker">About LAVIQORA</p>
+        <h2 class="section-title">Redefining the Everyday Ritual of Fabric Care.</h2>
+        <p style="margin-top: 14px; font-size: 14px; color: #3A3936;">
+          LAVIQORA brings together modern laundry innovation, thoughtful product design, and an elevated home-aroma experience. Each formula is crafted to care gently for fabrics while making everyday garment care feel refined and effortless.
         </p>
-        <div class="p-6 rounded-2xl bg-white border border-beige border-l-4 border-l-champagne max-w-lg">
-          <p class="text-[10px] uppercase tracking-[0.24em] text-forest font-bold">Founder &amp; Co-Founder – LAVIQORA</p>
-          <p class="font-serif-lux text-3xl font-bold text-obsidian mt-1">Himanshu Yadav</p>
-          <p class="text-xs italic text-obsidian/70 mt-1">"Founded with a vision to redefine fabric care."</p>
+        <div class="founder-card">
+          <p class="kicker">Founder &amp; Co-Founder – LAVIQORA</p>
+          <p class="serif" style="font-size: 32px; font-weight: 700; margin-top: 4px;">Himanshu Yadav</p>
+          <p style="font-size: 13px; font-style: italic; color: var(--muted); margin-top: 4px;">
+            "Founded with a vision to redefine fabric care."
+          </p>
         </div>
       </div>
-      <div class="lg:col-span-5 grid gap-4">
-        <div class="p-6 rounded-2xl bg-white border border-beige lux-shadow">
-          <p class="text-xs uppercase tracking-widest text-champagne font-bold mb-2">Client Impressions</p>
-          <p class="text-sm text-obsidian/80 italic">"The Sovereign Liquid Detergent leaves our linens crisp, soft, and subtly scented without feeling heavy."</p>
-          <p class="text-xs font-semibold text-forest mt-3">— Ananya M., Mumbai</p>
-        </div>
-        <div class="p-6 rounded-2xl bg-obsidian text-ivory border border-champagne/30">
-          <p class="text-xs uppercase tracking-widest text-champagne font-bold mb-2">Direct Concierge</p>
-          <p class="text-sm text-ivory/80">Need help choosing the right formula or placing a bulk order? Reach us directly on <strong class="text-champagne">+91 9450903018</strong>.</p>
-          <button type="button" data-open-concierge="Hello LAVIQORA, I would like product guidance." class="mt-4 px-4 py-2 rounded-full bg-champagne text-obsidian text-xs font-bold uppercase tracking-wider hover:bg-ivory transition">
-            Connect Now
-          </button>
+
+      <div class="concierge-card">
+        <p class="kicker" style="color: var(--gold);">Direct Concierge &amp; Orders</p>
+        <h3 class="serif" style="font-size: 30px; margin-top: 6px;">Personal Fabric Care Assistance</h3>
+        <p style="font-size: 13px; color: rgba(250,248,245,0.78); margin: 10px 0 18px;">
+          Need help choosing the right product or placing an order directly? Reach our support desk on <strong>+91 9450903018</strong>.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <a href="tel:+919450903018" class="btn-primary" style="padding: 10px 18px;">Call +91 9450903018</a>
+          <button type="button" class="btn-outline-light" style="padding: 10px 18px;" data-action="open-contact" data-msg="Hello LAVIQORA, I would like assistance placing an order.">Order Message</button>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="bg-obsidian text-ivory pt-16 pb-10 border-t border-champagne/30">
-    <div class="max-w-7xl mx-auto px-4">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
         <div>
-          <span class="font-serif-lux text-3xl font-bold tracking-[0.16em]">LAVIQORA</span>
-          <p class="text-xs text-ivory/70 mt-2 leading-relaxed">The Art of Caring for Every Fabric. Direct Concierge: +91 9450903018.</p>
-          <form id="newsletter-form" class="mt-4 flex gap-2">
-            <input id="newsletter-email" type="email" required placeholder="Email for private releases" class="flex-1 rounded-full bg-white/10 border border-ivory/20 px-3.5 py-2 text-xs text-ivory placeholder:text-ivory/50 focus:outline-none focus:border-champagne" />
-            <button type="submit" class="px-4 py-2 rounded-full bg-champagne text-obsidian text-xs font-bold uppercase">Join</button>
-          </form>
+          <span class="serif" style="font-size: 30px; font-weight: 700; letter-spacing: 0.14em;">LAVIQORA</span>
+          <p style="font-size: 12px; color: rgba(250,248,245,0.7); margin-top: 8px;">
+            The Art of Caring for Every Fabric.<br />
+            Direct Support: +91 9450903018
+          </p>
         </div>
         <div>
-          <h3 class="text-xs uppercase tracking-[0.2em] text-champagne font-bold mb-3">Explore</h3>
-          <ul class="space-y-2 text-xs text-ivory/75">
-            <li><a href="#about" class="hover:text-champagne">About LAVIQORA</a></li>
-            <li><a href="#collection" class="hover:text-champagne">Shop All Products</a></li>
-            <li><button type="button" id="footer-track-btn" class="hover:text-champagne">Order Tracking</button></li>
-            <li><button type="button" data-open-concierge="Hello LAVIQORA Support, I have a question." class="hover:text-champagne">Contact Us (+91 9450903018)</button></li>
+          <p class="footer-title">Shop &amp; Track</p>
+          <ul class="footer-list">
+            <li><a href="#collection">Shop All 7 Products</a></li>
+            <li><a href="#about">About LAVIQORA</a></li>
+            <li><button type="button" data-action="open-track">Track Your Order</button></li>
+            <li><button type="button" data-action="open-admin">Admin Portal</button></li>
           </ul>
         </div>
         <div>
-          <h3 class="text-xs uppercase tracking-[0.2em] text-champagne font-bold mb-3">Policies</h3>
-          <ul class="space-y-2 text-xs text-ivory/75">
-            <li><button type="button" data-policy="shipping" class="hover:text-champagne">Shipping Policy</button></li>
-            <li><button type="button" data-policy="returns" class="hover:text-champagne">Return &amp; Refund Policy</button></li>
-            <li><button type="button" data-policy="privacy" class="hover:text-champagne">Privacy Policy</button></li>
-            <li><button type="button" data-policy="terms" class="hover:text-champagne">Terms &amp; Conditions</button></li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="text-xs uppercase tracking-[0.2em] text-champagne font-bold mb-3">Social &amp; Atelier</h3>
-          <ul class="space-y-2 text-xs text-ivory/75">
-            <li><a href="#top" class="hover:text-champagne">Instagram (@laviqora)</a></li>
-            <li><a href="#top" class="hover:text-champagne">Pinterest Editorial</a></li>
-            <li><a href="#top" class="hover:text-champagne">YouTube Journal</a></li>
+          <p class="footer-title">Contact</p>
+          <ul class="footer-list">
+            <li><a href="tel:+919450903018">Call: +91 9450903018</a></li>
+            <li><a href="sms:+919450903018">SMS: +91 9450903018</a></li>
+            <li><button type="button" data-action="open-contact" data-msg="Hello LAVIQORA Support, I have an inquiry.">Copy Order Message</button></li>
           </ul>
         </div>
       </div>
 
-      <!-- Founder Signature Block -->
-      <div class="rounded-3xl border border-champagne/40 bg-white/[0.03] p-8 text-center mb-8">
-        <p class="text-[11px] uppercase tracking-[0.28em] text-champagne font-semibold">Founder &amp; Co-Founder – LAVIQORA</p>
-        <p class="font-serif-lux text-3xl sm:text-4xl font-bold text-ivory mt-1.5 tracking-wide">Himanshu Yadav</p>
-        <p class="text-xs sm:text-sm italic text-ivory/75 mt-2">"Founded with a vision to redefine fabric care."</p>
+      <div class="founder-footer-box">
+        <p class="kicker" style="color: var(--gold);">Founder &amp; Co-Founder – LAVIQORA</p>
+        <p class="serif" style="font-size: 36px; font-weight: 700; margin-top: 4px;">Himanshu Yadav</p>
+        <p style="font-size: 13px; font-style: italic; color: rgba(250,248,245,0.75); margin-top: 4px;">
+          "Founded with a vision to redefine fabric care."
+        </p>
       </div>
 
-      <p class="text-center text-xs text-ivory/55">© 2026 LAVIQORA. All Rights Reserved.</p>
+      <p class="copyright">© 2026 LAVIQORA. All Rights Reserved.</p>
     </div>
   </footer>
 
   <!-- ==================== MODALS & DRAWERS ==================== -->
 
   <!-- Product Detail Modal -->
-  <div id="modal-product" class="modal-backdrop fixed inset-0 z-50 bg-obsidian/70 backdrop-blur-sm items-center justify-center p-3 sm:p-6">
-    <div class="bg-ivory w-full max-w-4xl max-h-[92vh] rounded-3xl overflow-hidden flex flex-col lux-shadow">
-      <div class="px-6 py-4 bg-white border-b border-beige flex items-center justify-between">
-        <h3 id="pm-heading" class="font-serif-lux text-2xl sm:text-3xl font-semibold">Product Details</h3>
-        <button type="button" data-close-modal="modal-product" class="px-3.5 py-1.5 rounded-full border border-beige text-xs font-semibold hover:bg-beige">Close</button>
+  <div id="modal-product" class="overlay">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="pm-title" class="serif" style="font-size: 28px;">Product Details</h3>
+        <button type="button" class="btn-outline" data-action="close-modal" data-target="modal-product">Close</button>
       </div>
-      <div id="pm-content" class="p-5 sm:p-6 overflow-y-auto flex-1"></div>
+      <div id="pm-body" class="modal-body"></div>
     </div>
   </div>
 
   <!-- Slide-over Cart Drawer -->
-  <div id="drawer-cart" class="drawer-backdrop fixed inset-0 z-50 bg-obsidian/60 backdrop-blur-sm justify-end">
-    <div class="bg-ivory w-full max-w-md h-full flex flex-col lux-shadow">
-      <div class="px-5 py-4 bg-white border-b border-beige flex items-center justify-between">
-        <h3 class="font-serif-lux text-2xl font-semibold">Shopping Bag</h3>
-        <button type="button" data-close-modal="drawer-cart" class="px-3 py-1 rounded-full border border-beige text-xs font-semibold">Close</button>
+  <div id="drawer-cart" class="overlay drawer">
+    <div class="drawer-box">
+      <div class="modal-head">
+        <h3 class="serif" style="font-size: 26px;">Shopping Cart</h3>
+        <button type="button" class="btn-outline" data-action="close-modal" data-target="drawer-cart">Close</button>
       </div>
-      <div class="p-5 overflow-y-auto flex-1">
-        <div class="mb-4">
-          <p id="cart-shipping-text" class="text-xs font-semibold text-forest"></p>
-          <div class="w-full h-2 bg-beige rounded-full overflow-hidden mt-1.5">
-            <div id="cart-shipping-bar" class="h-full bg-forest transition-all duration-300" style="width:0%"></div>
-          </div>
+      <div class="modal-body">
+        <div style="margin-bottom: 14px;">
+          <p id="cart-ship-msg" style="font-size: 12px; font-weight: 700; color: var(--forest);"></p>
+          <div class="progress-track"><div id="cart-ship-bar" class="progress-fill"></div></div>
         </div>
-        <div id="cart-items-list" class="space-y-3"></div>
-        <div class="mt-5 flex gap-2">
-          <input id="cart-coupon-input" type="text" placeholder="Promo code (LAVIQORA10 / WELCOME15)" class="flex-1 rounded-xl border border-beige bg-white px-3 py-2 text-xs uppercase" />
-          <button type="button" id="btn-apply-coupon" class="px-4 py-2 rounded-xl bg-obsidian text-champagne text-xs font-bold">Apply</button>
+        <div id="cart-list"></div>
+        <div style="display: flex; gap: 8px; margin-top: 14px;">
+          <input id="coupon-input" class="input" placeholder="Promo code (LAVIQORA10 / WELCOME15)" style="text-transform: uppercase;" />
+          <button type="button" class="btn-dark" style="padding: 10px 16px;" data-action="apply-coupon">Apply</button>
         </div>
       </div>
-      <div id="cart-footer" class="p-5 bg-white border-t border-beige"></div>
+      <div id="cart-foot" class="modal-foot"></div>
     </div>
   </div>
 
   <!-- Slide-over Wishlist Drawer -->
-  <div id="drawer-wishlist" class="drawer-backdrop fixed inset-0 z-50 bg-obsidian/60 backdrop-blur-sm justify-end">
-    <div class="bg-ivory w-full max-w-md h-full flex flex-col lux-shadow">
-      <div class="px-5 py-4 bg-white border-b border-beige flex items-center justify-between">
-        <h3 class="font-serif-lux text-2xl font-semibold">Saved Wishlist</h3>
-        <button type="button" data-close-modal="drawer-wishlist" class="px-3 py-1 rounded-full border border-beige text-xs font-semibold">Close</button>
+  <div id="drawer-wishlist" class="overlay drawer">
+    <div class="drawer-box">
+      <div class="modal-head">
+        <h3 class="serif" style="font-size: 26px;">Saved Wishlist</h3>
+        <button type="button" class="btn-outline" data-action="close-modal" data-target="drawer-wishlist">Close</button>
       </div>
-      <div id="wishlist-items-list" class="p-5 overflow-y-auto flex-1 space-y-3"></div>
+      <div id="wishlist-list" class="modal-body"></div>
     </div>
   </div>
 
   <!-- Checkout Modal -->
-  <div id="modal-checkout" class="modal-backdrop fixed inset-0 z-50 bg-obsidian/70 backdrop-blur-sm items-center justify-center p-4">
-    <div class="bg-ivory w-full max-w-lg max-h-[92vh] rounded-3xl overflow-hidden flex flex-col lux-shadow">
-      <div class="px-6 py-4 bg-white border-b border-beige flex items-center justify-between">
-        <h3 class="font-serif-lux text-2xl font-semibold">Secure Checkout</h3>
-        <button type="button" data-close-modal="modal-checkout" class="px-3 py-1 rounded-full border border-beige text-xs font-semibold">Close</button>
+  <div id="modal-checkout" class="overlay">
+    <div class="modal-box md">
+      <div class="modal-head">
+        <h3 class="serif" style="font-size: 26px;">Secure Checkout</h3>
+        <button type="button" class="btn-outline" data-action="close-modal" data-target="modal-checkout">Close</button>
       </div>
-      <form id="checkout-form" class="p-6 overflow-y-auto space-y-3.5">
-        <input id="co-name" required placeholder="Full Name" class="w-full rounded-xl border border-beige bg-white px-4 py-2.5 text-sm" />
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <input id="co-phone" required pattern="[0-9]{10}" placeholder="10-digit Mobile Number" class="w-full rounded-xl border border-beige bg-white px-4 py-2.5 text-sm" />
-          <input id="co-email" type="email" required placeholder="Email Address" class="w-full rounded-xl border border-beige bg-white px-4 py-2.5 text-sm" />
+      <form id="checkout-form" class="modal-body form-grid">
+        <div>
+          <label class="field-label" for="co-name">Full Name</label>
+          <input id="co-name" class="input" required placeholder="Enter your full name" />
         </div>
-        <textarea id="co-address" rows="2" required placeholder="Complete Delivery Address" class="w-full rounded-xl border border-beige bg-white px-4 py-2.5 text-sm"></textarea>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <input id="co-pincode" required pattern="[0-9]{6}" placeholder="6-digit Pincode" class="w-full rounded-xl border border-beige bg-white px-4 py-2.5 text-sm" />
-          <select id="co-payment" class="w-full rounded-xl border border-beige bg-white px-4 py-2.5 text-sm">
-            <option value="COD">Cash on Delivery (COD)</option>
-            <option value="Online (Razorpay)">Online Payment (Razorpay UPI / Card)</option>
-          </select>
+        <div class="form-row-2">
+          <div>
+            <label class="field-label" for="co-phone">Mobile Number</label>
+            <input id="co-phone" class="input" required pattern="[0-9]{10}" placeholder="10-digit mobile" />
+          </div>
+          <div>
+            <label class="field-label" for="co-email">Email Address</label>
+            <input id="co-email" type="email" class="input" required placeholder="you@example.com" />
+          </div>
         </div>
-        <div id="co-razorpay-notice" class="hidden p-3.5 rounded-xl bg-amber-50 border border-champagne text-xs text-obsidian">
-          <strong>Razorpay Integration Notice:</strong> Live UPI/Card processing requires a verified merchant gateway backend. No fake payment success is simulated; selecting this records your order as <strong>Payment Pending</strong> for direct concierge confirmation on +91 9450903018.
+        <div>
+          <label class="field-label" for="co-address">Delivery Address</label>
+          <textarea id="co-address" class="input" rows="2" required placeholder="House No., Street, Landmark, City"></textarea>
         </div>
-        <div id="co-summary" class="p-3.5 rounded-xl bg-white border border-beige text-xs space-y-1"></div>
-        <button type="submit" class="w-full py-3 rounded-full bg-obsidian text-champagne hover:bg-forest hover:text-ivory text-xs font-bold uppercase tracking-widest transition">
-          Confirm &amp; Place Order
-        </button>
+        <div class="form-row-2">
+          <div>
+            <label class="field-label" for="co-pincode">6-Digit Pincode</label>
+            <input id="co-pincode" class="input" required pattern="[0-9]{6}" placeholder="e.g. 208001" />
+          </div>
+          <div>
+            <label class="field-label" for="co-payment">Payment Method</label>
+            <select id="co-payment" class="input">
+              <option value="Cash on Delivery">Cash on Delivery (COD)</option>
+              <option value="Online Payment (Razorpay Pending)">Online Payment (Razorpay UPI / Card)</option>
+            </select>
+          </div>
+        </div>
+        <div id="razorpay-notice" class="notice-box" style="display: none;">
+          <strong>Razorpay Verification Pending:</strong> Live online payments require a verified merchant gateway backend. No fake payment success is simulated; your order will be recorded as <strong>Payment Pending</strong> for direct verification on <strong>+91 9450903018</strong>.
+        </div>
+        <div id="co-summary" style="background: var(--white); border: 1px solid var(--beige); border-radius: 12px; padding: 12px; font-size: 13px;"></div>
+        <button type="submit" class="btn-dark" style="width: 100%; padding: 13px;">Confirm &amp; Place Order</button>
       </form>
     </div>
   </div>
 
   <!-- Order Tracking Modal -->
-  <div id="modal-track" class="modal-backdrop fixed inset-0 z-50 bg-obsidian/70 backdrop-blur-sm items-center justify-center p-4">
-    <div class="bg-ivory w-full max-w-xl max-h-[90vh] rounded-3xl overflow-hidden flex flex-col lux-shadow">
-      <div class="px-6 py-4 bg-white border-b border-beige flex items-center justify-between">
-        <h3 class="font-serif-lux text-2xl font-semibold">Track Your Order</h3>
-        <button type="button" data-close-modal="modal-track" class="px-3 py-1 rounded-full border border-beige text-xs font-semibold">Close</button>
+  <div id="modal-track" class="overlay">
+    <div class="modal-box md">
+      <div class="modal-head">
+        <h3 class="serif" style="font-size: 26px;">Order Tracking</h3>
+        <button type="button" class="btn-outline" data-action="close-modal" data-target="modal-track">Close</button>
       </div>
-      <div class="p-6 overflow-y-auto space-y-4">
-        <div class="flex gap-2">
-          <input id="track-query" placeholder="Enter Order ID (e.g. LVQ-2026-1001) or Mobile" class="flex-1 rounded-xl border border-beige bg-white px-4 py-2.5 text-sm" />
-          <button type="button" id="btn-run-track" class="px-5 py-2.5 rounded-xl bg-obsidian text-champagne text-xs font-bold uppercase">Track</button>
+      <div class="modal-body">
+        <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+          <input id="track-input" class="input" placeholder="Enter Order ID (e.g. LVQ-2026-1001) or Mobile" />
+          <button type="button" class="btn-dark" data-action="run-track">Track</button>
         </div>
-        <div id="track-output" class="text-sm"></div>
+        <div id="track-result"></div>
       </div>
     </div>
   </div>
 
-  <!-- Customer Account Modal -->
-  <div id="modal-account" class="modal-backdrop fixed inset-0 z-50 bg-obsidian/70 backdrop-blur-sm items-center justify-center p-4">
-    <div class="bg-ivory w-full max-w-lg max-h-[90vh] rounded-3xl overflow-hidden flex flex-col lux-shadow">
-      <div class="px-6 py-4 bg-white border-b border-beige flex items-center justify-between">
-        <h3 class="font-serif-lux text-2xl font-semibold">Customer Account</h3>
-        <button type="button" data-close-modal="modal-account" class="px-3 py-1 rounded-full border border-beige text-xs font-semibold">Close</button>
+  <!-- Direct Contact / Order Preview Modal (No external wa.me links) -->
+  <div id="modal-contact" class="overlay">
+    <div class="modal-box sm">
+      <div class="modal-head">
+        <h3 class="serif" style="font-size: 26px;">Direct Contact &amp; Order</h3>
+        <button type="button" class="btn-outline" data-action="close-modal" data-target="modal-contact">Close</button>
       </div>
-      <div id="account-content" class="p-6 overflow-y-auto"></div>
-    </div>
-  </div>
-
-  <!-- Direct Concierge / WhatsApp Modal -->
-  <div id="modal-concierge" class="modal-backdrop fixed inset-0 z-50 bg-obsidian/70 backdrop-blur-sm items-center justify-center p-4">
-    <div class="bg-ivory w-full max-w-md rounded-3xl overflow-hidden flex flex-col lux-shadow">
-      <div class="px-6 py-4 bg-white border-b border-beige flex items-center justify-between">
-        <h3 class="font-serif-lux text-2xl font-semibold">Direct Order &amp; Concierge</h3>
-        <button type="button" data-close-modal="modal-concierge" class="px-3 py-1 rounded-full border border-beige text-xs font-semibold">Close</button>
-      </div>
-      <div class="p-6 space-y-4">
-        <div class="p-4 rounded-2xl bg-white border border-beige flex items-center justify-between gap-3">
+      <div class="modal-body form-grid">
+        <div style="background: var(--white); border: 1px solid var(--beige); border-radius: 14px; padding: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
           <div>
-            <p class="text-[10px] uppercase tracking-widest text-forest font-bold">Official Number</p>
-            <p class="font-serif-lux text-2xl font-bold">+91 9450903018</p>
+            <p class="kicker">Official Support</p>
+            <p class="serif" style="font-size: 26px; font-weight: 700;">+91 9450903018</p>
           </div>
-          <div class="flex gap-2">
-            <a href="tel:+919450903018" class="px-3 py-1.5 rounded-full bg-obsidian text-champagne text-xs font-bold">Call</a>
-            <a href="sms:+919450903018" class="px-3 py-1.5 rounded-full border border-beige text-xs font-bold">SMS</a>
+          <div style="display: flex; gap: 8px;">
+            <a href="tel:+919450903018" class="btn-dark" style="padding: 8px 14px;">Call</a>
+            <a href="sms:+919450903018" class="btn-outline" style="padding: 8px 14px;">SMS</a>
           </div>
         </div>
         <div>
-          <label class="text-xs font-semibold block mb-1">Prepared Message</label>
-          <textarea id="concierge-message-box" rows="4" class="w-full rounded-xl border border-beige bg-white p-3 text-xs"></textarea>
+          <label class="field-label" for="contact-msg">Order / Inquiry Message</label>
+          <textarea id="contact-msg" class="input" rows="4"></textarea>
         </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" id="btn-copy-concierge" class="py-2.5 rounded-full bg-champagne text-obsidian text-xs font-bold uppercase">Copy Message</button>
-          <button type="button" id="btn-launch-wa" class="py-2.5 rounded-full bg-forest text-ivory text-xs font-bold uppercase">Open WhatsApp</button>
-        </div>
+        <button type="button" class="btn-primary" style="width: 100%;" data-action="copy-contact-msg">Copy Order Message</button>
       </div>
     </div>
   </div>
 
-  <!-- Policy Modal -->
-  <div id="modal-policy" class="modal-backdrop fixed inset-0 z-50 bg-obsidian/70 backdrop-blur-sm items-center justify-center p-4">
-    <div class="bg-ivory w-full max-w-md rounded-3xl overflow-hidden flex flex-col lux-shadow">
-      <div class="px-6 py-4 bg-white border-b border-beige flex items-center justify-between">
-        <h3 id="policy-heading" class="font-serif-lux text-2xl font-semibold">Policy</h3>
-        <button type="button" data-close-modal="modal-policy" class="px-3 py-1 rounded-full border border-beige text-xs font-semibold">Close</button>
-      </div>
-      <div id="policy-text" class="p-6 text-sm text-obsidian/80 leading-relaxed"></div>
-    </div>
-  </div>
-
-  <!-- ==================== PROTECTED ADMIN PORTAL MODAL ==================== -->
-  <div id="modal-admin" class="modal-backdrop fixed inset-0 z-50 bg-obsidian/80 backdrop-blur-sm items-center justify-center p-2 sm:p-5">
-    <div class="bg-ivory w-full max-w-6xl max-h-[95vh] rounded-3xl overflow-hidden flex flex-col lux-shadow">
-      <div class="px-5 py-4 bg-obsidian text-ivory border-b border-champagne/30 flex flex-wrap items-center justify-between gap-3">
+  <!-- Protected Admin Portal Modal -->
+  <div id="modal-admin" class="overlay">
+    <div class="modal-box xl">
+      <div class="modal-head modal-head-dark">
         <div>
-          <p class="text-[10px] uppercase tracking-[0.24em] text-champagne font-bold">Protected Operations</p>
-          <h3 class="font-serif-lux text-2xl sm:text-3xl font-semibold">LAVIQORA Admin Portal</h3>
+          <p class="kicker" style="color: var(--gold);">Protected Portal</p>
+          <h3 class="serif" style="font-size: 28px;">LAVIQORA Admin Dashboard</h3>
         </div>
-        <div class="flex items-center gap-2">
-          <button type="button" id="btn-admin-logout" class="hidden px-4 py-1.5 rounded-full border border-champagne text-champagne hover:bg-champagne hover:text-obsidian text-xs font-bold uppercase transition">
-            Logout Admin
-          </button>
-          <button type="button" data-close-modal="modal-admin" class="px-4 py-1.5 rounded-full bg-white/10 text-ivory hover:bg-white/20 text-xs font-semibold">
-            Close
-          </button>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <button type="button" id="btn-admin-logout" class="btn-mini" style="display: none;" data-action="admin-logout">Logout</button>
+          <button type="button" class="btn-mini" data-action="close-modal" data-target="modal-admin">Close</button>
         </div>
       </div>
 
-      <!-- Admin Login View -->
-      <div id="admin-login-view" class="p-6 sm:p-10 overflow-y-auto">
-        <form id="admin-login-form" class="max-w-md mx-auto bg-white border border-beige rounded-3xl p-6 sm:p-8 space-y-4 lux-shadow">
-          <div class="text-center">
-            <p class="text-[10px] uppercase tracking-[0.25em] text-forest font-bold">Authorized Access Only</p>
-            <h4 class="font-serif-lux text-3xl font-semibold mt-1">Admin Sign In</h4>
+      <!-- Admin Login Form -->
+      <div id="admin-login-panel" class="modal-body">
+        <form id="admin-login-form" style="max-width: 420px; margin: 24px auto; background: var(--white); border: 1px solid var(--beige); border-radius: 20px; padding: 26px;" class="form-grid">
+          <div style="text-align: center; margin-bottom: 6px;">
+            <p class="kicker">Authorized Access</p>
+            <h4 class="serif" style="font-size: 30px;">Admin Sign In</h4>
           </div>
           <div>
-            <label class="text-xs font-semibold block mb-1">Admin User ID</label>
-            <input id="admin-uid" type="text" required autocomplete="username" placeholder="Enter Admin User ID" class="w-full rounded-xl border border-beige px-4 py-2.5 text-sm focus:outline-none focus:border-champagne" />
+            <label class="field-label" for="admin-uid">User ID</label>
+            <input id="admin-uid" class="input" required autocomplete="username" placeholder="Enter Admin User ID" />
           </div>
           <div>
-            <label class="text-xs font-semibold block mb-1">Password</label>
-            <input id="admin-pwd" type="password" required autocomplete="current-password" placeholder="Enter Password" class="w-full rounded-xl border border-beige px-4 py-2.5 text-sm focus:outline-none focus:border-champagne" />
+            <label class="field-label" for="admin-pwd">Password</label>
+            <input id="admin-pwd" type="password" class="input" required autocomplete="current-password" placeholder="Enter Password" />
           </div>
-          <p id="admin-login-error" class="hidden text-xs text-red-600 font-semibold"></p>
-          <button type="submit" class="w-full py-3 rounded-full bg-obsidian text-champagne hover:bg-forest hover:text-ivory text-xs font-bold uppercase tracking-widest transition">
-            Login to Admin Dashboard
-          </button>
+          <p id="admin-login-err" class="error-text" style="display: none;"></p>
+          <button type="submit" class="btn-dark" style="width: 100%; padding: 12px;">Login to Admin Portal</button>
         </form>
       </div>
 
-      <!-- Admin Dashboard View -->
-      <div id="admin-dashboard-view" class="hidden flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
-        <!-- Tabs -->
-        <div id="admin-tabs-bar" class="flex flex-wrap gap-2 border-b border-beige pb-3">
-          <button type="button" data-admin-tab="overview" class="admin-tab-btn px-4 py-2 rounded-full text-xs font-bold uppercase bg-obsidian text-champagne">Overview</button>
-          <button type="button" data-admin-tab="products" class="admin-tab-btn px-4 py-2 rounded-full text-xs font-bold uppercase bg-white border border-beige text-obsidian">Products &amp; Gallery Upload</button>
-          <button type="button" data-admin-tab="orders" class="admin-tab-btn px-4 py-2 rounded-full text-xs font-bold uppercase bg-white border border-beige text-obsidian">Orders</button>
-          <button type="button" data-admin-tab="customers" class="admin-tab-btn px-4 py-2 rounded-full text-xs font-bold uppercase bg-white border border-beige text-obsidian">Customers</button>
-          <button type="button" data-admin-tab="coupons" class="admin-tab-btn px-4 py-2 rounded-full text-xs font-bold uppercase bg-white border border-beige text-obsidian">Coupons</button>
+      <!-- Admin Dashboard Panel -->
+      <div id="admin-dash-panel" class="modal-body" style="display: none;">
+        <div class="admin-tabs">
+          <button type="button" class="pill active" data-action="admin-tab" data-tab="overview">1. Overview</button>
+          <button type="button" class="pill" data-action="admin-tab" data-tab="products">2. Products &amp; Gallery Upload</button>
+          <button type="button" class="pill" data-action="admin-tab" data-tab="orders">3. Orders</button>
+          <button type="button" class="pill" data-action="admin-tab" data-tab="coupons">4. Coupons</button>
         </div>
-
-        <!-- Tab Content Container -->
-        <div id="admin-tab-content"></div>
+        <div id="admin-tab-body"></div>
       </div>
     </div>
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast-banner" class="toast-banner fixed bottom-5 left-1/2 z-[100] bg-obsidian text-ivory border border-champagne px-5 py-2.5 rounded-full text-xs font-semibold lux-shadow"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- ==================== APPLICATION SCRIPT ==================== -->
   <script>
     (function () {
       'use strict';
 
-      const ADMIN_UID = 'adv@himanshu9810';
-      const ADMIN_PWD = 'adv@himanshu14791';
-      const SUPPORT_PHONE = '919450903018';
-      const FREE_SHIPPING_MIN = 999;
+      /* ==================== CONSTANTS ==================== */
+      const ADMIN_ID = 'adv@himanshu9810';
+      const ADMIN_PASS = 'adv@himanshu14791';
+      const FREE_SHIP_THRESHOLD = 999;
 
-      const KEYS = {
-        products: 'lvq_v3_products',
-        orders: 'lvq_v3_orders',
-        cart: 'lvq_v3_cart',
-        wishlist: 'lvq_v3_wishlist',
-        user: 'lvq_v3_user',
-        customers: 'lvq_v3_customers',
-        coupons: 'lvq_v3_coupons'
+      const STORAGE = {
+        products: 'laviqora_clean_products_v1',
+        orders: 'laviqora_clean_orders_v1',
+        cart: 'laviqora_clean_cart_v1',
+        wishlist: 'laviqora_clean_wishlist_v1',
+        coupons: 'laviqora_clean_coupons_v1'
       };
 
-      /* Crisp Inline SVG Editorial Product Placeholders (Never Broken) */
-      function makeBottleSvg(title, subtitle, bg, fg, accent) {
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="700" height="520" viewBox="0 0 700 520">
-          <defs>
-            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="${bg}"/>
-              <stop offset="100%" stop-color="#0F0F10"/>
-            </linearGradient>
-          </defs>
-          <rect width="700" height="520" fill="url(#g)"/>
-          <rect x="24" y="24" width="652" height="472" rx="18" fill="none" stroke="${accent}" stroke-opacity="0.35" stroke-width="1.5"/>
-          <rect x="265" y="105" width="170" height="270" rx="28" fill="${fg}" fill-opacity="0.12" stroke="${accent}" stroke-width="2"/>
-          <rect x="315" y="68" width="70" height="38" rx="8" fill="${accent}"/>
-          <rect x="285" y="180" width="130" height="120" rx="8" fill="#FAF8F5" fill-opacity="0.95"/>
-          <text x="350" y="220" text-anchor="middle" font-family="Georgia,serif" font-size="18" font-weight="bold" letter-spacing="3" fill="#0F0F10">LAVIQORA</text>
-          <text x="350" y="248" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1B332A">${title.slice(0, 22)}</text>
-          <text x="350" y="272" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#555">${subtitle}</text>
-          <text x="350" y="438" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#FAF8F5">${title}</text>
-        </svg>`;
+      /* Clean Inline SVG Visuals (100% offline-safe, replaceable via Admin Gallery Upload) */
+      function buildProductSvg(title, sub, bgColor) {
+        const svg =
+          '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">' +
+          '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0%" stop-color="' + bgColor + '"/>' +
+          '<stop offset="100%" stop-color="#0F0F10"/>' +
+          '</linearGradient></defs>' +
+          '<rect width="600" height="450" fill="url(#bg)"/>' +
+          '<rect x="20" y="20" width="560" height="410" rx="16" fill="none" stroke="#C5A46D" stroke-opacity="0.4" stroke-width="1.5"/>' +
+          '<rect x="225" y="92" width="150" height="230" rx="24" fill="#FAF8F5" fill-opacity="0.1" stroke="#C5A46D" stroke-width="2"/>' +
+          '<rect x="270" y="58" width="60" height="34" rx="7" fill="#C5A46D"/>' +
+          '<rect x="243" y="156" width="114" height="106" rx="8" fill="#FAF8F5"/>' +
+          '<text x="300" y="192" text-anchor="middle" font-family="Georgia,serif" font-size="16" font-weight="bold" letter-spacing="2" fill="#0F0F10">LAVIQORA</text>' +
+          '<text x="300" y="218" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#1B332A">' + title.slice(0, 22) + '</text>' +
+          '<text x="300" y="238" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#5C5B58">' + sub + '</text>' +
+          '<text x="300" y="382" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#FAF8F5">' + title + '</text>' +
+          '</svg>';
         return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
       }
 
       const DEFAULT_PRODUCTS = [
         {
-          id: 'pow-det',
-          name: 'Atelier Detergent Powder',
+          id: 'p1',
+          name: 'Premium Detergent Powder',
           category: 'Premium Detergent Powder',
-          price: 590,
-          discountPrice: 490,
+          price: 699,
+          mrp: 899,
+          stock: 40,
           sizes: ['1 kg', '2 kg', '4 kg'],
-          aroma: 'Fresh Linen',
-          stock: 42,
-          fabric: 'daily',
-          tags: ['Featured', 'Best Seller'],
-          image: makeBottleSvg('Detergent Powder', '1 kg · Fresh Linen', '#1B332A', '#EDE4D3', '#C5A46D'),
-          desc: 'Finely milled powder formulation crafted for bright whites, balanced rinsing, and clean everyday freshness.',
-          usage: 'Use 1 scoop (35g) for regular loads and 1.5 scoops for heavily soiled garments. Suitable for front & top load machines.',
-          reviews: [{ author: 'Kavita R.', rating: 5, text: 'Dissolves cleanly with a refined, fresh linen finish.' }]
+          desc: 'Finely milled luxury detergent powder for bright whites, balanced rinsing, and lasting freshness.',
+          image: buildProductSvg('Premium Detergent Powder', '1 kg · Fresh Linen', '#1B332A')
         },
         {
-          id: 'liq-det',
-          name: 'Sovereign Liquid Detergent',
+          id: 'p2',
+          name: 'Luxury Liquid Detergent',
           category: 'Luxury Liquid Detergent',
-          price: 790,
-          discountPrice: 680,
+          price: 849,
+          mrp: 1099,
+          stock: 35,
           sizes: ['500 ml', '1 L', '2 L'],
-          aroma: 'Floral Notes',
-          stock: 36,
-          fabric: 'daily',
-          tags: ['Featured', 'Best Seller', 'Exclusive'],
-          image: makeBottleSvg('Liquid Detergent', '1 L · Floral Notes', '#0F0F10', '#FAF8F5', '#C5A46D'),
-          desc: 'Concentrated liquid fabric wash designed for darks, colors, and daily luxury garments with gentle fiber care.',
-          usage: 'Pour 35 ml into the dispenser drawer or dosing cap per standard machine load.',
-          reviews: [{ author: 'Nikhil S.', rating: 5, text: 'Feels like a fine fragrance house made a detergent.' }]
+          desc: 'Concentrated liquid fabric wash formulated for darks, colors, and daily luxury garments.',
+          image: buildProductSvg('Luxury Liquid Detergent', '1 L · Floral Notes', '#231D15')
         },
         {
-          id: 'laundry-sheets',
-          name: 'Featherweight Laundry Sheets',
+          id: 'p3',
+          name: 'Innovative Laundry Sheets',
           category: 'Innovative Laundry Sheets',
-          price: 650,
-          discountPrice: 550,
-          sizes: ['30 Sheets', '60 Sheets'],
-          aroma: 'Clean Musk',
+          price: 599,
+          mrp: 799,
           stock: 50,
-          fabric: 'daily',
-          tags: ['New Arrival', 'Trending'],
-          image: makeBottleSvg('Laundry Sheets', '30 Sheets · Clean Musk', '#2B241B', '#FAF8F5', '#C5A46D'),
-          desc: 'Ultra-light, pre-measured dissolvable laundry sheets for zero-spill home care and effortless travel.',
-          usage: 'Place 1 sheet directly in the drum for regular loads or 2 sheets for heavy loads. Works in cold and warm water.',
-          reviews: [{ author: 'Pooja D.', rating: 5, text: 'Zero mess and dissolves completely in cold cycles.' }]
+          sizes: ['30 Sheets', '60 Sheets'],
+          desc: 'Ultra-light, pre-measured dissolvable laundry sheets for effortless home care and travel.',
+          image: buildProductSvg('Innovative Laundry Sheets', '30 Sheets · Clean Musk', '#1D2926')
         },
         {
-          id: 'fabric-softener',
-          name: 'Velvet Drape Fabric Softener',
+          id: 'p4',
+          name: 'Fabric Softener',
           category: 'Fabric Softener',
-          price: 720,
-          discountPrice: 590,
-          sizes: ['500 ml', '1 L'],
-          aroma: 'Soft Woods',
+          price: 549,
+          mrp: 699,
           stock: 28,
-          fabric: 'aroma',
-          tags: ['Best Seller', 'Trending'],
-          image: makeBottleSvg('Fabric Softener', '1 L · Soft Woods', '#1B332A', '#C5A46D', '#EDE4D3'),
-          desc: 'Conditioning rinse emulsion that reduces static and leaves towels, bedding, and knits supple.',
-          usage: 'Add 25 ml to the dedicated softener compartment for the final rinse cycle.',
-          reviews: [{ author: 'Arjun T.', rating: 5, text: 'Towels and sheets feel hotel-grade soft.' }]
+          sizes: ['500 ml', '1 L', '2 L'],
+          desc: 'Conditioning rinse emulsion that leaves towels, linens, and knits supple with subtle aroma.',
+          image: buildProductSvg('Fabric Softener', '1 L · Soft Woods', '#1B332A')
         },
         {
-          id: 'stain-remover',
-          name: 'Clarify Targeted Stain Remover',
+          id: 'p5',
+          name: 'Advanced Stain Remover',
           category: 'Advanced Stain Remover',
-          price: 540,
-          discountPrice: 460,
+          price: 449,
+          mrp: 599,
+          stock: 18,
           sizes: ['250 ml', '500 ml'],
-          aroma: 'Fresh Linen',
-          stock: 19,
-          fabric: 'stains',
-          tags: ['Trending'],
-          image: makeBottleSvg('Stain Remover', '250 ml · Targeted Care', '#24201C', '#EDE4D3', '#C5A46D'),
-          desc: 'Precision pre-treat solution designed to lift collar rings, cuff marks, and everyday spills before washing.',
-          usage: 'Apply directly to the stain, allow 10 minutes to act without drying, then wash normally.',
-          reviews: [{ author: 'Divya K.', rating: 5, text: 'Rescued two crisp white shirts effortlessly.' }]
+          desc: 'Targeted pre-treat solution designed to lift collar rings, cuff marks, and everyday spills.',
+          image: buildProductSvg('Advanced Stain Remover', '250 ml · Targeted Care', '#2A2118')
         },
         {
-          id: 'machine-cleaner',
-          name: 'Sanctum Washing Machine Cleaner',
+          id: 'p6',
+          name: 'Washing Machine Cleaner',
           category: 'Washing Machine Cleaner',
-          price: 499,
-          discountPrice: 420,
-          sizes: ['250 ml', '500 ml (2 Pack)'],
-          aroma: 'Fresh Linen',
+          price: 399,
+          mrp: 499,
           stock: 8,
-          fabric: 'machine',
-          tags: ['New Arrival'],
-          image: makeBottleSvg('Machine Cleaner', 'Drum & Seal Hygiene', '#162822', '#FAF8F5', '#C5A46D'),
-          desc: 'Monthly drum maintenance formula to clear detergent buildup and keep your washing machine fresh.',
-          usage: 'Pour into empty drum or dispenser and run a 60°C or Tub Clean cycle once every 30 days.',
-          reviews: [{ author: 'Harsh V.', rating: 5, text: 'Eliminated damp machine odor on the very first cycle.' }]
+          sizes: ['250 ml', '500 ml (Pack of 2)'],
+          desc: 'Monthly drum maintenance formula to clear detergent residue and keep your machine fresh.',
+          image: buildProductSvg('Washing Machine Cleaner', 'Drum & Seal Hygiene', '#162822')
         },
         {
-          id: 'delicate-wash',
-          name: 'Soie & Cashmere Delicate Wash',
+          id: 'p7',
+          name: 'Delicate Fabric Wash',
           category: 'Delicate Fabric Wash',
-          price: 860,
-          discountPrice: 740,
-          sizes: ['300 ml', '600 ml'],
-          aroma: 'Floral Notes',
+          price: 749,
+          mrp: 949,
           stock: 22,
-          fabric: 'silk',
-          tags: ['Featured', 'Exclusive'],
-          image: makeBottleSvg('Delicate Wash', 'Silk, Wool & Lace', '#1F1B18', '#FAF8F5', '#C5A46D'),
-          desc: 'Gentle wash formulated specifically for silk, cashmere, wool, and fine lace garments.',
-          usage: 'Mix 15 ml in cool water, soak gently for 5–10 minutes, and rinse without wringing.',
-          reviews: [{ author: 'Ritu M.', rating: 5, text: 'Safe and gentle on my finest silk stoles.' }]
+          sizes: ['300 ml', '600 ml'],
+          desc: 'Gentle wash crafted specifically for silk, cashmere, wool, and fine lace garments.',
+          image: buildProductSvg('Delicate Fabric Wash', 'Silk, Wool & Lace', '#241E1A')
         }
       ];
 
       const DEFAULT_ORDERS = [
         {
           id: 'LVQ-2026-1001',
-          createdAt: '2026-12-29',
-          customerName: 'Aarav Sharma',
+          date: '2026-12-30',
+          name: 'Aarav Sharma',
           phone: '9876543210',
           email: 'aarav@example.com',
           address: '42 Civil Lines, Kanpur',
           pincode: '208001',
-          paymentMethod: 'COD',
+          payment: 'Cash on Delivery',
           status: 'Shipped',
-          total: 1270,
+          total: 1398,
           items: [
-            { id: 'liq-det', name: 'Sovereign Liquid Detergent', size: '1 L', qty: 1, price: 680 },
-            { id: 'fabric-softener', name: 'Velvet Drape Fabric Softener', size: '1 L', qty: 1, price: 590 }
+            { id: 'p2', name: 'Luxury Liquid Detergent', size: '1 L', qty: 1, price: 849 },
+            { id: 'p4', name: 'Fabric Softener', size: '1 L', qty: 1, price: 549 }
           ]
         }
       ];
 
-      const AROMA_PROFILES = [
-        { name: 'Fresh Linen', note: 'Crisp cotton, airy citrus mist, sunlit clarity.' },
-        { name: 'Floral Notes', note: 'White neroli, jasmine petals, soft morning dew.' },
-        { name: 'Soft Woods', note: 'Cedarwood shavings, warm amber, calm sandalwood.' },
-        { name: 'Clean Musk', note: 'Powdery white musk, skin-close quiet elegance.' }
-      ];
-
-      function readStore(key, fallback) {
+      /* ==================== STATE & STORAGE ==================== */
+      function loadJSON(key, fallback) {
         try {
           const raw = localStorage.getItem(key);
           return raw ? JSON.parse(raw) : fallback;
-        } catch (err) {
+        } catch (e) {
           return fallback;
         }
       }
 
-      function writeStore(key, value) {
+      function saveJSON(key, val) {
         try {
-          localStorage.setItem(key, JSON.stringify(value));
+          localStorage.setItem(key, JSON.stringify(val));
           return true;
-        } catch (err) {
-          console.warn('Storage write warning:', err);
+        } catch (e) {
           return false;
         }
       }
 
       const state = {
-        products: readStore(KEYS.products, DEFAULT_PRODUCTS),
-        orders: readStore(KEYS.orders, DEFAULT_ORDERS),
-        cart: readStore(KEYS.cart, []),
-        wishlist: readStore(KEYS.wishlist, []),
-        user: readStore(KEYS.user, null),
-        customers: readStore(KEYS.customers, [
-          { name: 'Aarav Sharma', phone: '9876543210', email: 'aarav@example.com', address: '42 Civil Lines, Kanpur', pincode: '208001' }
-        ]),
-        coupons: readStore(KEYS.coupons, { LAVIQORA10: 10, WELCOME15: 15 }),
+        products: loadJSON(STORAGE.products, DEFAULT_PRODUCTS),
+        orders: loadJSON(STORAGE.orders, DEFAULT_ORDERS),
+        cart: loadJSON(STORAGE.cart, []),
+        wishlist: loadJSON(STORAGE.wishlist, []),
+        coupons: loadJSON(STORAGE.coupons, { LAVIQORA10: 10, WELCOME15: 15 }),
         appliedCoupon: null,
-        fabricFilter: 'all',
-        merchTab: 'all',
-        aromaFilter: 'all',
+        selectedCategory: 'All',
         adminLoggedIn: false,
-        adminTab: 'overview',
-        editingProductId: null
+        adminTab: 'overview'
       };
 
-      const fmtINR = (n) => '₹' + Math.round(Number(n || 0)).toLocaleString('en-IN');
+      /* ==================== HELPERS ==================== */
+      function inr(num) {
+        return '₹' + Math.round(Number(num || 0)).toLocaleString('en-IN');
+      }
 
       function esc(str) {
-        return String(str == null ? '' : str).replace(/[&<>"']/g, (ch) => ({
-          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-        }[ch]));
+        return String(str == null ? '' : str).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
       }
 
+      let toastTimer = null;
       function showToast(msg) {
-        const el = document.getElementById('toast-banner');
+        const el = document.getElementById('toast');
         el.textContent = msg;
-        el.classList.add('is-visible');
-        clearTimeout(showToast._timer);
-        showToast._timer = setTimeout(() => el.classList.remove('is-visible'), 2800);
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2800);
       }
 
-      function openModal(id) {
+      function openOverlay(id) {
         const el = document.getElementById(id);
-        if (el) el.classList.add('is-open');
+        if (el) el.classList.add('open');
       }
 
-      function closeModal(id) {
+      function closeOverlay(id) {
         const el = document.getElementById(id);
-        if (el) el.classList.remove('is-open');
+        if (el) el.classList.remove('open');
       }
 
-      /* Compress any Gallery Image via Offscreen Canvas (max 700px wide, JPEG 0.72) */
-      function compressImageFile(file) {
-        return new Promise((resolve, reject) => {
+      /* Compress gallery image via HTML5 Canvas (max 600px, JPEG 0.75) */
+      function compressGalleryImage(file) {
+        return new Promise(function (resolve, reject) {
           const reader = new FileReader();
-          reader.onerror = () => reject(new Error('Could not read file'));
-          reader.onload = () => {
+          reader.onerror = function () { reject(new Error('File read error')); };
+          reader.onload = function () {
             const img = new Image();
-            img.onerror = () => reject(new Error('Invalid image file'));
-            img.onload = () => {
-              const maxW = 700;
+            img.onerror = function () { reject(new Error('Invalid image')); };
+            img.onload = function () {
+              const maxW = 600;
               let w = img.width;
               let h = img.height;
               if (w > maxW) {
@@ -809,8 +1595,7 @@
               ctx.fillStyle = '#FAF8F5';
               ctx.fillRect(0, 0, w, h);
               ctx.drawImage(img, 0, 0, w, h);
-              const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
-              resolve(dataUrl);
+              resolve(canvas.toDataURL('image/jpeg', 0.75));
             };
             img.src = reader.result;
           };
@@ -818,293 +1603,286 @@
         });
       }
 
-      /* Populate Category Dropdown */
-      function populateCategorySelect() {
-        const sel = document.getElementById('filter-category');
-        const current = sel.value;
-        const cats = [...new Set(state.products.map((p) => p.category))];
-        sel.innerHTML = '<option value="all">All 7 Categories</option>' +
-          cats.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
-        if (cats.includes(current)) sel.value = current;
+      /* ==================== RENDER STOREFRONT ==================== */
+      function renderHeroImage() {
+        const img = document.getElementById('hero-featured-img');
+        const p = state.products.find(function (x) { return x.id === 'p2'; }) || state.products[0];
+        if (img && p) img.src = p.image;
       }
 
-      /* Render Hero Showcase Image */
-      function syncHeroImage() {
-        const heroImg = document.getElementById('hero-showcase-img');
-        const featured = state.products.find((p) => p.id === 'liq-det') || state.products[0];
-        if (heroImg && featured) heroImg.src = featured.image;
+      function renderCategoryPills() {
+        const wrap = document.getElementById('category-pills');
+        const cats = ['All'].concat(
+          Array.from(new Set(state.products.map(function (p) { return p.category; })))
+        );
+        wrap.innerHTML = cats.map(function (c) {
+          const active = state.selectedCategory === c ? ' active' : '';
+          return '<button type="button" class="pill' + active + '" data-action="filter-cat" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
+        }).join('');
       }
 
-      /* Render Storefront Products */
       function renderProducts() {
-        const grid = document.getElementById('products-grid');
-        const q = document.getElementById('global-search').value.trim().toLowerCase();
-        const cat = document.getElementById('filter-category').value;
-        const aromaSel = document.getElementById('filter-aroma').value;
-        const sort = document.getElementById('filter-sort').value;
+        const grid = document.getElementById('product-grid');
+        const q = document.getElementById('search-input').value.trim().toLowerCase();
+        const sort = document.getElementById('sort-select').value;
 
-        let list = state.products.filter((p) => {
-          if (cat !== 'all' && p.category !== cat) return false;
-          if (state.fabricFilter !== 'all' && p.fabric !== state.fabricFilter) return false;
-          if (state.merchTab !== 'all' && !(p.tags || []).includes(state.merchTab)) return false;
-          if (aromaSel !== 'all' && p.aroma !== aromaSel) return false;
-          if (state.aromaFilter !== 'all' && p.aroma !== state.aromaFilter) return false;
+        let list = state.products.filter(function (p) {
+          if (state.selectedCategory !== 'All' && p.category !== state.selectedCategory) return false;
           if (q) {
-            const hay = `${p.name} ${p.category} ${p.aroma} ${p.desc}`.toLowerCase();
-            if (!hay.includes(q)) return false;
+            const text = (p.name + ' ' + p.category + ' ' + p.desc).toLowerCase();
+            if (!text.includes(q)) return false;
           }
           return true;
         });
 
-        if (sort === 'price-asc') list = [...list].sort((a, b) => a.discountPrice - b.discountPrice);
-        if (sort === 'price-desc') list = [...list].sort((a, b) => b.discountPrice - a.discountPrice);
+        if (sort === 'price-asc') list = list.slice().sort(function (a, b) { return a.price - b.price; });
+        if (sort === 'price-desc') list = list.slice().sort(function (a, b) { return b.price - a.price; });
 
         if (!list.length) {
-          grid.innerHTML = `<div class="col-span-full p-8 text-center bg-white rounded-3xl border border-beige text-sm text-obsidian/70">No products match your current filter. Try resetting filters to view all 7 LAVIQORA categories.</div>`;
+          grid.innerHTML = '<div style="grid-column:1/-1; padding:36px; text-align:center; background:#fff; border:1px solid var(--beige); border-radius:16px; font-size:14px; color:var(--muted);">No products match your search or filter.</div>';
           return;
         }
 
-        grid.innerHTML = list.map((p) => {
-          const pctOff = p.price > p.discountPrice ? Math.round(((p.price - p.discountPrice) / p.price) * 100) : 0;
+        grid.innerHTML = list.map(function (p) {
+          const off = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
           const wished = state.wishlist.includes(p.id);
-          return `
-            <article class="bg-white rounded-3xl border border-beige overflow-hidden flex flex-col lux-shadow hover:-translate-y-1 transition duration-300">
-              <div class="relative h-60 bg-beige/40 overflow-hidden cursor-pointer" data-quick-view="${esc(p.id)}">
-                <img src="${esc(p.image)}" alt="${esc(p.name)}" class="w-full h-full object-cover" />
-                ${pctOff > 0 ? `<span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-obsidian text-champagne text-[10px] font-bold uppercase tracking-wider">${pctOff}% Off</span>` : ''}
-                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-ivory/90 text-forest text-[10px] font-semibold">${esc(p.aroma)}</span>
-              </div>
-              <div class="p-5 flex flex-col flex-1">
-                <p class="text-[10px] uppercase tracking-[0.18em] text-forest font-bold">${esc(p.category)}</p>
-                <h3 class="font-serif-lux text-2xl font-semibold text-obsidian mt-1">${esc(p.name)}</h3>
-                <p class="text-xs text-obsidian/70 mt-1.5 line-clamp-2">${esc(p.desc)}</p>
-                <div class="flex items-baseline gap-2 mt-3">
-                  <span class="text-lg font-bold text-obsidian">${fmtINR(p.discountPrice)}</span>
-                  ${p.price > p.discountPrice ? `<span class="text-xs line-through text-obsidian/45">${fmtINR(p.price)}</span>` : ''}
-                  <span class="ml-auto text-[11px] font-semibold ${p.stock > 0 ? 'text-forest' : 'text-red-600'}">${p.stock > 0 ? p.stock + ' in stock' : 'Out of stock'}</span>
-                </div>
-                <div class="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-beige/70">
-                  <button type="button" data-quick-view="${esc(p.id)}" class="py-2.5 rounded-full bg-obsidian text-champagne hover:bg-forest hover:text-ivory text-[11px] font-bold uppercase tracking-wider transition">
-                    View Details
-                  </button>
-                  <button type="button" data-toggle-wish="${esc(p.id)}" class="py-2.5 rounded-full border border-beige hover:border-champagne text-[11px] font-semibold transition">
-                    ${wished ? '♥ Saved' : '♡ Wishlist'}
-                  </button>
-                </div>
-              </div>
-            </article>
-          `;
+          return (
+            '<article class="product-card">' +
+              '<div class="product-img-wrap" data-action="view-product" data-id="' + esc(p.id) + '">' +
+                '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" />' +
+                (off > 0 ? '<span class="discount-tag">' + off + '% OFF</span>' : '') +
+                '<span class="stock-tag">' + (p.stock > 0 ? p.stock + ' in stock' : 'Out of stock') + '</span>' +
+              '</div>' +
+              '<div class="product-body">' +
+                '<p class="product-cat">' + esc(p.category) + '</p>' +
+                '<h3 class="product-name">' + esc(p.name) + '</h3>' +
+                '<p class="product-desc">' + esc(p.desc) + '</p>' +
+                '<div class="price-row">' +
+                  '<span class="price-now">' + inr(p.price) + '</span>' +
+                  (p.mrp > p.price ? '<span class="price-mrp">' + inr(p.mrp) + '</span>' : '') +
+                '</div>' +
+                '<div class="card-actions">' +
+                  '<button type="button" class="btn-dark" style="padding:9px 12px; font-size:11px;" data-action="view-product" data-id="' + esc(p.id) + '">View Details</button>' +
+                  '<button type="button" class="btn-outline" style="padding:9px 12px; font-size:11px;" data-action="toggle-wish" data-id="' + esc(p.id) + '">' + (wished ? '♥ Saved' : '♡ Wishlist') + '</button>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
         }).join('');
       }
 
-      /* Render Aroma Cards */
-      function renderAromaCards() {
-        const container = document.getElementById('aroma-cards');
-        container.innerHTML = AROMA_PROFILES.map((a) => {
-          const active = state.aromaFilter === a.name;
-          return `
-            <div class="p-6 rounded-3xl bg-white border ${active ? 'border-champagne ring-2 ring-champagne/40' : 'border-beige'} flex flex-col justify-between">
-              <div>
-                <p class="text-[10px] uppercase tracking-[0.2em] text-champagne font-bold">Aroma Profile</p>
-                <h3 class="font-serif-lux text-2xl font-semibold mt-1">${esc(a.name)}</h3>
-                <p class="text-xs text-obsidian/70 mt-2 leading-relaxed">${esc(a.note)}</p>
-              </div>
-              <button type="button" data-select-aroma="${esc(a.name)}" class="mt-5 py-2 px-4 rounded-full text-xs font-bold uppercase tracking-wider transition ${active ? 'bg-obsidian text-champagne' : 'border border-beige hover:border-obsidian'}">
-                ${active ? 'Showing Variants ✓' : 'Explore Variants'}
-              </button>
-            </div>
-          `;
-        }).join('');
-      }
-
-      /* Open Product Detail Modal */
-      function openProductDetail(id) {
-        const p = state.products.find((x) => x.id === id);
+      /* ==================== PRODUCT DETAIL MODAL ==================== */
+      function openProductModal(id) {
+        const p = state.products.find(function (x) { return x.id === id; });
         if (!p) return;
-        document.getElementById('pm-heading').textContent = p.name;
-        const sizes = p.sizes && p.sizes.length ? p.sizes : ['Standard'];
-        const related = state.products.filter((x) => x.id !== p.id).slice(0, 3);
-        const content = document.getElementById('pm-content');
 
-        content.innerHTML = `
-          <div class="grid md:grid-cols-2 gap-6">
-            <div class="space-y-4">
-              <img src="${esc(p.image)}" alt="${esc(p.name)}" class="w-full h-72 sm:h-80 object-cover rounded-2xl border border-beige bg-beige/30" />
-              <div class="p-4 rounded-2xl bg-white border border-beige text-xs space-y-2">
-                <p class="font-bold text-obsidian">Check Delivery &amp; COD Availability</p>
-                <div class="flex gap-2">
-                  <input id="pm-pin-input" maxlength="6" placeholder="Enter 6-digit Pincode" class="flex-1 rounded-xl border border-beige px-3 py-2 text-xs" />
-                  <button type="button" id="pm-pin-check" class="px-4 py-2 rounded-xl bg-obsidian text-champagne font-bold">Check</button>
-                </div>
-                <p id="pm-pin-result" class="text-forest font-medium"></p>
-              </div>
-              <div class="grid grid-cols-3 gap-2 text-center text-[10px] font-semibold">
-                <div class="p-2.5 rounded-xl bg-white border border-beige">COD Eligible</div>
-                <div class="p-2.5 rounded-xl bg-white border border-beige">Easy Returns</div>
-                <div class="p-2.5 rounded-xl bg-white border border-beige">Direct Support</div>
-              </div>
-            </div>
+        document.getElementById('pm-title').textContent = p.name;
+        const sizes = (p.sizes && p.sizes.length) ? p.sizes : ['Standard'];
+        const off = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
 
-            <div class="space-y-4">
-              <div>
-                <p class="text-[11px] uppercase tracking-[0.2em] text-forest font-bold">${esc(p.category)} · ${esc(p.aroma)}</p>
-                <div class="flex items-baseline gap-2.5 mt-2">
-                  <span id="pm-live-price" class="text-2xl font-bold text-obsidian">${fmtINR(p.discountPrice)}</span>
-                  ${p.price > p.discountPrice ? `<span class="text-sm line-through text-obsidian/45">${fmtINR(p.price)}</span>` : ''}
-                </div>
-                <p class="text-xs text-obsidian/75 mt-2 leading-relaxed">${esc(p.desc)}</p>
-              </div>
+        document.getElementById('pm-body').innerHTML =
+          '<div class="detail-grid">' +
+            '<div class="form-grid">' +
+              '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" style="width:100%; height:300px; object-fit:cover; border-radius:16px; border:1px solid var(--beige);" />' +
+              '<div style="background:var(--white); border:1px solid var(--beige); border-radius:14px; padding:12px;">' +
+                '<p class="field-label">Check 6-Digit Pincode Delivery &amp; COD</p>' +
+                '<div style="display:flex; gap:8px;">' +
+                  '<input id="pm-pin" class="input" maxlength="6" placeholder="e.g. 208001" />' +
+                  '<button type="button" class="btn-dark" style="padding:8px 16px;" data-action="check-pincode">Check</button>' +
+                '</div>' +
+                '<p id="pm-pin-msg" style="font-size:12px; color:var(--forest); font-weight:600; margin-top:6px;"></p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="form-grid">' +
+              '<div>' +
+                '<p class="kicker">' + esc(p.category) + '</p>' +
+                '<div class="price-row" style="margin-top:8px;">' +
+                  '<span class="price-now" style="font-size:26px;">' + inr(p.price) + '</span>' +
+                  (p.mrp > p.price ? '<span class="price-mrp">' + inr(p.mrp) + '</span>' : '') +
+                  (off > 0 ? '<span class="badge" style="background:var(--black); color:var(--gold);">' + off + '% OFF</span>' : '') +
+                '</div>' +
+                '<p style="font-size:13px; color:var(--muted); margin-top:10px;">' + esc(p.desc) + '</p>' +
+              '</div>' +
+              '<div class="form-row-2">' +
+                '<div>' +
+                  '<label class="field-label" for="pm-size">Size / Pack</label>' +
+                  '<select id="pm-size" class="input">' +
+                    sizes.map(function (s) { return '<option value="' + esc(s) + '">' + esc(s) + '</option>'; }).join('') +
+                  '</select>' +
+                '</div>' +
+                '<div>' +
+                  '<label class="field-label" for="pm-qty">Quantity</label>' +
+                  '<input id="pm-qty" type="number" class="input" min="1" max="' + Math.max(1, p.stock) + '" value="1" />' +
+                '</div>' +
+              '</div>' +
+              '<div class="form-row-2">' +
+                '<button type="button" class="btn-dark" data-action="pm-add-cart" data-id="' + esc(p.id) + '"' + (p.stock <= 0 ? ' disabled' : '') + '>Add to Cart</button>' +
+                '<button type="button" class="btn-primary" data-action="pm-buy-now" data-id="' + esc(p.id) + '"' + (p.stock <= 0 ? ' disabled' : '') + '>Buy Now</button>' +
+              '</div>' +
+              '<button type="button" class="btn-outline" data-action="toggle-wish" data-id="' + esc(p.id) + '">Save to Wishlist</button>' +
+              '<button type="button" class="btn-outline" style="border-color:var(--forest); color:var(--forest);" data-action="open-contact" data-msg="Hello LAVIQORA, I would like to order ' + esc(p.name) + ' (' + inr(p.price) + ').">Direct Contact / Order (+91 9450903018)</button>' +
+            '</div>' +
+          '</div>';
 
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label class="text-[11px] font-bold uppercase block mb-1">Size / Pack</label>
-                  <select id="pm-size" class="w-full rounded-xl border border-beige bg-white px-3 py-2 text-xs">
-                    ${sizes.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('')}
-                  </select>
-                </div>
-                <div>
-                  <label class="text-[11px] font-bold uppercase block mb-1">Quantity</label>
-                  <input id="pm-qty" type="number" min="1" max="${Math.max(1, p.stock)}" value="1" class="w-full rounded-xl border border-beige bg-white px-3 py-2 text-xs" />
-                </div>
-              </div>
-
-              <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-beige text-xs cursor-pointer">
-                <input id="pm-refill" type="checkbox" class="accent-forest" />
-                <span><strong>Monthly Refill Plan</strong> — Save an extra 10% on this item</span>
-              </label>
-
-              <div class="flex flex-wrap gap-2.5">
-                <button type="button" id="pm-add-cart" class="flex-1 py-3 px-4 rounded-full bg-obsidian text-champagne hover:bg-forest hover:text-ivory text-xs font-bold uppercase tracking-wider transition" ${p.stock <= 0 ? 'disabled' : ''}>Add to Bag</button>
-                <button type="button" id="pm-buy-now" class="flex-1 py-3 px-4 rounded-full bg-champagne text-obsidian hover:bg-[#d5b782] text-xs font-bold uppercase tracking-wider transition" ${p.stock <= 0 ? 'disabled' : ''}>Buy Now</button>
-              </div>
-
-              <button type="button" data-open-concierge="Hello LAVIQORA, I want to order ${esc(p.name)} (${esc(p.category)})." class="w-full py-2.5 rounded-full border border-forest text-forest hover:bg-forest hover:text-ivory text-xs font-bold uppercase tracking-wider transition">
-                Order via Concierge (+91 9450903018)
-              </button>
-
-              <div class="p-4 rounded-2xl bg-white border border-beige text-xs space-y-2">
-                <p><strong>Usage &amp; Care:</strong> ${esc(p.usage)}</p>
-                <p class="text-obsidian/60">Full ingredient list and care disclosures are printed on the physical product packaging.</p>
-              </div>
-
-              <!-- Reviews -->
-              <div class="p-4 rounded-2xl bg-white border border-beige space-y-3">
-                <p class="text-xs font-bold uppercase tracking-wider">Customer Reviews (${(p.reviews || []).length})</p>
-                <div class="space-y-2 max-h-32 overflow-y-auto">
-                  ${(p.reviews || []).map((r) => `<div class="text-xs border-b border-beige/60 pb-1.5"><strong>${esc(r.author)}</strong> (${r.rating}★): ${esc(r.text)}</div>`).join('') || '<p class="text-xs text-obsidian/50">No reviews yet.</p>'}
-                </div>
-                <form id="pm-review-form" class="flex gap-2">
-                  <input id="pm-rev-author" required placeholder="Your Name" class="w-28 rounded-lg border border-beige px-2.5 py-1.5 text-xs" />
-                  <input id="pm-rev-text" required placeholder="Write a review..." class="flex-1 rounded-lg border border-beige px-2.5 py-1.5 text-xs" />
-                  <button type="submit" class="px-3 py-1.5 rounded-lg bg-obsidian text-champagne text-xs font-bold">Post</button>
-                </form>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-6 pt-5 border-t border-beige">
-            <p class="text-xs font-bold uppercase tracking-widest text-forest mb-3">Complete the Routine</p>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              ${related.map((r) => `
-                <div class="p-3 rounded-2xl bg-white border border-beige flex items-center gap-3">
-                  <img src="${esc(r.image)}" alt="${esc(r.name)}" class="w-14 h-14 rounded-xl object-cover" />
-                  <div class="flex-1 min-w-0">
-                    <p class="text-xs font-semibold truncate">${esc(r.name)}</p>
-                    <p class="text-xs text-forest font-bold">${fmtINR(r.discountPrice)}</p>
-                    <button type="button" data-quick-view="${esc(r.id)}" class="text-[10px] underline font-semibold mt-0.5">View</button>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `;
-
-        const getUnitPrice = () => {
-          const isRefill = document.getElementById('pm-refill').checked;
-          const val = isRefill ? Math.round(p.discountPrice * 0.9) : p.discountPrice;
-          document.getElementById('pm-live-price').textContent = fmtINR(val);
-          return val;
-        };
-
-        document.getElementById('pm-refill').addEventListener('change', getUnitPrice);
-        document.getElementById('pm-pin-check').addEventListener('click', () => {
-          const pin = document.getElementById('pm-pin-input').value.trim();
-          const out = document.getElementById('pm-pin-result');
-          if (!/^\d{6}$/.test(pin)) {
-            out.textContent = 'Please enter a valid 6-digit Indian pincode.';
-            return;
-          }
-          out.textContent = `Deliverable to ${pin} in 2–4 business days · Cash on Delivery available.`;
-        });
-
-        const addAction = (goCheckout) => {
-          const size = document.getElementById('pm-size').value;
-          const qty = Math.max(1, parseInt(document.getElementById('pm-qty').value, 10) || 1);
-          const isRefill = document.getElementById('pm-refill').checked;
-          const unitPrice = getUnitPrice();
-          const key = `${p.id}|${size}|${isRefill ? 'refill' : 'once'}`;
-          const existing = state.cart.find((i) => i.key === key);
-          if (existing) existing.qty += qty;
-          else state.cart.push({ key, id: p.id, name: p.name, size: isRefill ? size + ' (Refill -10%)' : size, qty, price: unitPrice, image: p.image });
-          writeStore(KEYS.cart, state.cart);
-          renderCart();
-          closeModal('modal-product');
-          showToast(`${p.name} added to your bag.`);
-          if (goCheckout) openCheckoutModal();
-          else openModal('drawer-cart');
-        };
-
-        document.getElementById('pm-add-cart').addEventListener('click', () => addAction(false));
-        document.getElementById('pm-buy-now').addEventListener('click', () => addAction(true));
-
-        document.getElementById('pm-review-form').addEventListener('submit', (e) => {
-          e.preventDefault();
-          const author = document.getElementById('pm-rev-author').value.trim();
-          const text = document.getElementById('pm-rev-text').value.trim();
-          if (!p.reviews) p.reviews = [];
-          p.reviews.unshift({ author, rating: 5, text });
-          writeStore(KEYS.products, state.products);
-          showToast('Thank you! Your review has been posted.');
-          openProductDetail(p.id);
-        });
-
-        openModal('modal-product');
+        openOverlay('modal-product');
       }
 
-      /* Cart Calculations & Render */
+      /* ==================== CART & WISHLIST ==================== */
       function getCartTotals() {
-        const subtotal = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-        const pct = state.appliedCoupon ? (state.coupons[state.appliedCoupon] || 0) : 0;
-        const discount = Math.round((subtotal * pct) / 100);
-        const afterDisc = Math.max(0, subtotal - discount);
-        const shipping = afterDisc === 0 || afterDisc >= FREE_SHIPPING_MIN ? 0 : 90;
-        return { subtotal, discount, shipping, total: afterDisc + shipping };
+        const subtotal = state.cart.reduce(function (s, i) { return s + i.price * i.qty; }, 0);
+        const discPct = state.appliedCoupon ? (state.coupons[state.appliedCoupon] || 0) : 0;
+        const discount = Math.round((subtotal * discPct) / 100);
+        const net = Math.max(0, subtotal - discount);
+        const shipping = (net === 0 || net >= FREE_SHIP_THRESHOLD) ? 0 : 90;
+        return { subtotal: subtotal, discount: discount, shipping: shipping, total: net + shipping };
       }
 
       function renderCart() {
-        document.getElementById('badge-cart').textContent = String(state.cart.reduce((s, i) => s + i.qty, 0));
-        document.getElementById('badge-wishlist').textContent = String(state.wishlist.length);
+        const count = state.cart.reduce(function (s, i) { return s + i.qty; }, 0);
+        document.getElementById('cart-count').textContent = String(count);
+        document.getElementById('wishlist-count').textContent = String(state.wishlist.length);
 
-        const { subtotal, discount, shipping, total } = getCartTotals();
-        const rem = Math.max(0, FREE_SHIPPING_MIN - subtotal);
-        const pct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_MIN) * 100));
-        document.getElementById('cart-shipping-bar').style.width = pct + '%';
-        document.getElementById('cart-shipping-text').textContent =
-          rem === 0 ? 'Unlocked: Complimentary Express Shipping!' : `Add ${fmtINR(rem)} more for Free Express Shipping`;
+        const totals = getCartTotals();
+        const rem = Math.max(0, FREE_SHIP_THRESHOLD - totals.subtotal);
+        const pct = Math.min(100, Math.round((totals.subtotal / FREE_SHIP_THRESHOLD) * 100));
+        document.getElementById('cart-ship-bar').style.width = pct + '%';
+        document.getElementById('cart-ship-msg').textContent =
+          rem === 0 ? 'Unlocked: Free Express Shipping!' : 'Add ' + inr(rem) + ' more for Free Express Shipping';
 
-        const listEl = document.getElementById('cart-items-list');
+        const list = document.getElementById('cart-list');
         if (!state.cart.length) {
-          listEl.innerHTML = '<p class="text-xs text-obsidian/60 py-6 text-center">Your shopping bag is currently empty.</p>';
+          list.innerHTML = '<p style="text-align:center; padding:24px 0; font-size:13px; color:var(--muted);">Your cart is currently empty.</p>';
         } else {
-          listEl.innerHTML = state.cart.map((i, idx) => `
-            <div class="p-3 rounded-2xl bg-white border border-beige flex items-center gap-3">
-              <img src="${esc(i.image)}" alt="${esc(i.name)}" class="w-14 h-14 rounded-xl object-cover" />
-              <div class="flex-1 min-w-0">
-                <p class="text-xs font-bold truncate">${esc(i.name)}</p>
-                <p class="text-[11px] text-obsidian/60">${esc(i.size)}</p>
-                <p class="text-xs font-bold text-forest mt-0.5">${fmtINR(i.price * i.qty)}</p>
-              </div>
-              <div class="flex items-center gap-1">
-                <button type="button" data-cart-op="dec" data-idx="${idx}" class="w-6 h-6 rounded-full border border-beige text-xs font-bold">-</button>
-                <span class="text-xs font-semibold px-1">${i.qty}</span>
-                <button type="button" data-cart-op="inc" data-idx="${idx}" class="w-6 h-6 rounded-full border 
+          list.innerHTML = state.cart.map(function (i, idx) {
+            return (
+              '<div class="cart-item">' +
+                '<img src="' + esc(i.image) + '" alt="' + esc(i.name) + '" />' +
+                '<div style="flex:1; min-width:0;">' +
+                  '<p style="font-size:13px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + esc(i.name) + '</p>' +
+                  '<p style="font-size:11px; color:var(--muted);">' + esc(i.size) + '</p>' +
+                  '<p style="font-size:12px; font-weight:700; color:var(--forest);">' + inr(i.price * i.qty) + '</p>' +
+                '</div>' +
+                '<div style="display:flex; align-items:center; gap:5px;">' +
+                  '<button type="button" class="qty-btn" data-action="cart-dec" data-idx="' + idx + '">-</button>' +
+                  '<span style="font-size:12px; font-weight:700; min-width:16px; text-align:center;">' + i.qty + '</span>' +
+                  '<button type="button" class="qty-btn" data-action="cart-inc" data-idx="' + idx + '">+</button>' +
+                  '<button type="button" class="qty-btn" style="color:var(--danger);" data-action="cart-rm" data-idx="' + idx + '">×</button>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        document.getElementById('cart-foot').innerHTML =
+          '<div style="font-size:13px; display:grid; gap:5px; margin-bottom:12px;">' +
+            '<div style="display:flex; justify-content:space-between;"><span>Subtotal</span><span>' + inr(totals.subtotal) + '</span></div>' +
+            '<div style="display:flex; justify-content:space-between; color:var(--forest);"><span>Discount' + (state.appliedCoupon ? ' (' + esc(state.appliedCoupon) + ')' : '') + '</span><span>-' + inr(totals.discount) + '</span></div>' +
+            '<div style="display:flex; justify-content:space-between;"><span>Shipping</span><span>' + (totals.shipping === 0 ? 'FREE' : inr(totals.shipping)) + '</span></div>' +
+            '<div style="display:flex; justify-content:space-between; font-weight:700; font-size:15px; padding-top:6px; border-top:1px solid var(--beige);"><span>Final Total</span><span>' + inr(totals.total) + '</span></div>' +
+          '</div>' +
+          '<button type="button" class="btn-dark" style="width:100%;" data-action="open-checkout"' + (state.cart.length ? '' : ' disabled') + '>Proceed to Checkout</button>';
+      }
+
+      function renderWishlist() {
+        const list = document.getElementById('wishlist-list');
+        const items = state.products.filter(function (p) { return state.wishlist.includes(p.id); });
+        if (!items.length) {
+          list.innerHTML = '<p style="text-align:center; padding:24px 0; font-size:13px; color:var(--muted);">No items saved in your wishlist yet.</p>';
+          return;
+        }
+        list.innerHTML = items.map(function (p) {
+          return (
+            '<div class="cart-item">' +
+              '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" />' +
+              '<div style="flex:1; min-width:0;">' +
+                '<p style="font-size:13px; font-weight:700;">' + esc(p.name) + '</p>' +
+                '<p style="font-size:12px; font-weight:700; color:var(--forest);">' + inr(p.price) + '</p>' +
+              '</div>' +
+              '<button type="button" class="btn-dark" style="padding:7px 12px; font-size:11px;" data-action="view-product" data-id="' + esc(p.id) + '">View</button>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      /* ==================== CHECKOUT & ORDER TRACKING ==================== */
+      function openCheckout() {
+        if (!state.cart.length) {
+          showToast('Your cart is empty.');
+          return;
+        }
+        const t = getCartTotals();
+        document.getElementById('co-summary').innerHTML =
+          '<div style="display:flex; justify-content:space-between;"><span>Items</span><span>' + inr(t.subtotal) + '</span></div>' +
+          '<div style="display:flex; justify-content:space-between;"><span>Discount</span><span>-' + inr(t.discount) + '</span></div>' +
+          '<div style="display:flex; justify-content:space-between;"><span>Shipping</span><span>' + (t.shipping === 0 ? 'FREE' : inr(t.shipping)) + '</span></div>' +
+          '<div style="display:flex; justify-content:space-between; font-weight:700; margin-top:6px; padding-top:6px; border-top:1px solid var(--beige);"><span>Total Payable</span><span>' + inr(t.total) + '</span></div>';
+        closeOverlay('drawer-cart');
+        openOverlay('modal-checkout');
+      }
+
+      function renderTracking(query) {
+        const out = document.getElementById('track-result');
+        const q = String(query || '').trim().toLowerCase();
+        if (!q) {
+          out.innerHTML = '<p style="font-size:13px; color:var(--muted);">Enter your Order ID (e.g. LVQ-2026-1001) or 10-digit Mobile Number to view live status.</p>';
+          return;
+        }
+        const matches = state.orders.filter(function (o) {
+          return o.id.toLowerCase() === q || String(o.phone).toLowerCase() === q;
+        });
+        if (!matches.length) {
+          out.innerHTML = '<div class="notice-box">No order found for <strong>' + esc(query) + '</strong>.</div>';
+          return;
+        }
+        out.innerHTML = matches.map(function (o) {
+          return (
+            '<div style="background:var(--white); border:1px solid var(--beige); border-radius:14px; padding:14px; margin-bottom:12px; font-size:13px;">' +
+              '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">' +
+                '<strong>' + esc(o.id) + '</strong>' +
+                '<span class="badge">' + esc(o.status) + '</span>' +
+              '</div>' +
+              '<p style="font-size:12px; color:var(--muted);">' + esc(o.name) + ' · ' + esc(o.phone) + ' · PIN ' + esc(o.pincode) + '</p>' +
+              '<div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--beige); font-size:12px;">' +
+                o.items.map(function (i) { return '<div>• ' + esc(i.name) + ' (' + esc(i.size) + ') × <strong>' + i.qty + '</strong></div>'; }).join('') +
+                '<p style="font-weight:700; margin-top:6px;">Total: ' + inr(o.total) + ' (' + esc(o.payment) + ')</p>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      /* ==================== PROTECTED ADMIN PORTAL ==================== */
+      function renderAdmin() {
+        const loginPanel = document.getElementById('admin-login-panel');
+        const dashPanel = document.getElementById('admin-dash-panel');
+        const logoutBtn = document.getElementById('btn-admin-logout');
+
+        if (!state.adminLoggedIn) {
+          loginPanel.style.display = 'block';
+          dashPanel.style.display = 'none';
+          logoutBtn.style.display = 'none';
+          return;
+        }
+
+        loginPanel.style.display = 'none';
+        dashPanel.style.display = 'block';
+        logoutBtn.style.display = 'inline-block';
+
+        document.querySelectorAll('[data-action="admin-tab"]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.tab === state.adminTab);
+        });
+
+        const body = document.getElementById('admin-tab-body');
+
+        if (state.adminTab === 'overview') {
+          const totalSales = state.orders.reduce(function (s, o) { return s + Number(o.total || 0); }, 0);
+          const lowStock = state.products.filter(function (p) { return Number(p.stock) <= 10; }).length;
+          body.innerHTML =
+            '<div class="stats-grid">' +
+              '<div class="stat-card"><p class="kicker">Total Sales</p><div class="val">' + inr(totalSales) + '</div></div>' +
+              '<div class="stat-card"><p class="kicker">Total Orders</p><div class="val">' + state.orders.length + '</div></div>' +
+              '<div class="stat-card"><p class="kicker">Total Products</p><div class="val">' + state.products.length + '</div></div>' +
+              '<div class="stat-card"><p class="kicker">Low Stock (≤10)</p><div class="val" style="color:var(--danger);">' + lowStock + '</div></div>' +
+            '</div>';
+          return;
+   
